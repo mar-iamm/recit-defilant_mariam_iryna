@@ -3,7 +3,7 @@
 **Équipe** : Mariam Gevorgyan, Iryna Lysenko
 **Thème** : [une cause / un mini-documentaire / une vitrine / un explicatif / une fiction]
 **Brainstorm FigJam** : [https://www.figma.com/board/o9MA4IMPa6MSshiGGNrYtd/scrollytelling_mariam_iryna?node-id=0-1&t=0Vud959ow5IN1Cu7-1]
-**Storyboard Figma** : [https://www.figma.com/design/kWiW0Dv9LzEM5dikMnUNs7/scrollytelling_mariam_iryna?node-id=2-280&t=2wpHXfU77KnJKJGr-1]
+**Storyboard Figma** : [https://www.figma.com/design/kWiW0Dv9LzEM5dikMnUNs7/scrollytelling_mariam_iryna?node-id=0-1&p=f&t=02wlbvFi95DuG3E6-0]
 
 ## 1. Le concept
 
