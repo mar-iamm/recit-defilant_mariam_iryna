@@ -39,7 +39,7 @@ Vérification : chaque technique (CSS au défilement, GSAP + ScrollTrigger, Inte
 | Média animable 1 : Lumière (SVG/CSS) | Mariam | Création de la lumière, du halo lumineux et du masque révélant les couleurs autour d'elle. |
 | Média animable 2 : Grand arbre (SVG en calques) | Iryna | Préparation de l'arbre en noir et blanc et en couleur, séparation des calques et animation de sa renaissance. |
 | Composant Vue : barre de progression | Mariam | Création d'une barre indiquant la progression du lecteur à travers les 6 chapitres. |
-| *Fetch* externe et dataviz | Iryma | Récupération de données externes et création d'une petite visualisation en lien avec la lumière, si exigée par le cours. |
+| *Fetch* externe et dataviz | Iryna | Récupération de données externes et création d'une petite visualisation en lien avec la lumière, si exigée par le cours. |
 | Chargement des chapitres (JSON) | Mariam | Création du fichier JSON contenant les titres, les textes et les médias des 6 chapitres, puis chargement dynamique. |
 | Structure commune (HTML, CSS de base, mise en page) | Mariam et Iryna | Structure générale du site, typographie, mise en page responsive, transitions entre les chapitres et tests d'intégration. |
 
