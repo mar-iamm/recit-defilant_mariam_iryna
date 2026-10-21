@@ -64,30 +64,36 @@ Un exemple d'objet chapitre, tel qu'il sera dans votre fichier JSON :
 
 L'API sera choisie au cours du mer. 11 nov. Pour l'instant, décrivez l'idée.
 
-- **Chapitre** : [numéro]
-- **Genre de données souhaitées** : [ex. la température heure par heure dans une ville]
-- **Ce qu'elles racontent dans le récit** : [1 ou 2 phrases]
+- **Chapitre** : 6
+- **Genre de données souhaitées** : Données sur l'évolution de la couverture forestière ou la régénération des forêts.
+- **Ce qu'elles racontent dans le récit** : La visualisation permettra d'établir un parallèle entre la renaissance du grand arbre dans notre histoire et la capacité des forêts réelles à se régénérer. Elle accompagnera le retour progressif des couleurs dans la forêt.
 - **Pistes d'API, si vous en avez trouvé** : [facultatif]
 
 ## 7. L'inventaire des médias
 
 | Média | Chapitre | Source (produit, banque, IA) | Format | Responsable |
 |---|---|---|---|---|
-| | | | | |
+| Forêt en noir et blanc et en couleur | 1 à 6 | llustrations à produire par l'équipe | SVG | Mariam et Iryna |
+| Halo lumineux | 1 à 6 | Création par l'équipe | SVG | Mariam |
+| Sentiers, fleurs, végétations (2 ou 3 qu'on va re-utiliser) | 1 à 6 | Illustrations à produire par l'équipe | SVG | Iryna |
+| Grand arbres (2 ou 3 qu'on va re-utiliser) | 1 à 6 | Illustrations à produire par l'équipe | SVG | Iryna |
+| Grand arbre à plusieurs calques | 3 à 5 | Illustrations à produire par l'équipe | SVG | Mariam et Iryna |
+| Racines/intérieur de l'arbre | 4 à 5 | Illustrations à produire par l'équipe | SVG | Iryna |
+| Forêt final colorée | 6 | Illustrations à produire par l'équipe | SVG | Mariam |
 
 Médias animables choisis :
 
-- [Prénom] : [image en calques / spritesheet / SVG préparé pour GSAP], pour le chapitre [numéro]
-- [Prénom] : [image en calques / spritesheet / SVG préparé pour GSAP], pour le chapitre [numéro]
+- Mariam  : Lumière en SVG avec halo et masque de couleur, préparée pour GSAP, pour les chapitres 1 à 6.
+- Iryna : Grand arbre en SVG ou en image à calques, préparé pour GSAP, pour les chapitres 3 à 5.
 
 ## 8. Les choix technologiques
 
 [Pour chaque outil, 1 ou 2 phrases : pourquoi lui, pour ce projet.]
 
-- **GSAP + ScrollTrigger** : [...]
-- **Vue.js (CDN)** : [...]
-- **Hébergement** : [...]
-- **Autres** (Anime.js, Chart.js, etc., s'il y a lieu) : [...]
+- **GSAP + ScrollTrigger** : Permet de synchroniser les animations avec le défilement de la page, notamment les déplacements de la lumière, la croissance de l'arbre et le retour progressif des couleurs.
+- **Vue.js (CDN)** : Utilisé pour créer une barre de progression indiquant la position du lecteur dans les six chapitres et gérer l'affichage de certaines informations dynamiques.
+- **Hébergement** : GitHub Pages (prévu). Cette solution permet de publier gratuitement un site statique et de le rendre accessible en ligne.
+- **Autres** (Anime.js, Chart.js, etc., s'il y a lieu) : Les masques CSS permettront de révéler les couleurs uniquement autour de la lumière pendant son déplacement.
 
 ## 9. Le calendrier de l'équipe (jusqu'au prototype du 13 nov.)
 
