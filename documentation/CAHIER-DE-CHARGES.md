@@ -34,14 +34,14 @@ Vérification : chaque technique (CSS au défilement, GSAP + ScrollTrigger, Inte
 
 | Élément | Responsable | Ce que ça comprend |
 |---|---|---|
-| Chapitres [numéros] | [Prénom] | Contenu, intégration, animations |
-| Chapitres [numéros] | [Prénom] | Contenu, intégration, animations |
-| Média animable 1 : [format] | [Prénom] | Préparation et intégration |
-| Média animable 2 : [format] | [Prénom] | Préparation et intégration |
-| Composant Vue : [navigateur de chapitres ou barre de progression] | [Prénom] | |
-| *Fetch* externe et dataviz | [Prénom] | |
-| Chargement des chapitres (JSON) | [Prénom] | |
-| Structure commune (HTML, CSS de base, mise en page) | [Ensemble ou Prénom] | |
+| Chapitres [1, 2 et 3] | Iryna | Contenu, intégration HTML/CSS, animations GSAP, apparition de la lumière, découverte de l'arbre et propagation des couleurs. |
+| Chapitres [4, 5 et 6] | Mariam | Contenu, intégration HTML/CSS, animations GSAP, découverte de la forêt, affaiblissement de la lumière et renaissance de la forêt. |
+| Média animable 1 : Lumière (SVG/CSS) | Mariam | Création de la lumière, du halo lumineux et du masque révélant les couleurs autour d'elle. |
+| Média animable 2 : Grand arbre (SVG en calques) | Iryna | Préparation de l'arbre en noir et blanc et en couleur, séparation des calques et animation de sa renaissance. |
+| Composant Vue : barre de progression | Mariam | Création d'une barre indiquant la progression du lecteur à travers les 6 chapitres. |
+| *Fetch* externe et dataviz | Iryma | Récupération de données externes et création d'une petite visualisation en lien avec la lumière, si exigée par le cours. |
+| Chargement des chapitres (JSON) | Mariam | Création du fichier JSON contenant les titres, les textes et les médias des 6 chapitres, puis chargement dynamique. |
+| Structure commune (HTML, CSS de base, mise en page) | Mariam et Iryna | Structure générale du site, typographie, mise en page responsive, transitions entre les chapitres et tests d'intégration. |
 
 ## 5. Le modèle de données
 
