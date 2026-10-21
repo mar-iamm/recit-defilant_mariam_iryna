@@ -27,8 +27,6 @@
 | 4 | | | | | | |
 | 5 | | | | | | |
 | 6 | | | | | | |
-| 7 | | | | | | |
-| 8 | | | | | | |
 
 Vérification : chaque technique (CSS au défilement, GSAP + ScrollTrigger, IntersectionObserver) apparaît au moins une fois.
 
