@@ -99,11 +99,21 @@ Médias animables choisis :
 
 | Semaine | [Prénom] | [Prénom] |
 |---|---|---|
-| 23 oct. | | |
-| 28 oct. | | |
-| 4 nov. | | |
-| 11 nov. | | |
+| 23 oct. | Mariam: Finaliser le storyboard, préparer les illustrations de la forêt et de la lumière. | Iryna: Finaliser la direction artistique et préparer les illustrations du grand arbre et de la végétation. |
+| 28 oct. | Mariam: Intégrer les chapitres 3, 4 et 5. Développer le halo lumineux et l'effet de révélation des couleurs. | Iryna: Intégrer les chapitres 1, 2 et 3. Préparer les animations de l'arbre et de la forêt. |
+| 4 nov. | Mariam: Finaliser les animations, préparer la version mobile et intégrer les contenus JSON. Développer la barre de progression Vue.js. | Iryna: Ajouter les animations GSAP et ScrollTrigger. |
+| 11 nov. | Mariam: Tester le défilement, corriger les problèmes et optimiser les animations. | Iryna: Préparer la dataviz selon l'API choisie en cours et finaliser les ajustements responsive. |
 
 ## 10. Les risques et le plan B
 
-[2 ou 3 risques, et ce que vous couperez ou simplifierez si le temps manque. Ex. « Si la spritesheet prend trop de temps, on réduit à 8 images. »]
+**1. Effet de lumière trop complexe à réaliser**
+
+Si le masque qui révèle les couleurs autour de la lumière est trop difficile à intégrer, nous utiliserons un halo circulaire fixe qui se déplace simplement avec le scroll, sans effets supplémentaires.
+
+**2. Animations de l'arbre trop longues à développer**
+
+Si la transformation de l'arbre demande trop de temps, nous simplifierons l'animation en utilisant deux versions de l'arbre (noir et blanc et couleur) avec une transition progressive, plutôt que plusieurs calques animés.
+
+**3. Manque de temps pour la version mobile**
+
+Si l'adaptation mobile prend plus de temps que prévu, nous réduirons les effets de parallaxe et les animations secondaires, tout en conservant les six chapitres, la lumière et le retour des couleurs.
