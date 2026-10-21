@@ -1,4 +1,4 @@
-# Cahier de charges : [Titre du récit]
+# Cahier de charges : Lueur
 
 **Équipe** : Mariam Gevorgyan, Iryna Lysenko
 **Thème** : [une cause / un mini-documentaire / une vitrine / un explicatif / une fiction]
