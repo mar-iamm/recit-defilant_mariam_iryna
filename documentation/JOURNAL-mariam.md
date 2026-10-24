@@ -39,3 +39,14 @@ J’aimerais que mon portfolio démontre non seulement mes réalisations finales
 À travers des projets comme Lueur, je souhaite montrer que je peux utiliser les outils du web pour créer des expériences originales, interactives et porteuses de sens.
 
 Mon objectif est de laisser l’impression d’une personne polyvalente, motivée et attentive autant aux détails visuels qu’à l’expérience utilisateur.
+
+
+Inspirations:
+
+https://pin.it/7MQlQgfq3
+https://pin.it/5kDulc6SN
+
+Brainstorms:
+
+
+
