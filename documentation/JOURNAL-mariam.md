@@ -1,44 +1,24 @@
-Les cinq questions à se poser
+Cahier de bord — Web 5
 
-1. Quel type de poste ou de stage je vise en sortant du programme?
+1. Qu’est-ce que j’ai accompli depuis le dernier bloc?
 
-Je souhaite principalement trouver un stage ou un emploi dans le domaine de l’intégration multimédia, du développement web créatif ou du design interactif. J’aime particulièrement les projets qui combinent la programmation, le design graphique et les animations pour créer des expériences immersives.
+J’ai créé le dépôt GitHub pour notre projet et je l’ai partagé avec Iryna. Nous avons discuté ensemble de la thématique de notre scrollytelling et choisi de raconter l’histoire d’une lumière qui redonne vie à une forêt. J’ai également travaillé sur le scénario, la division des chapitres et les idées d’animations pour chaque section.
 
-Avec notre projet de scrollytelling Lueur, je souhaite approfondir mes compétences en animation web, en intégration et en narration visuelle. Mon objectif est de travailler dans un environnement où je pourrai utiliser ma créativité tout en développant mes compétences techniques.
+2. Quelle a été ma principale difficulté et comment je l’ai surmontée?
 
-2. Qui va probablement regarder mon portfolio?
+Ma principale difficulté a été de trouver une histoire qui soit à la fois intéressante et assez simple à réaliser techniquement. Nous avions plusieurs idées, mais certaines étaient trop complexes. Nous avons donc simplifié le scénario en gardant six chapitres et en nous concentrant sur l’effet de lumière qui révèle les couleurs.
 
-Mon portfolio sera principalement destiné aux recruteurs, aux agences créatives et aux entreprises spécialisées en développement web ou en multimédia.
+3. Qu’est-ce que j’ai appris que je ne savais pas avant?
 
-Ces personnes chercheront probablement à découvrir mes compétences techniques, ma créativité et ma façon de concevoir un projet. Je veux donc présenter mes réalisations de manière claire et organisée, tout en mettant en valeur les différentes étapes de mon travail, de la conception jusqu’à l’intégration.
+J’ai appris à mieux planifier un projet de scrollytelling et à réfléchir aux animations dès la conception de l’histoire. J’ai aussi découvert différentes techniques pour révéler des couleurs à travers un masque CSS et synchroniser les animations avec le défilement grâce à GSAP ScrollTrigger.
 
-3. Qu’est-ce que cette personne cherche à voir en premier?
+4. Quelle est ma prochaine étape concrète?
 
-Je pense que la première chose qu’un recruteur voudra voir est ma capacité à créer des projets à la fois visuellement intéressants et fonctionnels.
+Ma prochaine étape sera de commencer la structure HTML et CSS du site. Je souhaite également faire des tests avec GSAP ScrollTrigger pour créer les premières animations et expérimenter l’effet de lumière qui révèle les couleurs de la forêt.
 
-Je souhaite mettre en avant des projets qui démontrent mes compétences en design, en programmation et en animation. Par exemple, notre projet Lueur permettra de présenter une expérience interactive où le défilement contrôle les animations et où une lumière révèle progressivement les couleurs d’une forêt.
+5. Est-ce que j’ai utilisé l’IA? Si oui, pour quoi et qu’est-ce que ça m’a appris?
 
-Je veux également montrer ma démarche créative à travers les recherches, les storyboards, les choix visuels et les solutions techniques utilisées.
-
-4. Quel style visuel (couleurs, typographie, ambiance générale) représenterait le mieux l’identité professionnelle que je veux projeter?
-
-Je souhaite adopter un style visuel moderne, créatif et immersif, avec une attention particulière portée aux contrastes, aux animations et à la composition des éléments.
-
-Je privilégierais une typographie simple et lisible, accompagnée d’éléments graphiques plus expressifs pour donner de la personnalité à mon portfolio.
-
-Je veux également utiliser les animations de manière réfléchie, afin qu’elles servent à guider l’utilisateur et à enrichir son expérience plutôt qu’à simplement décorer le site.
-
-Notre projet Lueur représente bien cette approche : l’utilisation du noir et blanc, de la lumière et des couleurs permet de créer une ambiance particulière tout en racontant une histoire à travers les interactions.
-
-5. Quelle impression je veux que cette personne retienne après avoir visité mon site?
-
-Je veux que les visiteurs retiennent que je suis une personne créative, curieuse et capable de combiner les aspects artistiques et techniques d’un projet.
-
-J’aimerais que mon portfolio démontre non seulement mes réalisations finales, mais aussi ma capacité à réfléchir à un concept, à planifier sa réalisation et à trouver des solutions aux défis rencontrés.
-
-À travers des projets comme Lueur, je souhaite montrer que je peux utiliser les outils du web pour créer des expériences originales, interactives et porteuses de sens.
-
-Mon objectif est de laisser l’impression d’une personne polyvalente, motivée et attentive autant aux détails visuels qu’à l’expérience utilisateur.
+Oui, j’ai utilisé ChatGPT pour développer notre idée d’histoire, organiser les chapitres et trouver des idées d’animations. Cela m’a permis de mieux visualiser le fonctionnement du scrollytelling et de réfléchir à des solutions techniques adaptées à notre projet.
 
 
 Inspirations:
