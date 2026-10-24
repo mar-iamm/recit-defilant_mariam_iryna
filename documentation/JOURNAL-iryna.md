@@ -17,6 +17,8 @@
 
 ### Inspirations:
 - [FireWatch](https://www.firewatchgame.com/) L'effet parallaxe sur landing page
+- [Pinterest](https://ca.pinterest.com/pin/587649451429154892/) L'objet qui suit le cursor
 - [The Boat](https://www.sbs.com.au/theboat/) La palette des couleurs noir et blanc.
+  ![The_Boat](/documentation/inspirations/the_boat.png "the boat")
 ### Brainstorm:
 https://www.figma.com/board/o9MA4IMPa6MSshiGGNrYtd/scrollytelling_mariam_iryna?node-id=0-1&t=c7hZwNBMOglF8k6b-0
