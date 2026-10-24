@@ -49,4 +49,4 @@ https://pin.it/5kDulc6SN
 Brainstorms:
 
 https://www.figma.com/board/o9MA4IMPa6MSshiGGNrYtd/scrollytelling_mariam_iryna?node-id=0-1&t=0Vud959ow5IN1Cu7-1
-
+https://www.figma.com/design/kWiW0Dv9LzEM5dikMnUNs7/scrollytelling_mariam_iryna?node-id=0-1&p=f&t=02wlbvFi95DuG3E6-0
