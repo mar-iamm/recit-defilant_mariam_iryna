@@ -3,7 +3,7 @@
   {
     "id": "ch-01",
     "numero": 1,
-    "titre": "chapitre 1",
+    "titre": "L’éveil",
     "responsable": "Iryna",
     "texte": [],
     "contenu": {}
@@ -11,7 +11,7 @@
   {
     "id": "ch-02",
     "numero": 2,
-    "titre": "chapitre 2",
+    "titre": "Les traces",
     "responsable": "Iryna",
     "texte": [],
     "contenu": {}
@@ -19,7 +19,7 @@
   {
     "id": "ch-03",
     "numero": 3,
-    "titre": "chapitre 3",
+    "titre": "Le grand arbre",
     "responsable": "Iryna",
     "texte": [],
     "contenu": {}
@@ -27,7 +27,7 @@
   {
     "id": "ch-04",
     "numero": 4,
-    "titre": "La lumière grandit",
+    "titre": "L’effort",
     "responsable": "Mariam",
     "texte": [],
     "contenu": {}
@@ -35,7 +35,7 @@
   {
     "id": "ch-05",
     "numero": 5,
-    "titre": "chapitre 5",
+    "titre": "La transmission",
     "responsable": "Mariam",
     "texte": [],
     "contenu": {}
@@ -43,7 +43,7 @@
   {
     "id": "ch-06",
     "numero": 6,
-    "titre": "chapitre 6",
+    "titre": "Le renouveau",
     "responsable": "Mariam",
     "texte": [],
     "contenu": {}

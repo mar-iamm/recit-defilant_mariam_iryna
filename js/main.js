@@ -5,7 +5,7 @@ import * as ch04 from "./chapitres/ch-04.js";
 import * as ch05 from "./chapitres/ch-05.js";
 import * as ch06 from "./chapitres/ch-06.js";
 
-gsap.registerPlugin(ScrollTrigger);
+gsap.registerPlugin(ScrollTrigger, DrawSVGPlugin);
 
 const chapterModules = [ch01, ch02, ch03, ch04, ch05, ch06];
 
