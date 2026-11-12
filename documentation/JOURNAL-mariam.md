@@ -30,3 +30,26 @@ Brainstorms:
 
 https://www.figma.com/board/o9MA4IMPa6MSshiGGNrYtd/scrollytelling_mariam_iryna?node-id=0-1&t=0Vud959ow5IN1Cu7-1
 https://www.figma.com/design/kWiW0Dv9LzEM5dikMnUNs7/scrollytelling_mariam_iryna?node-id=0-1&p=f&t=02wlbvFi95DuG3E6-0
+
+
+
+
+1. Qu’est-ce que j’ai accompli depuis le dernier bloc?
+
+J'ai crée l'arborescence VScode de notre projet et j'ai également ajouter les médias que nous allons utiliser pour notre projet. 
+
+2. Quelle a été ma principale difficulté et comment je l’ai surmontée?
+
+Le plus dur était d'obtenir des médias SVG qui étaient satisfaisant visuellement et esthétiquement par rapport à notre vision initial du projet.
+
+3. Qu’est-ce que j’ai appris que je ne savais pas avant?
+
+J'ai appris à faire des animations Gsap. C'est assez simple et c'est intéressant à jouer avec.
+
+4. Quelle est ma prochaine étape concrète?
+
+Ma prochaine étape seraient de commencer à animer ma partie, qui est chapitre 4, 5 et 6.
+
+5. Est-ce que j’ai utilisé l’IA? Si oui, pour quoi et qu’est-ce que ça m’a appris?
+
+Oui, j'ai utilisé ChatGPT afin de générer les médias SVG que nous utilisons.
