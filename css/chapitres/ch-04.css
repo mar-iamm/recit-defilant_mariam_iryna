@@ -1,0 +1,208 @@
+#ch-04 {
+  position: relative;
+  padding: 0;
+  background: #0c1219;
+  color: #f4f0e8;
+}
+
+#ch-04 > h2 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.ch04-s07 {
+  height: 360svh;
+  position: relative;
+  background: #0c1219;
+}
+
+.ch04-s07__ecran {
+  --lueur-x: 14.5%;
+  --lueur-y: 70%;
+  --rayon: clamp(65px, 6vw, 95px);
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  background: radial-gradient(ellipse at 36% 40%, #26323d, #141e29 60%, #0b1119 100%);
+}
+
+.ch04-s07__decor,
+.ch04-s07__couleurs,
+.ch04-s07__svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.ch04-s07__decor,
+.ch04-s07__couleurs {
+  overflow: hidden;
+}
+
+
+.ch04-s07__decor {
+  z-index: 0;
+}
+
+.ch04-s07__arbre {
+  position: absolute;
+  display: block;
+  width: min(130vw, 2000px);
+  height: auto;
+  max-width: none;
+  left: -10vw;
+  bottom: -10svh;
+  transform-origin: 48% 88%;
+}
+
+.ch04-s07__decor .ch04-s07__arbre {
+  filter: brightness(0.76);
+}
+
+.ch04-s07__couleurs {
+  z-index: 1;
+  -webkit-mask-image: radial-gradient(circle var(--rayon) at var(--lueur-x) var(--lueur-y), #000 0%, #000 67%, rgba(0,0,0,.75) 82%, transparent 100%);
+  mask-image: radial-gradient(circle var(--rayon) at var(--lueur-x) var(--lueur-y), #000 0%, #000 67%, rgba(0,0,0,.75) 82%, transparent 100%);
+}
+
+.ch04-s07__couleurs .ch04-s07__arbre {
+  filter: sepia(0.95) saturate(1.05) hue-rotate(7deg) brightness(1.08) contrast(1.05);
+  opacity: 1;
+}
+
+.ch04-s07__svg {
+  visibility: hidden;
+}
+
+.ch04-s07__orbite {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.ch04-s07__halo {
+  position: absolute;
+  width: calc(var(--rayon) * 2);
+  height: calc(var(--rayon) * 2);
+  left: 0;
+  top: 0;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 232, 188, .30) 0%, rgba(232, 177, 100, .14) 36%, rgba(220, 153, 73, .06) 64%, transparent 88%);
+  opacity: .60;
+}
+
+.ch04-s07__lueur {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate(-50%, -50%);
+  width: clamp(29px, 3vw, 45px);
+  height: auto;
+  max-width: none;
+  filter: sepia(1) saturate(2) hue-rotate(347deg) brightness(1.6);
+}
+
+.ch04-s07__narration {
+  position: absolute;
+  z-index: 4;
+  right: 7%;
+  top: 48%;
+  transform: translateY(-50%);
+  width: min(450px, 35vw);
+  min-height: 9rem;
+  pointer-events: none;
+}
+
+.ch04-s07__phrase {
+  position: absolute;
+  top: 0;
+  left: 0;
+  margin: 0;
+  width: 100%;
+  opacity: 0;
+  font-size: clamp(1.05rem, 1.35vw, 1.3rem);
+  line-height: 1.6;
+  color: #f7f1e7;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, .95);
+}
+
+@media (max-width: 700px) {
+  .ch04-s07__ecran {
+    --rayon: 65px;
+  }
+
+  .ch04-s07__arbre {
+    width: 160vw;
+    left: -42vw;
+    bottom: -5svh;
+  }
+
+  .ch04-s07__narration {
+    top: 74%;
+    right: 7%;
+    width: min(84vw, 410px);
+    min-height: 12rem;
+  }
+
+  .ch04-s07__phrase {
+    font-size: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ch04-s07 {
+    height: auto;
+    min-height: 100svh;
+  }
+
+  .ch04-s07__ecran {
+    position: relative;
+    height: auto;
+    min-height: 100svh;
+    overflow: visible;
+    padding: 62svh 7% 2.5rem;
+  }
+
+  .ch04-s07__decor,
+  .ch04-s07__couleurs {
+    height: 62svh;
+  }
+
+  .ch04-s07__couleurs {
+    opacity: 0;
+  }
+
+  .ch04-s07__orbite {
+    display: none;
+  }
+
+  .ch04-s07__narration {
+    position: relative;
+    top: auto;
+    right: auto;
+    width: 100%;
+    min-height: 0;
+    transform: none;
+  }
+
+  .ch04-s07__phrase {
+    position: static;
+    opacity: 1;
+    visibility: visible;
+    margin-bottom: 1.25rem;
+  }
+}
