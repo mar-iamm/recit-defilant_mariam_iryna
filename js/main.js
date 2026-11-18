@@ -23,6 +23,12 @@ function createChapter(chapter, chapterModule) {
   section.id = chapter.id;
   section.querySelector("h2").textContent = chapter.titre;
 
+  const media = chapterModule.createMedia(chapter);
+
+  if (chapter.id === "ch-05") {
+    section.insertAdjacentHTML("beforeend", media);
+  }
+
   if (chapter.id !== "ch-04") {
     chapter.texte.forEach(texte => {
       const paragraphe = document.createElement("p");
@@ -31,7 +37,10 @@ function createChapter(chapter, chapterModule) {
     });
   }
 
-  section.insertAdjacentHTML("beforeend", chapterModule.createMedia(chapter));
+  if (chapter.id !== "ch-05") {
+    section.insertAdjacentHTML("beforeend", media);
+  }
+
   return section;
 }
 
