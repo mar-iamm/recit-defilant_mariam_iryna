@@ -9,23 +9,33 @@
 <body>
   <main id="recit"></main>
 
+  <template id="chapitre-template">
+    <section class="chapitre">
+      <h2></h2>
+    </section>
+  </template>
+
+  <template id="lueur-template">
+    <div class="lueur-orbite" aria-hidden="true">
+      <div class="lueur-halo"></div>
+      <img class="lueur-image" src="" alt="">
+    </div>
+  </template>
+
   <template id="ch04-s07-template">
     <div class="ch04-s07">
       <div class="ch04-s07__ecran">
         <div class="ch04-s07__decor" aria-hidden="true">
           <img class="ch04-s07__arbre ch04-s07__arbre--gris" src="" alt="">
         </div>
-        <div class="ch04-s07__couleurs" aria-hidden="true">
+        <div class="ch04-s07__couleurs lueur-revelation" aria-hidden="true">
           <img class="ch04-s07__arbre ch04-s07__arbre--couleur" src="" alt="">
         </div>
         <svg class="ch04-s07__svg" viewBox="0 0 1000 700" preserveAspectRatio="none" aria-hidden="true">
           <path class="ch04-s07__chemin" d=""></path>
           <path class="ch04-s07__chemin-retour" d=""></path>
         </svg>
-        <div class="ch04-s07__orbite" aria-hidden="true">
-          <div class="ch04-s07__halo"></div>
-          <img class="ch04-s07__lueur" src="" alt="">
-        </div>
+        <div class="ch04-s07__emplacement-lueur"></div>
         <div class="ch04-s07__narration">
           <p class="ch04-s07__phrase"></p>
         </div>

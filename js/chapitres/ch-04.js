@@ -1,6 +1,7 @@
 export function createMedia(chapter) {
   const template = document.querySelector("#ch04-s07-template");
-  if (!template) throw new Error("Le template ch04-s07-template est introuvable dans index.html");
+  const templateLueur = document.querySelector("#lueur-template");
+  if (!template || !templateLueur) throw new Error("Un template de la scène ou de la lueur est introuvable dans index.html");
 
   const scene = chapter.contenu.scene07;
   const bloc = template.content.firstElementChild.cloneNode(true);
@@ -10,7 +11,9 @@ export function createMedia(chapter) {
     image.src = arbre;
   });
 
-  bloc.querySelector(".ch04-s07__lueur").src = scene.lueur;
+  const lumiere = templateLueur.content.firstElementChild.cloneNode(true);
+  lumiere.querySelector(".lueur-image").src = scene.lueur;
+  bloc.querySelector(".ch04-s07__emplacement-lueur").append(lumiere);
   bloc.querySelector(".ch04-s07__chemin").setAttribute("d", scene.chemin);
   bloc.querySelector(".ch04-s07__chemin-retour").setAttribute("d", scene.cheminRetour);
 
@@ -34,10 +37,10 @@ export function animate(section, chapter) {
   const ecran = scene.querySelector(".ch04-s07__ecran");
   const chemin = scene.querySelector(".ch04-s07__chemin");
   const cheminRetour = scene.querySelector(".ch04-s07__chemin-retour");
-  const orbite = scene.querySelector(".ch04-s07__orbite");
-  const halo = scene.querySelector(".ch04-s07__halo");
-  const lueur = scene.querySelector(".ch04-s07__lueur");
-  const couleurs = scene.querySelector(".ch04-s07__couleurs");
+  const orbite = scene.querySelector(".lueur-orbite");
+  const halo = scene.querySelector(".lueur-halo");
+  const lueur = scene.querySelector(".lueur-image");
+  const couleurs = scene.querySelector(".lueur-revelation");
   const arbres = scene.querySelectorAll(".ch04-s07__arbre");
   const phrases = Array.from(scene.querySelectorAll(".ch04-s07__phrase"));
   const mm = gsap.matchMedia();

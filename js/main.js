@@ -12,30 +12,36 @@ const chapterModules = [ch01, ch02, ch03, ch04, ch05, ch06];
 async function loadChapters() {
   const response = await fetch("data/data.json");
   if (!response.ok) throw new Error("Impossible de charger data/data.json");
-  return await response.json();
+  return response.json();
 }
 
 function createChapter(chapter, chapterModule) {
-  const paragraphs = chapter.id === "ch-04"
-    ? ""
-    : chapter.texte.map(texte => `<p>${texte}</p>`).join("");
+  const template = document.querySelector("#chapitre-template");
+  if (!template) throw new Error("Le template chapitre-template est introuvable dans index.html");
 
-  return `
-    <section class="chapitre" id="${chapter.id}">
-      <h2>${chapter.titre}</h2>
-      ${paragraphs}
-      ${chapterModule.createMedia(chapter)}
-    </section>
-  `;
+  const section = template.content.firstElementChild.cloneNode(true);
+  section.id = chapter.id;
+  section.querySelector("h2").textContent = chapter.titre;
+
+  if (chapter.id !== "ch-04") {
+    chapter.texte.forEach(texte => {
+      const paragraphe = document.createElement("p");
+      paragraphe.textContent = texte;
+      section.append(paragraphe);
+    });
+  }
+
+  section.insertAdjacentHTML("beforeend", chapterModule.createMedia(chapter));
+  return section;
 }
 
 async function init() {
   const chapters = await loadChapters();
   const recit = document.querySelector("#recit");
 
-  recit.innerHTML = chapters
-    .map((chapter, index) => createChapter(chapter, chapterModules[index]))
-    .join("");
+  chapters.forEach((chapter, index) => {
+    recit.append(createChapter(chapter, chapterModules[index]));
+  });
 
   chapters.forEach((chapter, index) => {
     const section = document.getElementById(chapter.id);
