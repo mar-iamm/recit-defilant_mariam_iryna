@@ -1,3 +1,30 @@
+/* Fond global fixe : même dégradé sur tout le récit, sans coupure entre les chapitres. */
+:root {
+  --fond-foret: radial-gradient(
+    ellipse 85% 75% at 38% 45%,
+    #283742 0%,
+    #192733 42%,
+    #101b26 73%,
+    #0b131c 100%
+  );
+}
+
+html {
+  min-height: 100%;
+  background-color: #0b131c;
+  background-image: var(--fond-foret);
+  background-attachment: fixed;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+body,
+#recit,
+#recit > .chapitre {
+  background: transparent;
+}
+
 .lueur-orbite {
   position: absolute;
   z-index: 3;

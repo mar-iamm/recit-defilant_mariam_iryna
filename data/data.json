@@ -7,13 +7,7 @@
     "texte": [
       "Le silence régnait sur ce monde figé. À perte de vue, les arbres dressaient leurs silhouettes décharnées vers un ciel de cendres. Tout n'était que nuances de gris, de noir et de blanc, comme si le temps s'était arrêté. Pourtant, au cœur de cette forêt plongée dans un deuil monochrome, une petite étincelle se mit à palpiter. En avançant doucement, cette lumière ne repoussait pas seulement les ombres : elle révélait une vérité oubliée. Dans son sillage, le gris laissait place à l'émeraude vibrante de la mousse et au brun de la terre. La lumière tremblota, comprenant un secret millénaire. Ce monde d'apparence stérile n'était pas mort. Il s'était simplement endormi, attendant patiemment qu'une lueur vienne le tirer de son profond sommeil."
     ],
-    "contenu": {
-      "scene01": {
-        "calques": [
-        ],
-        "lueur": "assets/images/20_lueur.svg"
-      }
-    }
+    "contenu": {}
   },
   {
     "id": "ch-02",
@@ -68,7 +62,17 @@
       },
       "scene08": {
         "texteDebut": 8,
-        "texteFin": 10
+        "texteFin": 10,
+        "calques": [
+          {
+            "id": "arbre-tordu",
+            "src": "assets/images/30_arbre_tordu.svg"
+          },
+          {
+            "id": "sol-foret",
+            "src": "assets/images/25_sol_foret.svg"
+          }
+        ]
       }
     }
   },

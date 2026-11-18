@@ -22,22 +22,44 @@
     </div>
   </template>
 
-  <template id="ch04-s07-template">
-    <div class="ch04-s07">
-      <div class="ch04-s07__ecran">
-        <div class="ch04-s07__decor" aria-hidden="true">
-          <img class="ch04-s07__arbre ch04-s07__arbre--gris" src="" alt="">
+  <template id="ch04-template">
+    <div class="ch04-parcours">
+      <div class="ch04-parcours__ecran">
+        <div class="ch04-parcours__monde" aria-hidden="true">
+          <div class="ch04-s07__plan">
+            <div class="ch04-s07__decor">
+              <img class="ch04-s07__arbre ch04-s07__arbre--gris" src="" alt="">
+            </div>
+            <div class="ch04-s07__couleurs lueur-revelation">
+              <img class="ch04-s07__arbre ch04-s07__arbre--couleur" src="" alt="">
+            </div>
+          </div>
+          <div class="ch04-s08__plan">
+            <div class="ch04-s08__decor">
+              <img class="ch04-s08__sol ch04-s08__sol--gris" src="" alt="">
+              <img class="ch04-s08__arbre ch04-s08__arbre--gris" src="" alt="">
+            </div>
+            <div class="ch04-s08__couleurs lueur-revelation">
+              <img class="ch04-s08__sol ch04-s08__sol--couleur" src="" alt="">
+              <img class="ch04-s08__arbre ch04-s08__arbre--couleur" src="" alt="">
+            </div>
+          </div>
         </div>
-        <div class="ch04-s07__couleurs lueur-revelation" aria-hidden="true">
-          <img class="ch04-s07__arbre ch04-s07__arbre--couleur" src="" alt="">
-        </div>
+
         <svg class="ch04-s07__svg" viewBox="0 0 1000 700" preserveAspectRatio="none" aria-hidden="true">
           <path class="ch04-s07__chemin" d=""></path>
           <path class="ch04-s07__chemin-retour" d=""></path>
         </svg>
-        <div class="ch04-s07__emplacement-lueur"></div>
-        <div class="ch04-s07__narration">
-          <p class="ch04-s07__phrase"></p>
+
+        <div class="ch04-parcours__emplacement-lueur"></div>
+
+        <div class="ch04-parcours__narration">
+          <div class="ch04-s07__narration">
+            <p class="ch04-s07__phrase"></p>
+          </div>
+          <div class="ch04-s08__narration">
+            <p class="ch04-s08__phrase"></p>
+          </div>
         </div>
       </div>
     </div>
