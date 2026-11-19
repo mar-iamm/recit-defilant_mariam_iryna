@@ -1,3 +1,4 @@
+
 #ch-04 {
   position: relative;
   padding: 0;
@@ -33,37 +34,31 @@
 
 .ch04-parcours__monde {
   position: absolute;
-  inset: 0 auto auto 0;
+  inset: 0;
   width: 100%;
-  height: 200%;
+  height: 100%;
   z-index: 0;
   pointer-events: none;
-  will-change: transform;
-  background: transparent;
-  /* Fondu du bas : les racines s'estompent avant le bord de l'écran, donc la coupure ne se voit plus */
-  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100svh - 18svh), transparent 100svh);
-  mask-image: linear-gradient(to bottom, #000 calc(100svh - 18svh), transparent 100svh);
 }
 
 .ch04-s07__plan,
 .ch04-s08__plan {
   position: absolute;
-  left: 0;
+  inset: 0;
   width: 100%;
-  height: 50%;
+  height: 100%;
   overflow: visible;
   background: transparent;
+  pointer-events: none;
+  will-change: transform, opacity;
 }
 
 .ch04-s07__plan {
-  top: 0;
-  background: transparent;
+  z-index: 2;
 }
 
-/* Le plan 8 occupe le même écran que le plan 7 (transition en dézoom) */
 .ch04-s08__plan {
-  top: 0;
-  background: transparent;
+  z-index: 1;
 }
 
 .ch04-s07__decor,
@@ -75,8 +70,8 @@
   width: 100%;
   height: 100%;
   overflow: visible;
-  pointer-events: none;
   background: transparent;
+  pointer-events: none;
 }
 
 .ch04-s07__decor,
@@ -110,12 +105,16 @@
 
 .ch04-s08__arbre {
   position: absolute;
+  z-index: 1;
   display: block;
-  width: min(112vw, 1600px);
-  height: auto;
+  left: 50%;
+  bottom: 2svh;
+  width: min(170vw, 2200px);
+  height: min(170vw, 2200px);
   max-width: none;
-  left: var(--s08-gauche, -10vw);
-  bottom: var(--s08-bas, -10svh);
+  transform: translateX(-50%);
+  object-fit: contain;
+  object-position: center bottom;
 }
 
 .ch04-s08__decor .ch04-s08__arbre {
@@ -123,24 +122,6 @@
 }
 
 .ch04-s08__couleurs .ch04-s08__arbre {
-  filter: sepia(0.85) saturate(0.90) hue-rotate(5deg) brightness(1.02);
-}
-
-.ch04-s08__sol {
-  position: absolute;
-  display: block;
-  width: min(112vw, 1600px);
-  height: auto;
-  max-width: none;
-  left: var(--s08-gauche, -10vw);
-  bottom: var(--s08-bas, -10svh);
-}
-
-.ch04-s08__decor .ch04-s08__sol {
-  filter: brightness(0.78);
-}
-
-.ch04-s08__couleurs .ch04-s08__sol {
   filter: sepia(0.85) saturate(0.90) hue-rotate(5deg) brightness(1.02);
 }
 
@@ -189,13 +170,6 @@
     bottom: -5svh;
   }
 
-  .ch04-s08__arbre,
-  .ch04-s08__sol {
-    width: 185vw;
-    left: var(--s08-gauche, -65vw);
-    bottom: var(--s08-bas, -6svh);
-  }
-
   .ch04-parcours__narration {
     top: 75%;
     right: 7%;
@@ -224,15 +198,15 @@
     position: relative;
     height: auto;
     transform: none !important;
-    -webkit-mask-image: none;
-    mask-image: none;
   }
 
   .ch04-s07__plan,
   .ch04-s08__plan {
     position: relative;
-    top: auto;
+    inset: auto;
     height: 64svh;
+    opacity: 1 !important;
+    transform: none !important;
   }
 
   .ch04-s07__couleurs,

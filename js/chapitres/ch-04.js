@@ -1,20 +1,10 @@
+
 export function createMedia(chapter) {
   const template = document.querySelector("#ch04-template");
   const templateLueur = document.querySelector("#lueur-template");
   const scene07 = chapter.contenu.scene07;
   const scene08 = chapter.contenu.scene08;
-
-  if (!template || !templateLueur) {
-    throw new Error("Template du chapitre 4 ou de la lueur introuvable dans index.html");
-  }
-
-  const arbre08 = scene08?.calques?.find(calque => calque.id === "arbre-tordu");
-  const sol08 = scene08?.calques?.find(calque => calque.id === "sol-foret");
-
-  if (!scene07?.calques?.[0]?.src || !arbre08?.src || !sol08?.src) {
-    throw new Error("Médias des scènes 7 et 8 manquants dans data.json");
-  }
-
+  const arbre08 = scene08.calques.find(calque => calque.id === "arbre-tordu");
   const bloc = template.content.firstElementChild.cloneNode(true);
 
   bloc.querySelectorAll(".ch04-s07__arbre").forEach(image => {
@@ -25,9 +15,7 @@ export function createMedia(chapter) {
     image.src = arbre08.src;
   });
 
-  bloc.querySelectorAll(".ch04-s08__sol").forEach(image => {
-    image.src = sol08.src;
-  });
+  bloc.querySelectorAll(".ch04-s08__sol").forEach(image => image.remove());
 
   const lumiere = templateLueur.content.firstElementChild.cloneNode(true);
   lumiere.querySelector(".lueur-image").src = scene07.lueur;
@@ -56,7 +44,7 @@ export function createMedia(chapter) {
   return bloc.outerHTML;
 }
 
-export function animate(section, chapter) {
+export function animate(section) {
   const parcours = section.querySelector(".ch04-parcours");
   if (!parcours) return;
 
@@ -74,12 +62,10 @@ export function animate(section, chapter) {
   const phrases08 = Array.from(parcours.querySelectorAll(".ch04-s08__phrase"));
 
   const mm = gsap.matchMedia();
-
   const ORIGINE = { x: 0.145, y: 0.70 };
   const ECHELLE = 0.35;
-  const DECALAGE_ARBRE = 0.12;
-  const LUEUR_DEBUT = { x: ORIGINE.x + DECALAGE_ARBRE, y: 0.58 };
-  const LUEUR_FIN = { x: ORIGINE.x + DECALAGE_ARBRE + 0.02, y: 0.68 };
+  const LUEUR_DEBUT = { x: 0.50, y: 0.44 };
+  const LUEUR_FIN = { x: 0.50, y: 0.67 };
   const RAYON_SCENE8 = { debut: 0.80, stable: 0.70 };
   const T_LUEUR = 0.92;
 
@@ -123,20 +109,21 @@ export function animate(section, chapter) {
     const effet = {
       facteur: 1,
       intensite: 0.62,
-      faiblesse: 0,
       scene08: 0,
       presence: 1
     };
 
     let rayonBase = mesurerRayon();
-
     const camera = { z: 0 };
 
     function appliquerCamera() {
-      gsap.set(plan07, { scale: Math.pow(ECHELLE, camera.z) });
+      gsap.set(plan07, {
+        scale: Math.pow(ECHELLE, camera.z)
+      });
+
       gsap.set(plan08, {
         scale: Math.pow(ECHELLE, camera.z - 1),
-        x: ecran.clientWidth * DECALAGE_ARBRE * camera.z
+        x: 0
       });
     }
 
@@ -148,7 +135,6 @@ export function animate(section, chapter) {
 
       couchesCouleurs.forEach(couche => {
         const rect = couche.getBoundingClientRect();
-
         const echelle = couche.offsetWidth > 0 ? rect.width / couche.offsetWidth : 1;
         const x = (centreX - rect.left) / echelle;
         const y = (centreY - rect.top) / echelle;
@@ -162,27 +148,49 @@ export function animate(section, chapter) {
 
       halo.style.width = `${rayon * 2}px`;
       halo.style.height = `${rayon * 2}px`;
+
       const fondu = effet.scene08;
 
-      halo.style.opacity = String((effet.intensite + (1 - effet.intensite) * fondu) * effet.presence);
+      halo.style.opacity = String(
+        (effet.intensite + (1 - effet.intensite) * fondu) * effet.presence
+      );
 
-      const opaciteLueur = Math.max(0.2, Math.min(1,
-        0.70 + effet.intensite * 0.30 - effet.faiblesse * 0.42
-      ));
+      const opaciteLueur = Math.max(
+        0.2,
+        Math.min(1, 0.70 + effet.intensite * 0.30)
+      );
 
-      lueur.style.opacity = String((opaciteLueur + (1 - opaciteLueur) * fondu) * effet.presence);
+      lueur.style.opacity = String(
+        (opaciteLueur + (1 - opaciteLueur) * fondu) * effet.presence
+      );
     }
 
-    gsap.set([plan07, plan08], {
+    gsap.set(plan07, {
       transformOrigin: `${ORIGINE.x * 100}% ${ORIGINE.y * 100}%`
     });
 
-    gsap.set(plan07, { x: 0, y: 0, autoAlpha: 1, scale: 1 });
-    gsap.set(plan08, { x: 0, y: 0, autoAlpha: 0, scale: 1 / ECHELLE });
+    gsap.set(plan08, {
+      transformOrigin: "50% 50%"
+    });
+
+    gsap.set(plan07, {
+      x: 0,
+      y: 0,
+      autoAlpha: 0,
+      scale: 1
+    });
+
+    gsap.set(plan08, {
+      x: 0,
+      y: 0,
+      autoAlpha: 0,
+      scale: 1 / ECHELLE
+    });
 
     gsap.set(orbite, {
       x: montee[0].x,
-      y: montee[0].y
+      y: montee[0].y,
+      autoAlpha: 0
     });
 
     gsap.set(phrases, {
@@ -208,6 +216,20 @@ export function animate(section, chapter) {
       },
       onUpdate: actualiserHalo
     });
+
+    tl.to(plan07, {
+      autoAlpha: 1,
+      duration: 0.20,
+      ease: "none",
+      onUpdate: actualiserHalo
+    }, 0);
+
+    tl.to(orbite, {
+      autoAlpha: 1,
+      duration: 0.20,
+      ease: "none",
+      onUpdate: actualiserHalo
+    }, 0);
 
     tl.to(effet, {
       presence: 0,
@@ -251,8 +273,12 @@ export function animate(section, chapter) {
       onUpdate: actualiserHalo
     }, 0.74);
 
-    tl.fromTo(branches,
-      { rotation: -0.5, x: -2 },
+    tl.fromTo(
+      branches,
+      {
+        rotation: -0.5,
+        x: -2
+      },
       {
         rotation: 0.8,
         x: 3,
@@ -319,101 +345,49 @@ export function animate(section, chapter) {
       );
     });
 
-    tl.to(effet, {
-      facteur: 1.28,
-      intensite: 0.96,
-      duration: 0.090,
-      ease: "sine.inOut",
-      onUpdate: actualiserHalo
-    }, 0.258);
-
-    tl.to(effet, {
-      facteur: 1.12,
-      intensite: 0.62,
-      duration: 0.065,
-      ease: "sine.inOut",
-      onUpdate: actualiserHalo
-    }, 0.348);
-
-    tl.to(effet, {
-      facteur: 1.21,
-      intensite: 0.96,
-      duration: 0.018,
-      ease: "sine.inOut",
-      onUpdate: actualiserHalo
-    }, 0.632);
-
-    tl.to(effet, {
-      facteur: 1.09,
-      intensite: 0.31,
-      duration: 0.017,
-      ease: "sine.inOut",
-      onUpdate: actualiserHalo
-    }, 0.650);
-
-    tl.to(effet, {
-      facteur: 1.26,
-      intensite: 1.00,
-      duration: 0.018,
-      ease: "sine.inOut",
-      onUpdate: actualiserHalo
-    }, 0.667);
-
-    tl.to(effet, {
-      facteur: 1.07,
-      intensite: 0.28,
-      duration: 0.016,
-      ease: "sine.inOut",
-      onUpdate: actualiserHalo
-    }, 0.685);
-
-    tl.to(effet, {
-      facteur: 1.30,
-      intensite: 1.00,
-      duration: 0.019,
-      ease: "sine.inOut",
-      onUpdate: actualiserHalo
-    }, 0.701);
-
-    tl.to(effet, {
-      facteur: 1.12,
-      intensite: 0.55,
-      duration: 0.018,
-      ease: "sine.inOut",
-      onUpdate: actualiserHalo
-    }, 0.720);
-
-    tl.to(effet, {
-      facteur: 1.52,
-      intensite: 0.82,
-      duration: 0.26,
-      ease: "sine.inOut",
-      onUpdate: actualiserHalo
-    }, 0.74);
+    [
+      { t: 0.258, facteur: 1.28, intensite: 0.96, duree: 0.090 },
+      { t: 0.348, facteur: 1.12, intensite: 0.62, duree: 0.065 },
+      { t: 0.632, facteur: 1.21, intensite: 0.96, duree: 0.018 },
+      { t: 0.650, facteur: 1.09, intensite: 0.31, duree: 0.017 },
+      { t: 0.667, facteur: 1.26, intensite: 1.00, duree: 0.018 },
+      { t: 0.685, facteur: 1.07, intensite: 0.28, duree: 0.016 },
+      { t: 0.701, facteur: 1.30, intensite: 1.00, duree: 0.019 },
+      { t: 0.720, facteur: 1.12, intensite: 0.55, duree: 0.018 },
+      { t: 0.740, facteur: 1.52, intensite: 0.82, duree: 0.260 }
+    ].forEach(({ t, facteur, intensite, duree }) => {
+      tl.to(effet, {
+        facteur,
+        intensite,
+        duration: duree,
+        ease: "sine.inOut",
+        onUpdate: actualiserHalo
+      }, t);
+    });
 
     tl.to(camera, {
       z: 1,
       duration: 0.67,
-      ease: "sine.inOut",
+      ease: "none",
       onUpdate: () => {
         appliquerCamera();
         actualiserHalo();
       }
     }, 1.00);
 
-    tl.to(plan08, {
-      autoAlpha: 1,
-      duration: 0.06,
-      ease: "none",
-      onUpdate: actualiserHalo
-    }, 1.00);
-
     tl.to(plan07, {
       autoAlpha: 0,
-      duration: 0.02,
-      ease: "none",
+      duration: 0.18,
+      ease: "sine.inOut",
       onUpdate: actualiserHalo
-    }, 1.06);
+    }, 0.94);
+
+    tl.to(plan08, {
+      autoAlpha: 1,
+      duration: 0.30,
+      ease: "sine.inOut",
+      onUpdate: actualiserHalo
+    }, 1.12);
 
     tl.set(orbite, {
       x: () => ecran.clientWidth * LUEUR_DEBUT.x,
@@ -424,14 +398,13 @@ export function animate(section, chapter) {
       x: () => ecran.clientWidth * LUEUR_FIN.x,
       y: () => ecran.clientHeight * LUEUR_FIN.y,
       duration: 0.45,
-      ease: "sine.inOut",
+      ease: "none",
       onUpdate: actualiserHalo
     }, T_LUEUR + 0.30);
 
     tl.to(effet, {
       facteur: RAYON_SCENE8.stable,
       intensite: 0.16,
-      faiblesse: 1,
       duration: 0.24,
       ease: "sine.out",
       onUpdate: actualiserHalo
@@ -473,6 +446,20 @@ export function animate(section, chapter) {
         }, t);
       });
     }
+
+    tl.to(plan08, {
+      autoAlpha: 0,
+      duration: 0.55,
+      ease: "sine.inOut",
+      onUpdate: actualiserHalo
+    }, 1.92);
+
+    tl.to(effet, {
+      presence: 0,
+      duration: 0.52,
+      ease: "sine.inOut",
+      onUpdate: actualiserHalo
+    }, 1.95);
 
     function ajusterAuResize() {
       montee.splice(0, montee.length, ...pointsDuChemin(chemin));
