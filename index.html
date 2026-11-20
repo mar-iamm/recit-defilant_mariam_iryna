@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -6,14 +5,83 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Lueur</title>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/chapitres/ch-05.css">
 </head>
 <body>
   <main id="recit"></main>
-    
-  
+
+  <template id="chapitre-template">
+    <section class="chapitre">
+      <h2></h2>
+    </section>
+  </template>
+
+  <template id="ch05-intro-template">
+    <div class="ch05-intro">
+      <div class="ch05-intro__ecran">
+        <div class="ch05-intro__contenu" aria-hidden="true">
+          <p class="ch05-intro__numero"></p>
+          <p class="ch05-intro__titre"></p>
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <template id="lueur-template">
+    <div class="lueur-orbite" aria-hidden="true">
+      <div class="lueur-halo"></div>
+      <img class="lueur-image" src="" alt="">
+    </div>
+  </template>
+
+  <template id="ch04-template">
+    <div class="ch04-parcours">
+      <div class="ch04-parcours__ecran">
+        <div class="ch04-parcours__monde" aria-hidden="true">
+          <div class="ch04-s07__plan">
+            <div class="ch04-s07__decor">
+              <img class="ch04-s07__arbre ch04-s07__arbre--gris" src="" alt="">
+            </div>
+            <div class="ch04-s07__couleurs lueur-revelation">
+              <img class="ch04-s07__arbre ch04-s07__arbre--couleur" src="" alt="">
+            </div>
+          </div>
+          <div class="ch04-s08__plan">
+            <div class="ch04-s08__decor">
+              <img class="ch04-s08__sol ch04-s08__sol--gris" src="" alt="">
+              <img class="ch04-s08__arbre ch04-s08__arbre--gris" src="" alt="">
+            </div>
+            <div class="ch04-s08__couleurs lueur-revelation">
+              <img class="ch04-s08__sol ch04-s08__sol--couleur" src="" alt="">
+              <img class="ch04-s08__arbre ch04-s08__arbre--couleur" src="" alt="">
+            </div>
+          </div>
+        </div>
+
+        <svg class="ch04-s07__svg" viewBox="0 0 1000 700" preserveAspectRatio="none" aria-hidden="true">
+          <path class="ch04-s07__chemin" d=""></path>
+          <path class="ch04-s07__chemin-retour" d=""></path>
+        </svg>
+
+        <div class="ch04-parcours__emplacement-lueur"></div>
+
+        <div class="ch04-parcours__narration">
+          <div class="ch04-s07__narration">
+            <p class="ch04-s07__phrase"></p>
+          </div>
+          <div class="ch04-s08__narration">
+            <p class="ch04-s08__phrase"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </template>
+
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/DrawSVGPlugin.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/MotionPathPlugin.min.js"></script>
   <script type="module" src="js/main.js"></script>
 </body>
 </html>

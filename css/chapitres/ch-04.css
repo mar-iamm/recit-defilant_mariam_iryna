@@ -1,0 +1,235 @@
+
+#ch-04 {
+  position: relative;
+  padding: 0;
+  color: #f4f0e8;
+  background: transparent;
+}
+
+#ch-04 > h2 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.ch04-parcours {
+  position: relative;
+  height: 650svh;
+  background: transparent;
+}
+
+.ch04-parcours__ecran {
+  --rayon: clamp(65px, 6vw, 95px);
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  background: transparent;
+}
+
+.ch04-parcours__monde {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.ch04-s07__plan,
+.ch04-s08__plan {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  background: transparent;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.ch04-s07__plan {
+  z-index: 2;
+}
+
+.ch04-s08__plan {
+  z-index: 1;
+}
+
+.ch04-s07__decor,
+.ch04-s07__couleurs,
+.ch04-s08__decor,
+.ch04-s08__couleurs {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  background: transparent;
+  pointer-events: none;
+}
+
+.ch04-s07__decor,
+.ch04-s08__decor {
+  z-index: 0;
+}
+
+.ch04-s07__couleurs,
+.ch04-s08__couleurs {
+  z-index: 1;
+}
+
+.ch04-s07__arbre {
+  position: absolute;
+  display: block;
+  width: min(130vw, 2000px);
+  height: auto;
+  max-width: none;
+  left: -10vw;
+  bottom: -10svh;
+  transform-origin: 48% 88%;
+}
+
+.ch04-s07__decor .ch04-s07__arbre {
+  filter: brightness(0.76);
+}
+
+.ch04-s07__couleurs .ch04-s07__arbre {
+  filter: sepia(0.95) saturate(1.05) hue-rotate(7deg) brightness(1.08) contrast(1.05);
+}
+
+.ch04-s08__arbre {
+  position: absolute;
+  z-index: 1;
+  display: block;
+  left: 50%;
+  bottom: 2svh;
+  width: min(170vw, 2200px);
+  height: min(170vw, 2200px);
+  max-width: none;
+  transform: translateX(-50%);
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+.ch04-s08__decor .ch04-s08__arbre {
+  filter: brightness(0.78);
+}
+
+.ch04-s08__couleurs .ch04-s08__arbre {
+  filter: sepia(0.85) saturate(0.90) hue-rotate(5deg) brightness(1.02);
+}
+
+.ch04-s07__svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.ch04-parcours__narration {
+  position: absolute;
+  z-index: 4;
+  right: 7%;
+  top: 48%;
+  transform: translateY(-50%);
+  width: min(450px, 35vw);
+  min-height: 9rem;
+  pointer-events: none;
+}
+
+.ch04-s07__phrase,
+.ch04-s08__phrase {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  margin: 0;
+  opacity: 0;
+  font-size: clamp(1.05rem, 1.35vw, 1.3rem);
+  line-height: 1.6;
+  color: #f7f1e7;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, .95);
+}
+
+@media (max-width: 700px) {
+  .ch04-parcours__ecran {
+    --rayon: 65px;
+  }
+
+  .ch04-s07__arbre {
+    width: 160vw;
+    left: -42vw;
+    bottom: -5svh;
+  }
+
+  .ch04-parcours__narration {
+    top: 75%;
+    right: 7%;
+    width: min(84vw, 410px);
+    min-height: 12rem;
+  }
+
+  .ch04-s07__phrase,
+  .ch04-s08__phrase {
+    font-size: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ch04-parcours {
+    height: auto;
+  }
+
+  .ch04-parcours__ecran {
+    position: relative;
+    height: auto;
+    overflow: visible;
+  }
+
+  .ch04-parcours__monde {
+    position: relative;
+    height: auto;
+    transform: none !important;
+  }
+
+  .ch04-s07__plan,
+  .ch04-s08__plan {
+    position: relative;
+    inset: auto;
+    height: 64svh;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .ch04-s07__couleurs,
+  .ch04-s08__couleurs,
+  .ch04-parcours .lueur-orbite {
+    display: none;
+  }
+
+  .ch04-parcours__narration {
+    position: relative;
+    top: auto;
+    right: auto;
+    transform: none;
+    width: auto;
+    min-height: 0;
+    padding: 1.5rem 7% 3rem;
+  }
+
+  .ch04-s07__phrase,
+  .ch04-s08__phrase {
+    position: relative;
+    opacity: 1;
+    visibility: visible;
+    margin: 0 0 1rem;
+  }
+}

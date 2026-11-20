@@ -53,3 +53,26 @@ Ma prochaine étape seraient de commencer à animer ma partie, qui est chapitre 
 5. Est-ce que j’ai utilisé l’IA? Si oui, pour quoi et qu’est-ce que ça m’a appris?
 
 Oui, j'ai utilisé ChatGPT afin de générer les médias SVG que nous utilisons.
+
+
+
+1. Qu’est-ce que j’ai accompli depuis le dernier bloc?
+
+J'ai complétée complètement le chapitre 4 scène 1.
+
+2. Quelle a été ma principale difficulté et comment je l’ai surmontée?
+
+Principalement c'était de faire la trajectoire de la lueur.
+
+4. Qu’est-ce que j’ai appris que je ne savais pas avant?
+
+J'ai appris à faire la trajectoire de la lueur de manière différente que linéaire en faisant essaie-erreur.
+
+4. Quelle est ma prochaine étape concrète?
+
+Ma prochaine étape est de compléter le chapitre 4 scène 2 et de également faire le chapitre 5 scène 1.
+
+5. Est-ce que j’ai utilisé l’IA? Si oui, pour quoi et qu’est-ce que ça m’a appris?
+
+Non.
+
