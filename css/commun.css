@@ -1,3 +1,4 @@
+
 :root {
   --fond-foret: radial-gradient(
     ellipse 85% 75% at 38% 45%,
@@ -89,4 +90,40 @@ body {
     rgba(0, 0, 0, .75) 82%,
     transparent 100%
   );
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #ch-04 .ch04-parcours__narration,
+  #ch-05 .ch05-voyage__narration {
+    top: auto;
+    right: auto;
+    bottom: 8svh;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(700px, 85vw);
+    text-align: center;
+  }
+
+  #ch-04 .ch04-s07__phrase,
+  #ch-04 .ch04-s08__phrase,
+  #ch-05 .ch05-voyage__phrase {
+    font-size: clamp(1.5rem, 2vw, 2rem);
+    line-height: 1.5;
+    text-align: center;
+  }
+}
+
+@media (max-width: 700px) and (prefers-reduced-motion: no-preference) {
+  #ch-04 .ch04-parcours__narration,
+  #ch-05 .ch05-voyage__narration {
+    bottom: 7.5rem;
+    width: 88vw;
+  }
+
+  #ch-04 .ch04-s07__phrase,
+  #ch-04 .ch04-s08__phrase,
+  #ch-05 .ch05-voyage__phrase {
+    font-size: clamp(1.2rem, 4.5vw, 1.5rem);
+    line-height: 1.45;
+  }
 }
