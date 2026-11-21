@@ -1,87 +1,291 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lueur</title>
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/chapitres/ch-05.css">
-</head>
-<body>
-  <main id="recit"></main>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lueur</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/chapitres/ch-05.css" />
+    <link rel="stylesheet" href="css/navigation.css" />
+    <link rel="stylesheet" href="css/chapitres/ch-01.css" />
+    <link rel="icon" href="assets/images/20_lueur.svg" type="image/x-icon" />
+    <!-- typo-->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ingrid+Darling&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="navigation" v-cloak>
+      <nav class="chapitres-nav" aria-label="Navigation entre les chapitres">
+        <ol>
+          <li v-for="(chapter, index) in chapters" :key="chapter.id">
+            <a
+              :href="'#' + chapter.id"
+              :class="{ actif: index === activeChapterIndex }"
+              :aria-current="index === activeChapterIndex ? 'location' : null"
+              @click.prevent="goTo(chapter.id)"
+            >
+              {{ chapter.titre }}
+            </a>
+          </li>
+        </ol>
+      </nav>
+    </div>
 
-  <template id="chapitre-template">
-    <section class="chapitre">
-      <h2></h2>
-    </section>
-  </template>
+    <div id="barre-progression" v-cloak>
+      <div
+        class="progression"
+        :style="{ transform: 'scaleX(' + progress + ')' }"
+      ></div>
+    </div>
 
-  <template id="ch05-intro-template">
-    <div class="ch05-intro">
-      <div class="ch05-intro__ecran">
-        <div class="ch05-intro__contenu" aria-hidden="true">
-          <p class="ch05-intro__numero"></p>
-          <p class="ch05-intro__titre"></p>
-        </div>
+    <main id="recit" class="recit">
+      <section
+        id="chapitres"
+        class="recit__chapitres"
+        aria-label="Chapitres du récit"
+      >
+        <!-- Chapitre 1 --------------------------------------------------------------------------------->
+        <section id="ch-01" class="chapitre">
+          <h2></h2>
+          <div class="ch01-scene">
+            <div class="ch01-scene__fond"></div>
+            <div class="ch01-scene__back" aria-hidden="true">
+              <img
+                class="ch01-scene__bois-brumeux ch01-scene__bois-brumeux--1"
+                src="assets/images/03_bois_brumeux.svg"
+                alt=""
+              />
+              <img
+                class="ch01-scene__bois-brumeux ch01-scene__bois-brumeux--2"
+                src="assets/images/03_bois_brumeux.svg"
+                alt=""
+              />
+              <img
+                class="ch01-scene__bois-brumeux ch01-scene__bois-brumeux--3"
+                src="assets/images/03_bois_brumeux.svg"
+                alt=""
+              />
+            </div>
+            <div class="ch01-scene__middle" aria-hidden="true">
+              <img
+                class="ch01-scene__bois-mort ch01-scene__bois-mort--1"
+                src="assets/images/17_bois_mort_mousse.svg"
+                alt=""
+              />
+              <img
+                class="ch01-scene__bois-mort ch01-scene__bois-mort--2"
+                src="assets/images/17_bois_mort_mousse.svg"
+                alt=""
+              />
+            </div>
+            <div class="ch01-scene__front" aria-hidden="true">
+              <img
+                class="ch01-scene__arbre ch01-scene__arbre--1"
+                src="assets/images/04_arbre_penche.svg"
+                alt=""
+              />
+              <img
+                class="ch01-scene__arbre ch01-scene__arbre--2"
+                src="assets/images/04_arbre_penche.svg"
+                alt=""
+              />
+            </div>
+            <div class="ch01-scene__titre">
+              <p>La Lueur</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Chapitre 2 --------------------------------------------------------------------------------->
+        <section id="ch-02" class="chapitre">
+          <h2></h2>
+        </section>
+
+        <section id="ch-03" class="chapitre">
+          <h2></h2>
+        </section>
+        <!-- Chapitre 4 --------------------------------------------------------------------------------->
+        <section id="ch-04" class="chapitre">
+          <h2></h2>
+
+          <div class="ch04-parcours">
+            <div class="ch04-parcours__ecran">
+              <div class="ch04-parcours__monde" aria-hidden="true">
+                <div class="ch04-s07__plan">
+                  <div class="ch04-s07__decor">
+                    <img
+                      class="ch04-s07__arbre ch04-s07__arbre--gris"
+                      src=""
+                      alt=""
+                    />
+                  </div>
+
+                  <div class="ch04-s07__couleurs lueur-revelation">
+                    <img
+                      class="ch04-s07__arbre ch04-s07__arbre--couleur"
+                      src=""
+                      alt=""
+                    />
+                  </div>
+                </div>
+
+                <div class="ch04-s08__plan">
+                  <div class="ch04-s08__decor">
+                    <img
+                      class="ch04-s08__arbre ch04-s08__arbre--gris"
+                      src=""
+                      alt=""
+                    />
+                  </div>
+
+                  <div class="ch04-s08__couleurs lueur-revelation">
+                    <img
+                      class="ch04-s08__arbre ch04-s08__arbre--couleur"
+                      src=""
+                      alt=""
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <svg
+                class="ch04-s07__svg"
+                viewBox="0 0 1000 700"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <path class="ch04-s07__chemin" d=""></path>
+                <path class="ch04-s07__chemin-retour" d=""></path>
+              </svg>
+
+              <div class="ch04-parcours__emplacement-lueur"></div>
+
+              <div class="ch04-parcours__narration">
+                <div class="ch04-s07__narration">
+                  <p class="ch04-s07__phrase"></p>
+                </div>
+
+                <div class="ch04-s08__narration">
+                  <p class="ch04-s08__phrase"></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- Chapitre 5 --------------------------------------------------------------------------------->
+        <section id="ch-05" class="chapitre">
+          <h2></h2>
+
+          <div class="ch05-intro">
+            <div class="ch05-intro__ecran">
+              <div class="ch05-intro__contenu">
+                <p class="ch05-intro__numero"></p>
+                <p class="ch05-intro__titre"></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="ch05-voyage">
+            <div class="ch05-voyage__ecran">
+              <div
+                class="ch05-voyage__plan ch05-voyage__plan--arbre"
+                aria-hidden="true"
+              >
+                <div class="ch05-voyage__decor">
+                  <img class="ch05-voyage__arbre" src="" alt="" />
+                </div>
+
+                <div class="ch05-voyage__couleurs lueur-revelation">
+                  <img class="ch05-voyage__arbre" src="" alt="" />
+                </div>
+              </div>
+
+              <div class="ch05-voyage__fenetre ch05-voyage__fenetre--ecorce">
+                <div
+                  class="ch05-voyage__plan ch05-voyage__plan--ecorce"
+                  aria-hidden="true"
+                >
+                  <div class="ch05-voyage__decor">
+                    <img class="ch05-voyage__interieur" src="" alt="" />
+                  </div>
+
+                  <div class="ch05-voyage__couleurs lueur-revelation">
+                    <img class="ch05-voyage__interieur" src="" alt="" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="ch05-voyage__fenetre ch05-voyage__fenetre--parois">
+                <div
+                  class="ch05-voyage__plan ch05-voyage__plan--parois"
+                  aria-hidden="true"
+                >
+                  <div class="ch05-voyage__decor">
+                    <img class="ch05-voyage__interieur" src="" alt="" />
+                  </div>
+
+                  <div class="ch05-voyage__couleurs lueur-revelation">
+                    <img class="ch05-voyage__interieur" src="" alt="" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="ch05-voyage__fenetre ch05-voyage__fenetre--coeur">
+                <div
+                  class="ch05-voyage__plan ch05-voyage__plan--coeur"
+                  aria-hidden="true"
+                >
+                  <div class="ch05-voyage__decor">
+                    <img class="ch05-voyage__interieur" src="" alt="" />
+                  </div>
+
+                  <div class="ch05-voyage__couleurs lueur-revelation">
+                    <img class="ch05-voyage__interieur" src="" alt="" />
+                  </div>
+                </div>
+              </div>
+
+              <svg
+                class="ch05-voyage__svg"
+                viewBox="0 0 1000 700"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <path class="ch05-voyage__chemin" d=""></path>
+              </svg>
+
+              <div class="ch05-voyage__emplacement-lueur"></div>
+
+              <div class="ch05-voyage__narration">
+                <p class="ch05-voyage__phrase"></p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="ch-06" class="chapitre">
+          <h2></h2>
+        </section>
+      </section>
+    </main>
+
+    <template id="lueur-template">
+      <div class="lueur-orbite" aria-hidden="true">
+        <div class="lueur-halo"></div>
+        <img class="lueur-image" src="" alt="" />
       </div>
-    </div>
-  </template>
+    </template>
 
-  <template id="lueur-template">
-    <div class="lueur-orbite" aria-hidden="true">
-      <div class="lueur-halo"></div>
-      <img class="lueur-image" src="" alt="">
-    </div>
-  </template>
-
-  <template id="ch04-template">
-    <div class="ch04-parcours">
-      <div class="ch04-parcours__ecran">
-        <div class="ch04-parcours__monde" aria-hidden="true">
-          <div class="ch04-s07__plan">
-            <div class="ch04-s07__decor">
-              <img class="ch04-s07__arbre ch04-s07__arbre--gris" src="" alt="">
-            </div>
-            <div class="ch04-s07__couleurs lueur-revelation">
-              <img class="ch04-s07__arbre ch04-s07__arbre--couleur" src="" alt="">
-            </div>
-          </div>
-          <div class="ch04-s08__plan">
-            <div class="ch04-s08__decor">
-              <img class="ch04-s08__sol ch04-s08__sol--gris" src="" alt="">
-              <img class="ch04-s08__arbre ch04-s08__arbre--gris" src="" alt="">
-            </div>
-            <div class="ch04-s08__couleurs lueur-revelation">
-              <img class="ch04-s08__sol ch04-s08__sol--couleur" src="" alt="">
-              <img class="ch04-s08__arbre ch04-s08__arbre--couleur" src="" alt="">
-            </div>
-          </div>
-        </div>
-
-        <svg class="ch04-s07__svg" viewBox="0 0 1000 700" preserveAspectRatio="none" aria-hidden="true">
-          <path class="ch04-s07__chemin" d=""></path>
-          <path class="ch04-s07__chemin-retour" d=""></path>
-        </svg>
-
-        <div class="ch04-parcours__emplacement-lueur"></div>
-
-        <div class="ch04-parcours__narration">
-          <div class="ch04-s07__narration">
-            <p class="ch04-s07__phrase"></p>
-          </div>
-          <div class="ch04-s08__narration">
-            <p class="ch04-s08__phrase"></p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </template>
-
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/DrawSVGPlugin.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/MotionPathPlugin.min.js"></script>
-  <script type="module" src="js/main.js"></script>
-</body>
+    <script src="https://cdn.jsdelivr.net/npm/vue@3.5.13/dist/vue.global.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/DrawSVGPlugin.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/MotionPathPlugin.min.js"></script>
+    <script type="module" src="js/main.js"></script>
+  </body>
 </html>

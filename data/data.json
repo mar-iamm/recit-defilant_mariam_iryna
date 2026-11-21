@@ -78,9 +78,40 @@
     "titre": "La transmission",
     "responsable": "Mariam",
     "texte": [
-      "L'étincelle n'était plus qu'une frêle braise, vacillant au bord de l'extinction. Dans un ultime élan de bravoure, elle plongea directement vers le cœur de l'arbre antique, là où le froid absolu s'était concentré. Au moment précis où elle fusionna avec le bois central, le temps fut suspendu. La lumière ne s'éteignit pas ; elle se fondit intégralement dans le géant. Soudain, une onde de choc éclatante irradia depuis le noyau. L'écorce grise se para instantanément d'un brun riche, la sève se mit à bouillonner, et le feuillage explosa en un dôme de verts chatoyants. Cette onde de couleur remonta le long du tronc avec fluidité, s'engouffrant dans les branches pour finir sa course dans la pointe des feuilles. Le titan rayonnait d'une vitalité qu'il n'avait pas connue depuis des éons."
+      "L'étincelle n'était plus qu'une frêle braise, vacillant au bord de l'extinction. Dans un ultime élan de bravoure, elle plongea directement vers le cœur de l'arbre antique, là où le froid absolu s'était concentré. Au moment précis où elle fusionna avec le bois central, le temps fut suspendu. La lumière ne s'éteignit pas. Elle se fondit intégralement dans le géant. Soudain, une onde de choc éclatante irradia depuis le noyau. L'écorce grise se para instantanément d'un brun riche, la sève se mit à bouillonner, et le feuillage explosa en un dôme de verts chatoyants. Cette onde de couleur remonta le long du tronc avec fluidité, s'engouffrant dans les branches pour finir sa course dans la pointe des feuilles. Le titan rayonnait d'une vitalité qu'il n'avait pas connue depuis des éons."
     ],
-    "contenu": {}
+    "contenu": {
+      "scene09": {
+        "texteDebut": 0,
+        "texteFin": 2,
+        "calques": [
+          {
+            "id": "arbre-tordu",
+            "src": "assets/images/30_arbre_tordu.svg"
+          }
+        ],
+        "lueur": "assets/images/20_lueur.svg",
+        "chemin": "M 500 469 C 490 433 511 401 500 362 C 487 326 513 275 500 240 C 494 218 499 200 500 185"
+      },
+      "scene10": {
+        "texteDebut": 2,
+        "texteFin": 4,
+        "calques": [
+          {
+            "id": "ecorce-avant",
+            "src": "assets/images/03_ecorce_avant.svg"
+          },
+          {
+            "id": "parois-interieures",
+            "src": "assets/images/02_parois_interieures.svg"
+          },
+          {
+            "id": "coeur-profond",
+            "src": "assets/images/01_coeur_profond.svg"
+          }
+        ]
+      }
+    }
   },
   {
     "id": "ch-06",
