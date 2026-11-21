@@ -19,7 +19,7 @@
   <template id="ch05-intro-template">
     <div class="ch05-intro">
       <div class="ch05-intro__ecran">
-        <div class="ch05-intro__contenu" aria-hidden="true">
+        <div class="ch05-intro__contenu">
           <p class="ch05-intro__numero"></p>
           <p class="ch05-intro__titre"></p>
         </div>
@@ -48,23 +48,18 @@
           </div>
           <div class="ch04-s08__plan">
             <div class="ch04-s08__decor">
-              <img class="ch04-s08__sol ch04-s08__sol--gris" src="" alt="">
               <img class="ch04-s08__arbre ch04-s08__arbre--gris" src="" alt="">
             </div>
             <div class="ch04-s08__couleurs lueur-revelation">
-              <img class="ch04-s08__sol ch04-s08__sol--couleur" src="" alt="">
               <img class="ch04-s08__arbre ch04-s08__arbre--couleur" src="" alt="">
             </div>
           </div>
         </div>
-
         <svg class="ch04-s07__svg" viewBox="0 0 1000 700" preserveAspectRatio="none" aria-hidden="true">
           <path class="ch04-s07__chemin" d=""></path>
           <path class="ch04-s07__chemin-retour" d=""></path>
         </svg>
-
         <div class="ch04-parcours__emplacement-lueur"></div>
-
         <div class="ch04-parcours__narration">
           <div class="ch04-s07__narration">
             <p class="ch04-s07__phrase"></p>
@@ -72,6 +67,58 @@
           <div class="ch04-s08__narration">
             <p class="ch04-s08__phrase"></p>
           </div>
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <template id="ch05-voyage-template">
+    <div class="ch05-voyage">
+      <div class="ch05-voyage__ecran">
+        <div class="ch05-voyage__plan ch05-voyage__plan--arbre" aria-hidden="true">
+          <div class="ch05-voyage__decor">
+            <img class="ch05-voyage__arbre" src="" alt="">
+          </div>
+          <div class="ch05-voyage__couleurs lueur-revelation">
+            <img class="ch05-voyage__arbre" src="" alt="">
+          </div>
+        </div>
+        <div class="ch05-voyage__fenetre ch05-voyage__fenetre--ecorce">
+          <div class="ch05-voyage__plan ch05-voyage__plan--ecorce" aria-hidden="true">
+            <div class="ch05-voyage__decor">
+              <img class="ch05-voyage__interieur" src="" alt="">
+            </div>
+        </div>
+          <div class="ch05-voyage__couleurs lueur-revelation">
+            <img class="ch05-voyage__interieur" src="" alt="">
+          </div>
+        </div>
+        <div class="ch05-voyage__fenetre ch05-voyage__fenetre--parois">
+          <div class="ch05-voyage__plan ch05-voyage__plan--parois" aria-hidden="true">
+            <div class="ch05-voyage__decor">
+              <img class="ch05-voyage__interieur" src="" alt="">
+            </div>
+        </div>
+          <div class="ch05-voyage__couleurs lueur-revelation">
+            <img class="ch05-voyage__interieur" src="" alt="">
+          </div>
+        </div>
+        <div class="ch05-voyage__fenetre ch05-voyage__fenetre--coeur">
+          <div class="ch05-voyage__plan ch05-voyage__plan--coeur" aria-hidden="true">
+            <div class="ch05-voyage__decor">
+              <img class="ch05-voyage__interieur" src="" alt="">
+            </div>
+        </div>
+          <div class="ch05-voyage__couleurs lueur-revelation">
+            <img class="ch05-voyage__interieur" src="" alt="">
+          </div>
+        </div>
+        <svg class="ch05-voyage__svg" viewBox="0 0 1000 700" preserveAspectRatio="none" aria-hidden="true">
+          <path class="ch05-voyage__chemin" d=""></path>
+        </svg>
+        <div class="ch05-voyage__emplacement-lueur"></div>
+        <div class="ch05-voyage__narration">
+          <p class="ch05-voyage__phrase"></p>
         </div>
       </div>
     </div>

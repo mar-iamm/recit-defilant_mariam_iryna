@@ -17,19 +17,11 @@ async function loadChapters() {
 
 function createChapter(chapter, chapterModule) {
   const template = document.querySelector("#chapitre-template");
-  if (!template) throw new Error("Le template chapitre-template est introuvable dans index.html");
-
   const section = template.content.firstElementChild.cloneNode(true);
   section.id = chapter.id;
   section.querySelector("h2").textContent = chapter.titre;
 
-  const media = chapterModule.createMedia(chapter);
-
-  if (chapter.id === "ch-05") {
-    section.insertAdjacentHTML("beforeend", media);
-  }
-
-  if (chapter.id !== "ch-04") {
+  if (chapter.id !== "ch-04" && chapter.id !== "ch-05") {
     chapter.texte.forEach(texte => {
       const paragraphe = document.createElement("p");
       paragraphe.textContent = texte;
@@ -37,10 +29,7 @@ function createChapter(chapter, chapterModule) {
     });
   }
 
-  if (chapter.id !== "ch-05") {
-    section.insertAdjacentHTML("beforeend", media);
-  }
-
+  section.insertAdjacentHTML("beforeend", chapterModule.createMedia(chapter));
   return section;
 }
 
