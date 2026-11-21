@@ -1,3 +1,4 @@
+
 export function createMedia(chapter) {
   const intro = document.querySelector("#ch05-intro-template").content.firstElementChild.cloneNode(true);
   const voyage = document.querySelector("#ch05-voyage-template").content.firstElementChild.cloneNode(true);
@@ -59,12 +60,54 @@ export function animate(section) {
     const ecorce = voyage.querySelector(".ch05-voyage__plan--ecorce");
     const parois = voyage.querySelector(".ch05-voyage__plan--parois");
     const coeur = voyage.querySelector(".ch05-voyage__plan--coeur");
+
+    const espaceSVG = "http://www.w3.org/2000/svg";
+    const filtreSVG = document.createElementNS(espaceSVG, "svg");
+    const filtre = document.createElementNS(espaceSVG, "filter");
+    const erosion = document.createElementNS(espaceSVG, "feMorphology");
+    const flouAlpha = document.createElementNS(espaceSVG, "feGaussianBlur");
+    const fusion = document.createElementNS(espaceSVG, "feComposite");
+
+    filtreSVG.setAttribute("width", "0");
+    filtreSVG.setAttribute("height", "0");
+    filtreSVG.setAttribute("aria-hidden", "true");
+    filtreSVG.style.position = "absolute";
+    filtreSVG.style.pointerEvents = "none";
+
+    filtre.setAttribute("id", "ch05-contours-doux");
+    filtre.setAttribute("x", "-10%");
+    filtre.setAttribute("y", "-10%");
+    filtre.setAttribute("width", "120%");
+    filtre.setAttribute("height", "120%");
+
+    erosion.setAttribute("in", "SourceAlpha");
+    erosion.setAttribute("operator", "erode");
+    erosion.setAttribute("radius", "5");
+    erosion.setAttribute("result", "alphaInterieure");
+
+    flouAlpha.setAttribute("in", "alphaInterieure");
+    flouAlpha.setAttribute("stdDeviation", "12");
+    flouAlpha.setAttribute("result", "alphaFondue");
+
+    fusion.setAttribute("in", "SourceGraphic");
+    fusion.setAttribute("in2", "alphaFondue");
+    fusion.setAttribute("operator", "in");
+
+    filtre.append(erosion, flouAlpha, fusion);
+    filtreSVG.append(filtre);
+    document.body.append(filtreSVG);
+
+    gsap.set([ecorce, parois, coeur], {
+      filter: "url(#ch05-contours-doux)"
+    });
+
     const chemin = voyage.querySelector(".ch05-voyage__chemin");
     const orbite = voyage.querySelector(".lueur-orbite");
     const lueur = voyage.querySelector(".lueur-image");
     const halo = voyage.querySelector(".lueur-halo");
     const couchesCouleurs = Array.from(voyage.querySelectorAll(".lueur-revelation"));
     const phrases = Array.from(voyage.querySelectorAll(".ch05-voyage__phrase"));
+
     const decoupages = phrases.map(phrase => SplitText.create(phrase, {
       type: "words",
       mask: "words"
@@ -106,6 +149,7 @@ export function animate(section) {
 
       return Array.from({ length: 81 }, (_, index) => {
         const point = trace.getPointAtLength(longueur * index / 80);
+
         return {
           x: point.x / 1000 * largeur,
           y: point.y / 700 * hauteur
@@ -117,14 +161,20 @@ export function animate(section) {
       const mesure = document.createElement("span");
       mesure.style.cssText = "position:absolute;visibility:hidden;pointer-events:none;width:var(--rayon);height:0;";
       ecran.append(mesure);
+
       const largeur = mesure.getBoundingClientRect().width;
       mesure.remove();
+
       return largeur || 70;
     }
 
     const trajectoire = pointsDuChemin(chemin);
     let rayonBase = mesurerRayon();
-    const effet = { facteur: 0.70, presence: 1 };
+
+    const effet = {
+      facteur: 0.70,
+      presence: 1
+    };
 
     function actualiserHalo() {
       const rayon = rayonBase * effet.facteur;
@@ -135,11 +185,15 @@ export function animate(section) {
       couchesCouleurs.forEach(couche => {
         const rect = couche.getBoundingClientRect();
         const echelle = couche.offsetWidth ? rect.width / couche.offsetWidth : 1;
+
         if (!echelle) return;
+
         const x = (centreX - rect.left) / echelle;
         const y = (centreY - rect.top) / echelle;
         const rayonLocal = rayon / echelle;
+
         const masque = `radial-gradient(circle ${rayonLocal}px at ${x}px ${y}px, #000 0%, #000 67%, rgba(0,0,0,.75) 82%, transparent 100%)`;
+
         couche.style.webkitMaskImage = masque;
         couche.style.maskImage = masque;
       });
@@ -150,19 +204,45 @@ export function animate(section) {
       lueur.style.opacity = String(effet.presence);
     }
 
-    gsap.set([arbre, ecorce, parois, coeur], { autoAlpha: 0 });
-    gsap.set(arbre, { scale: 1, transformOrigin: "50% 26%" });
-    gsap.set(ecorce, { scale: 0.86, transformOrigin: "50% 50%" });
-    gsap.set(parois, { scale: 0.86, transformOrigin: "50% 50%" });
-    gsap.set(coeur, { scale: 0.90, transformOrigin: "50% 50%" });
+    gsap.set([arbre, ecorce, parois, coeur], {
+      autoAlpha: 0
+    });
+
+    gsap.set(arbre, {
+      scale: 1,
+      transformOrigin: "50% 26%"
+    });
+
+    gsap.set(ecorce, {
+      scale: 0.86,
+      transformOrigin: "50% 50%"
+    });
+
+    gsap.set(parois, {
+      scale: 0.86,
+      transformOrigin: "50% 50%"
+    });
+
+    gsap.set(coeur, {
+      scale: 0.90,
+      transformOrigin: "50% 50%"
+    });
+
     gsap.set(orbite, {
       x: trajectoire[0].x,
       y: trajectoire[0].y,
       autoAlpha: 0
     });
-    gsap.set(phrases, { autoAlpha: 0 });
+
+    gsap.set(phrases, {
+      autoAlpha: 0
+    });
+
     decoupages.forEach(decoupage => {
-      gsap.set(decoupage.words, { autoAlpha: 0, y: 10 });
+      gsap.set(decoupage.words, {
+        autoAlpha: 0,
+        y: 10
+      });
     });
 
     actualiserHalo();
@@ -202,7 +282,7 @@ export function animate(section) {
     }, 0.34);
 
     tl.to(arbre, {
-      scale: 2.8,
+      scale: 4.5,
       y: () => ecran.clientHeight * 0.20,
       duration: 1.30,
       ease: "none",
@@ -230,7 +310,7 @@ export function animate(section) {
 
     tl.to(orbite, {
       x: () => ecran.clientWidth * 0.50,
-      y: () => ecran.clientHeight * 0.17,
+      y: () => ecran.clientHeight * 0.50,
       duration: 2.16,
       ease: "none",
       onUpdate: actualiserHalo
@@ -298,14 +378,20 @@ export function animate(section) {
       const sortie = Math.min(0.12, dureePhrase * 0.22);
       const mots = decoupages[index].words;
 
-      tl.set(phrase, { autoAlpha: 1 }, debut);
+      tl.set(phrase, {
+        autoAlpha: 1
+      }, debut);
+
       tl.to(mots, {
         autoAlpha: 1,
         y: 0,
         duration: entree,
-        stagger: { amount: entree * 0.80 },
+        stagger: {
+          amount: entree * 0.80
+        },
         ease: "none"
       }, debut);
+
       tl.to(phrase, {
         autoAlpha: 0,
         duration: sortie,
@@ -313,8 +399,15 @@ export function animate(section) {
       }, debut + dureePhrase - sortie);
     });
 
-    const pause = { valeur: 0 };
-    tl.to(pause, { valeur: 1, duration: 0.30, ease: "none" }, 5.30);
+    const pause = {
+      valeur: 0
+    };
+
+    tl.to(pause, {
+      valeur: 1,
+      duration: 0.30,
+      ease: "none"
+    }, 5.30);
 
     function ajusterAuResize() {
       trajectoire.splice(0, trajectoire.length, ...pointsDuChemin(chemin));
@@ -330,7 +423,8 @@ export function animate(section) {
       decoupages.forEach(decoupage => decoupage.revert());
       introTl.kill();
       tl.kill();
+      gsap.set([ecorce, parois, coeur], { clearProps: "filter" });
+      filtreSVG.remove();
     };
   });
 }
-
