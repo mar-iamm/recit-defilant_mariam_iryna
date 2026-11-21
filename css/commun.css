@@ -7,7 +7,15 @@
     #101b26 73%,
     #0b131c 100%
   );
+  --white: #edf0f2;
 }
+
+.ingrid-darling-regular {
+  font-family: "Ingrid Darling", cursive;
+  font-weight: 400;
+  font-style: normal;
+}
+
 
 html {
   min-height: 100%;
@@ -23,7 +31,9 @@ body {
   background-repeat: no-repeat;
   background-size: cover;
 }
-
+p {
+  color: var(--white);
+}
 #recit,
 #recit > .chapitre {
   background-color: transparent;
