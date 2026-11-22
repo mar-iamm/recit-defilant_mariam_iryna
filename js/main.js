@@ -130,6 +130,11 @@ function remplirChapitre05(section, chapter) {
   );
 }
 
+function remplirChapitre01(section, chapter) {
+  section.querySelector(".ch01-intro__numero").textContent = `CHAPITRE ${chapter.numero}`;
+  section.querySelector(".ch01-intro__titre").textContent = chapter.titre;
+}
+
 function createChapter(chapter) {
   const section = document.getElementById(chapter.id);
   const chapterModule = chapterModules[chapter.id];
@@ -140,7 +145,9 @@ function createChapter(chapter) {
 
   section.querySelector("h2").textContent = chapter.titre;
 
-  if (chapter.id === "ch-04") {
+  if (chapter.id === "ch-01") {
+    remplirChapitre01(section, chapter);
+  } else if (chapter.id === "ch-04") {
     remplirChapitre04(section, chapter);
   } else if (chapter.id === "ch-05") {
     remplirChapitre05(section, chapter);

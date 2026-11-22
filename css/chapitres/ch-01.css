@@ -1,5 +1,6 @@
 #ch-01 {
   position: relative;
+  height: 100svh;
   padding: 0;
   overflow: hidden;
 }
@@ -26,6 +27,68 @@
   isolation: isolate;
 }
 
+.ch01-intro {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ch01-scene__titre {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+  pointer-events: none;
+}
+
+.ch01-scene__titre p {
+  margin: 0;
+  color: var(--white);
+  font-family: "Ingrid Darling", cursive;
+  font-weight: 400;
+  font-style: normal;
+  font-size: clamp(6rem, 9vw, 10rem);
+  line-height: 1.2;
+  text-align: center;
+  text-shadow: 0 2px 16px rgba(255, 255, 255, 0.35);
+}
+
+.ch01-intro__contenu {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  max-width: 100%;
+  padding: 2rem;
+  text-align: center;
+}
+
+.ch01-intro__numero {
+  margin: 0;
+  font-size: clamp(0.75rem, 1vw, 0.92rem);
+  font-weight: 400;
+  letter-spacing: 0.25em;
+  line-height: 1.4;
+  color: #c6b9bf;
+}
+
+.ch01-intro__titre {
+  margin: 0;
+  font-size: clamp(2.7rem, 5.3vw, 5rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  text-wrap: balance;
+  color: #f5f2f2;
+}
+
 .ch01-scene__fond {
   position: absolute;
   inset: 0;
@@ -45,17 +108,20 @@
 
 .ch01-scene__back {
   z-index: 1;
-  filter: blur(8px);
+  filter: blur(7px);
   transform: scale(1.04);
   opacity: 0.9;
 }
 
 .ch01-scene__middle {
   z-index: 2;
+  filter: blur(2px) brightness(0.90) contrast(1.1) saturate(0.85);
+;
 }
 
 .ch01-scene__front {
   z-index: 3;
+  filter: brightness(0.90) contrast(1.1) saturate(0.85);
 }
 
 .ch01-scene__bois-brumeux,
@@ -120,29 +186,6 @@
   transform: scaleX(-1);
 }
 
-.ch01-scene__titre {
-  position: absolute;
-  inset: 0;
-  z-index: 4;
-  display: grid;
-  place-items: center;
-  padding: 2rem;
-  pointer-events: none;
-}
-
-.ch01-scene__titre p {
-  margin: 0;
-  color: var(--white);
-  font-family: "Ingrid Darling", cursive;
-  font-weight: 400;
-  font-style: normal;
-  font-size: clamp(6rem, 9vw, 10rem);
-  font-weight: 400;
-  line-height: 1.2;
-  text-align: center;
-  text-shadow: 0 2px 16px rgba(255, 255, 255, 0.35);
-}
-
 @media (max-width: 700px) {
   .ch01-scene__back {
     filter: blur(6px);
@@ -197,7 +240,35 @@
     height: 110%;
   }
 
+  .ch01-intro__contenu {
+    padding: 1.5rem;
+  }
+
+  .ch01-intro__titre {
+    font-size: clamp(2.4rem, 9vw, 3.6rem);
+  }
+
   .ch01-scene__titre p {
     font-size: clamp(3.5rem, 13vw, 6rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #ch-01 {
+    height: 100svh;
+  }
+
+  .ch01-scene {
+    position: relative;
+  }
+
+  .ch01-intro {
+    position: absolute;
+  }
+
+  .ch01-scene__back,
+  .ch01-scene__middle,
+  .ch01-scene__front {
+    transform: none;
   }
 }
