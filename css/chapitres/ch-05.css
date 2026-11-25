@@ -426,15 +426,15 @@
 
 
 
-body {
-  isolation: isolate;
+#ch-05 .ch05-voyage__couleurs {
+  -webkit-mask-image: none;
+  mask-image: none;
 }
 
-body::before {
-  content: "";
-  position: fixed;
+#ch-05 .ch05-voyage__fond-reveille {
+  position: absolute;
   inset: 0;
-  z-index: -1;
+  z-index: 0;
   pointer-events: none;
   background: radial-gradient(
     ellipse 85% 75% at 38% 45%,
@@ -443,20 +443,19 @@ body::before {
     #1d3729 73%,
     #11231c 100%
   );
-  -webkit-mask-image: radial-gradient(
-    circle var(--ch05-reveil-rayon, 0px) at var(--ch05-reveil-x, 50%) var(--ch05-reveil-y, 50%),
-    #000 0%,
-    #000 67%,
-    rgba(0, 0, 0, .75) 82%,
-    transparent 100%
-  );
-  mask-image: radial-gradient(
-    circle var(--ch05-reveil-rayon, 0px) at var(--ch05-reveil-x, 50%) var(--ch05-reveil-y, 50%),
-    #000 0%,
-    #000 67%,
-    rgba(0, 0, 0, .75) 82%,
-    transparent 100%
-  );
+  opacity: 0;
+}
+
+#ch-05 .ch05-voyage__couleur-finale {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+}
+
+#ch-05 .ch05-voyage__couleur-finale .ch05-voyage__arbre {
+  filter: sepia(0.85) saturate(0.90) hue-rotate(5deg) brightness(1.02);
 }
 
 #ch-05 .ch05-voyage__ecran .lueur-halo {

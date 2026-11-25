@@ -197,73 +197,63 @@ export function animate(section, chapter) {
     const trajectoireRetour = [...trajectoire].reverse();
     let rayonBase = mesurerRayon();
 
-    function cadrageArbreEntier() {
-      const largeurImage = imageArbre.offsetWidth;
-      const hauteurImage = imageArbre.offsetHeight;
-      const largeurEcran = ecran.clientWidth;
-      const hauteurEcran = ecran.clientHeight;
-      const scale = Math.min(
-        (largeurEcran * 0.90) / largeurImage,
-        (hauteurEcran * 0.88) / hauteurImage,
-        1
-      );
-      const origineY = hauteurEcran * 0.26;
-      const hautCible = (hauteurEcran - hauteurImage * scale) / 2;
-      const y = hautCible - origineY - (imageArbre.offsetTop - origineY) * scale;
-
-      return { scale, y };
-    }
-
     const effet = {
       facteur: 0.70,
       presence: 1,
-      expansion: 0,
-      fond: 0
+      exterieur: 0
     };
 
+    const calquesRevelation = couchesCouleurs.map(couche => ({
+      couche,
+      plan: couche.closest(".ch05-voyage__plan")
+    }));
+
+    const fondReveille = document.createElement("div");
+    fondReveille.className = "ch05-voyage__fond-reveille";
+    ecran.prepend(fondReveille);
+
+    const couleurFinale = document.createElement("div");
+    couleurFinale.className = "ch05-voyage__couleur-finale";
+    const imageCouleurFinale = arbre.querySelector(".ch05-voyage__couleurs .ch05-voyage__arbre").cloneNode(true);
+    couleurFinale.append(imageCouleurFinale);
+    arbre.append(couleurFinale);
+
     function actualiserHalo() {
-      const position = orbite.getBoundingClientRect();
-      const centreX = position.left;
-      const centreY = position.top;
-      const largeur = window.innerWidth;
-      const hauteur = window.innerHeight;
-      const distanceMax = Math.max(
-        Math.hypot(centreX, centreY),
-        Math.hypot(largeur - centreX, centreY),
-        Math.hypot(centreX, hauteur - centreY),
-        Math.hypot(largeur - centreX, hauteur - centreY)
-      );
-      const petitRayon = rayonBase * effet.facteur;
-      const grandRayon = distanceMax / 0.85 + 100;
-      const rayon = petitRayon + (grandRayon - petitRayon) * effet.expansion;
+      const rayon = rayonBase * effet.facteur;
 
-      couchesCouleurs.forEach(couche => {
-        const rect = couche.getBoundingClientRect();
-        const echelleX = couche.offsetWidth ? rect.width / couche.offsetWidth : 1;
-        const echelleY = couche.offsetHeight ? rect.height / couche.offsetHeight : 1;
-        if (!echelleX || !echelleY) return;
-        const x = (centreX - rect.left) / echelleX;
-        const y = (centreY - rect.top) / echelleY;
-        const rayonX = rayon / echelleX;
-        const rayonY = rayon / echelleY;
-        const masque = `radial-gradient(ellipse ${rayonX}px ${rayonY}px at ${x}px ${y}px, #000 0%, #000 67%, rgba(0,0,0,.75) 82%, transparent 100%)`;
-        couche.style.webkitMaskImage = masque;
-        couche.style.maskImage = masque;
-      });
+      if (effet.exterieur < 1) {
+        const position = orbite.getBoundingClientRect();
+        const centreX = position.left;
+        const centreY = position.top;
 
-      const rayonFond = rayon * effet.fond;
-      document.body.style.setProperty("--ch05-reveil-x", `${centreX}px`);
-      document.body.style.setProperty("--ch05-reveil-y", `${centreY}px`);
-      document.body.style.setProperty("--ch05-reveil-rayon", `${rayonFond}px`);
+        calquesRevelation.forEach(({ couche, plan }) => {
+          if (plan.style.visibility === "hidden") return;
 
-      const rayonHalo = Math.min(rayon, rayonBase * 2.6);
-      halo.style.width = `${rayonHalo * 2}px`;
-      halo.style.height = `${rayonHalo * 2}px`;
+          const rect = couche.getBoundingClientRect();
+          const echelle = couche.offsetWidth ? rect.width / couche.offsetWidth : 1;
+          if (!echelle) return;
+
+          const x = (centreX - rect.left) / echelle;
+          const y = (centreY - rect.top) / echelle;
+          const rayonLocal = rayon / echelle;
+          const decoupe = `circle(${rayonLocal}px at ${x}px ${y}px)`;
+
+          couche.style.clipPath = decoupe;
+          couche.style.webkitClipPath = decoupe;
+        });
+      }
+
+      halo.style.width = `${rayon * 2}px`;
+      halo.style.height = `${rayon * 2}px`;
       halo.style.opacity = String(effet.presence);
       lueur.style.opacity = String(effet.presence);
     }
 
     gsap.set([arbre, ecorce, parois, coeur], {
+      autoAlpha: 0
+    });
+
+    gsap.set([fondReveille, couleurFinale], {
       autoAlpha: 0
     });
 
@@ -529,26 +519,28 @@ export function animate(section, chapter) {
     }, 8.48);
 
     tl.to(effet, {
-      facteur: 2.20,
+      facteur: 1.55,
       duration: 1.30,
       ease: "sine.inOut",
       onUpdate: actualiserHalo
     }, 9.15);
 
-    tl.to(effet, {
-      expansion: 1,
-      duration: 2.75,
-      ease: "power2.inOut",
-      onUpdate: actualiserHalo
-    }, 9.75);
+    tl.set(effet, {
+      exterieur: 1
+    }, 9.90);
 
     tl.to(arbre, {
-      scale: () => cadrageArbreEntier().scale,
-      y: () => cadrageArbreEntier().y,
-      duration: 2.30,
-      ease: "power1.inOut",
-      onUpdate: actualiserHalo
-    }, 10.20);
+      scale: 1.08,
+      y: () => -ecran.clientHeight * 0.05,
+      duration: 2.05,
+      ease: "sine.inOut"
+    }, 10.02);
+
+    tl.to([fondReveille, couleurFinale], {
+      autoAlpha: 1,
+      duration: 2.15,
+      ease: "sine.inOut"
+    }, 10.05);
 
     const dureeRetour = 6.25 / Math.max(phrasesRetour.length, 1);
     phrasesRetour.forEach((phrase, index) => {
@@ -572,16 +564,14 @@ export function animate(section, chapter) {
 
     tl.to(effet, {
       presence: 0,
-      duration: 0.60,
+      duration: 1.90,
       ease: "sine.inOut",
       onUpdate: actualiserHalo
-    }, 12.55);
+    }, 10.35);
 
-    tl.to(orbite, {
-      autoAlpha: 0,
-      duration: 0.55,
-      ease: "none"
-    }, 12.58);
+    tl.set(orbite, {
+      autoAlpha: 0
+    }, 12.30);
 
     tl.to({}, { duration: 0.35 }, 13.20);
 
@@ -601,8 +591,11 @@ export function animate(section, chapter) {
       tl.kill();
       gsap.set([ecorce, parois, coeur], { clearProps: "filter" });
       filtreSVG.remove();
-      ["--ch05-reveil-x", "--ch05-reveil-y", "--ch05-reveil-rayon"].forEach(nom => {
-        document.body.style.removeProperty(nom);
+      fondReveille.remove();
+      couleurFinale.remove();
+      calquesRevelation.forEach(({ couche }) => {
+        couche.style.removeProperty("clip-path");
+        couche.style.removeProperty("-webkit-clip-path");
       });
     };
   });
