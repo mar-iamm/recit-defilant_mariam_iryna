@@ -1,24 +1,29 @@
+
 <!doctype html>
 <html lang="fr">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Lueur</title>
+
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/chapitres/ch-05.css" />
+    <link rel="stylesheet" href="css/chapitres/ch-06.css" />
     <link rel="stylesheet" href="css/navigation.css" />
     <link rel="stylesheet" href="css/chapitres/ch-01.css" />
+
     <link rel="icon" href="assets/images/20_lueur.svg" type="image/x-icon" />
-    <!-- typo-->
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
     <link
       href="https://fonts.googleapis.com/css2?family=Ingrid+Darling&display=swap"
       rel="stylesheet"
     />
   </head>
+
   <body>
-    <!-- Barre de navigation --------------------------------------------------------------------------------->
     <div id="navigation" v-cloak>
       <nav class="chapitres-nav" aria-label="Navigation entre les chapitres">
         <ol>
@@ -35,7 +40,7 @@
         </ol>
       </nav>
     </div>
-<!-- Barre de progression --------------------------------------------------------------------------------->
+
     <div id="barre-progression" v-cloak>
       <div
         class="progression"
@@ -49,11 +54,12 @@
         class="recit__chapitres"
         aria-label="Chapitres du récit"
       >
-        <!-- Chapitre 1 --------------------------------------------------------------------------------->
         <section id="ch-01" class="chapitre">
           <h2></h2>
+
           <div class="ch01-scene">
             <div class="ch01-scene__fond"></div>
+
             <div class="ch01-scene__back" aria-hidden="true">
               <img
                 class="ch01-scene__bois-brumeux ch01-scene__bois-brumeux--1"
@@ -71,6 +77,7 @@
                 alt=""
               />
             </div>
+
             <div class="ch01-scene__middle" aria-hidden="true">
               <img
                 class="ch01-scene__bois-mort ch01-scene__bois-mort--1"
@@ -83,6 +90,7 @@
                 alt=""
               />
             </div>
+
             <div class="ch01-scene__front" aria-hidden="true">
               <img
                 class="ch01-scene__arbre ch01-scene__arbre--1"
@@ -95,9 +103,11 @@
                 alt=""
               />
             </div>
+
             <div class="ch01-scene__titre" aria-label="La Lueur">
               <p>La Lueur</p>
             </div>
+
             <div class="ch01-intro">
               <div class="ch01-intro__contenu">
                 <p class="ch01-intro__numero"></p>
@@ -107,7 +117,6 @@
           </div>
         </section>
 
-        <!-- Chapitre 2 --------------------------------------------------------------------------------->
         <section id="ch-02" class="chapitre">
           <h2></h2>
         </section>
@@ -115,7 +124,7 @@
         <section id="ch-03" class="chapitre">
           <h2></h2>
         </section>
-        <!-- Chapitre 4 --------------------------------------------------------------------------------->
+
         <section id="ch-04" class="chapitre">
           <h2></h2>
 
@@ -183,7 +192,7 @@
             </div>
           </div>
         </section>
-        <!-- Chapitre 5 --------------------------------------------------------------------------------->
+
         <section id="ch-05" class="chapitre">
           <h2></h2>
 
@@ -274,10 +283,31 @@
           </div>
         </section>
 
+        
         <section id="ch-06" class="chapitre">
           <h2></h2>
+
+          <div class="ch06-intro">
+            <div class="ch06-intro__ecran">
+              <div class="ch06-intro__contenu">
+                <p class="ch06-intro__numero"></p>
+                <p class="ch06-intro__titre"></p>
+              </div>
+            </div>
+          </div>
+            <div class="ch06-scene11">
+              <div class="ch06-scene11__ecran">
+                <div class="ch06-scene11__arbre">
+                  <img
+                    class="ch06-scene11__arbre-gris"
+                    src="assets/images/38_arbre_plein.svg"
+                    alt=""
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
         </section>
-      </section>
     </main>
 
     <template id="lueur-template">

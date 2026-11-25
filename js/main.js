@@ -1,3 +1,4 @@
+
 import * as ch01 from "./chapitres/ch-01.js";
 import * as ch02 from "./chapitres/ch-02.js";
 import * as ch03 from "./chapitres/ch-03.js";
@@ -26,16 +27,15 @@ async function loadChapters() {
     throw new Error("Impossible de charger data/data.json");
   }
 
-  return await response.json();
+  return response.json();
 }
 
 function ajouterLueur(section, emplacement, source) {
   const template = document.querySelector("#lueur-template");
-  const cible = section.querySelector(emplacement);
   const lueur = template.content.firstElementChild.cloneNode(true);
 
   lueur.querySelector(".lueur-image").src = source;
-  cible.replaceChildren(lueur);
+  section.querySelector(emplacement).append(lueur);
 }
 
 function ajouterPhrases(conteneur, classePhrase, textes) {
@@ -49,22 +49,10 @@ function ajouterPhrases(conteneur, classePhrase, textes) {
   });
 }
 
-function remplirChapitre01(section, chapter) {
-  const numero = section.querySelector(".ch01-intro__numero");
-  const titre = section.querySelector(".ch01-intro__titre");
-
-  if (numero) {
-    numero.textContent = `CHAPITRE ${chapter.numero}`;
-  }
-
-  if (titre) {
-    titre.textContent = chapter.titre;
-  }
-}
-
 function remplirChapitre04(section, chapter) {
   const scene07 = chapter.contenu.scene07;
   const scene08 = chapter.contenu.scene08;
+
   const branche = scene07.calques.find(calque => calque.id === "branche-oblique");
   const arbre = scene08.calques.find(calque => calque.id === "arbre-tordu");
 
@@ -79,7 +67,11 @@ function remplirChapitre04(section, chapter) {
   section.querySelector(".ch04-s07__chemin").setAttribute("d", scene07.chemin);
   section.querySelector(".ch04-s07__chemin-retour").setAttribute("d", scene07.cheminRetour);
 
-  ajouterLueur(section, ".ch04-parcours__emplacement-lueur", scene07.lueur);
+  ajouterLueur(
+    section,
+    ".ch04-parcours__emplacement-lueur",
+    scene07.lueur
+  );
 
   ajouterPhrases(
     section.querySelector(".ch04-s07__narration"),
@@ -95,10 +87,11 @@ function remplirChapitre04(section, chapter) {
 }
 
 function remplirChapitre05(section, chapter) {
-  const scene09 = chapter.contenu.scene09;
-  const scene10 = chapter.contenu.scene10;
   const intro = section.querySelector(".ch05-intro");
   const voyage = section.querySelector(".ch05-voyage");
+
+  const scene09 = chapter.contenu.scene09;
+  const scene10 = chapter.contenu.scene10;
 
   intro.querySelector(".ch05-intro__numero").textContent = `CHAPITRE ${chapter.numero}`;
   intro.querySelector(".ch05-intro__titre").textContent = chapter.titre;
@@ -117,9 +110,16 @@ function remplirChapitre05(section, chapter) {
   });
 
   voyage.querySelector(".ch05-voyage__chemin").setAttribute("d", scene09.chemin);
-  ajouterLueur(section, ".ch05-voyage__emplacement-lueur", scene09.lueur);
 
-  const phrases = (chapter.texte.join(" ").match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [])
+  ajouterLueur(
+    section,
+    ".ch05-voyage__emplacement-lueur",
+    scene09.lueur
+  );
+
+  const phrases = (
+    chapter.texte.join(" ").match(/[^.!?]+[.!?]+|[^.!?]+$/g) || []
+  )
     .map(texte => texte.trim())
     .filter(Boolean)
     .slice(scene09.texteDebut, scene10.texteFin);
@@ -131,7 +131,12 @@ function remplirChapitre05(section, chapter) {
   );
 }
 
-function remplirChapitre(chapter) {
+function remplirChapitre01(section, chapter) {
+  section.querySelector(".ch01-intro__numero").textContent = `CHAPITRE ${chapter.numero}`;
+  section.querySelector(".ch01-intro__titre").textContent = chapter.titre;
+}
+
+function createChapter(chapter) {
   const section = document.getElementById(chapter.id);
   const chapterModule = chapterModules[chapter.id];
 
@@ -147,6 +152,8 @@ function remplirChapitre(chapter) {
     remplirChapitre04(section, chapter);
   } else if (chapter.id === "ch-05") {
     remplirChapitre05(section, chapter);
+  } else if (chapter.id === "ch-06") {
+    section.insertAdjacentHTML("beforeend", chapterModule.createMedia(chapter));
   } else {
     chapter.texte.forEach(texte => {
       const paragraphe = document.createElement("p");
@@ -154,9 +161,7 @@ function remplirChapitre(chapter) {
       section.append(paragraphe);
     });
 
-    if (typeof chapterModule.createMedia === "function") {
-      section.insertAdjacentHTML("beforeend", chapterModule.createMedia(chapter));
-    }
+    section.insertAdjacentHTML("beforeend", chapterModule.createMedia(chapter));
   }
 
   return section;
@@ -166,20 +171,19 @@ async function init() {
   const chapters = await loadChapters();
 
   chapters.forEach(chapter => {
-    remplirChapitre(chapter);
+    createChapter(chapter);
   });
 
   chapters.forEach(chapter => {
-    const module = chapterModules[chapter.id];
-    if (typeof module.animate === "function") {
-      module.animate(document.getElementById(chapter.id), chapter);
-    }
+    const section = document.getElementById(chapter.id);
+    chapterModules[chapter.id].animate(section, chapter);
   });
 
   ScrollTrigger.refresh();
 
-  const sections = document.querySelectorAll("#chapitres > .chapitre");
-  const chaptersArr = Array.from(sections).map(section => ({
+  const chaptersNodeList = document.querySelectorAll("#chapitres > .chapitre");
+
+  const chaptersArr = Array.from(chaptersNodeList).map(section => ({
     id: section.id,
     titre: section.querySelector("h2").textContent
   }));

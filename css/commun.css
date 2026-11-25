@@ -1,3 +1,4 @@
+
 :root {
   --fond-foret: radial-gradient(
     ellipse 85% 75% at 38% 45%,
@@ -6,6 +7,15 @@
     #101b26 73%,
     #0b131c 100%
   );
+
+  --fond-renouveau: radial-gradient(
+    ellipse 85% 75% at 38% 45%,
+    #4a674b 0%,
+    #304c38 42%,
+    #1d3729 73%,
+    #11231c 100%
+  );
+
   --white: #edf0f2;
 }
 
@@ -142,4 +152,39 @@ p {
     font-size: clamp(1.2rem, 4.5vw, 1.5rem);
     line-height: 1.45;
   }
+}
+
+body #chapitres > #ch-04,
+body #chapitres > #ch-04 .ch04-parcours,
+body #chapitres > #ch-04 .ch04-parcours__ecran,
+body #chapitres > #ch-05,
+body #chapitres > #ch-05 .ch05-intro,
+body #chapitres > #ch-05 .ch05-intro__ecran,
+body #chapitres > #ch-05 .ch05-voyage__ecran {
+  background-color: #0b131c;
+  background-image: var(--fond-foret);
+  background-attachment: fixed;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+body #chapitres > #ch-05 > .ch05-voyage {
+  background-color: #11231c;
+  background-image: var(--fond-renouveau);
+  background-attachment: fixed;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+body #chapitres > #ch-05 .ch05-voyage__fond-reveille,
+body #chapitres > #ch-06,
+body #chapitres > #ch-06 .ch06-intro__ecran {
+  background-color: #11231c;
+  background-image: var(--fond-renouveau);
+  background-attachment: fixed;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
 }

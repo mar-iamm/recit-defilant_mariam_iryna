@@ -1,3 +1,4 @@
+
 export function createMedia(chapter) {
   const scene09 = chapter.contenu.scene09;
   const scene10 = chapter.contenu.scene10;
@@ -84,13 +85,13 @@ export function createMedia(chapter) {
   `;
 }
 
-
 export function animate(section, chapter) {
   const intro = section.querySelector(".ch05-intro");
   const voyage = section.querySelector(".ch05-voyage");
   if (!intro || !voyage) return;
 
   const narration = voyage.querySelector(".ch05-voyage__narration");
+
   if (!narration.querySelector(".ch05-retour__phrase")) {
     (chapter.contenu.scene10.texteRetour || []).forEach(texte => {
       const phrase = document.createElement("p");
@@ -102,7 +103,7 @@ export function animate(section, chapter) {
 
   const mm = gsap.matchMedia();
 
-  mm.add("(prefers-reduced-motion: no-preference)", () => {
+  mm.add("(min-width: 0px)", () => {
     const ecran = voyage.querySelector(".ch05-voyage__ecran");
     const arbre = voyage.querySelector(".ch05-voyage__plan--arbre");
     const imageArbre = arbre.querySelector(".ch05-voyage__decor .ch05-voyage__arbre");
@@ -162,6 +163,7 @@ export function animate(section, chapter) {
       type: "words",
       mask: "words"
     }));
+
     const decoupagesRetour = phrasesRetour.map(phrase => SplitText.create(phrase, {
       type: "words",
       mask: "words"
@@ -200,7 +202,8 @@ export function animate(section, chapter) {
     const effet = {
       facteur: 0.70,
       presence: 1,
-      exterieur: 0
+      exterieur: 0,
+      grossissementFinal: 1
     };
 
     const calquesRevelation = couchesCouleurs.map(couche => ({
@@ -214,12 +217,21 @@ export function animate(section, chapter) {
 
     const couleurFinale = document.createElement("div");
     couleurFinale.className = "ch05-voyage__couleur-finale";
-    const imageCouleurFinale = arbre.querySelector(".ch05-voyage__couleurs .ch05-voyage__arbre").cloneNode(true);
+
+    const imageCouleurFinale = arbre
+      .querySelector(".ch05-voyage__couleurs .ch05-voyage__arbre")
+      .cloneNode(true);
+
     couleurFinale.append(imageCouleurFinale);
     arbre.append(couleurFinale);
 
+    function dimensionnerHalo() {
+      halo.style.width = `${rayonBase * 2}px`;
+      halo.style.height = `${rayonBase * 2}px`;
+    }
+
     function actualiserHalo() {
-      const rayon = rayonBase * effet.facteur;
+      const rayon = rayonBase * effet.facteur * effet.grossissementFinal;
 
       if (effet.exterieur < 1) {
         const position = orbite.getBoundingClientRect();
@@ -243,8 +255,7 @@ export function animate(section, chapter) {
         });
       }
 
-      halo.style.width = `${rayon * 2}px`;
-      halo.style.height = `${rayon * 2}px`;
+      halo.style.transform = `translate(-50%, -50%) scale(${effet.facteur * effet.grossissementFinal})`;
       halo.style.opacity = String(effet.presence);
       lueur.style.opacity = String(effet.presence);
     }
@@ -294,6 +305,7 @@ export function animate(section, chapter) {
       });
     });
 
+    dimensionnerHalo();
     actualiserHalo();
 
     const tl = gsap.timeline({
@@ -440,7 +452,9 @@ export function animate(section, chapter) {
       }, debut + dureePhrase - sortie);
     });
 
-    tl.to({}, { duration: 0.30 }, 5.30);
+    tl.to({}, {
+      duration: 0.30
+    }, 5.30);
 
     tl.to(coeur, {
       scale: 0.90,
@@ -457,8 +471,18 @@ export function animate(section, chapter) {
       onUpdate: actualiserHalo
     }, 5.75);
 
-    tl.to(coeur, { autoAlpha: 0, duration: 0.25, ease: "none" }, 6.45);
-    tl.to(parois, { autoAlpha: 1, duration: 0.25, ease: "none" }, 6.45);
+    tl.to(coeur, {
+      autoAlpha: 0,
+      duration: 0.25,
+      ease: "none"
+    }, 6.45);
+
+    tl.to(parois, {
+      autoAlpha: 1,
+      duration: 0.25,
+      ease: "none"
+    }, 6.45);
+
     tl.to(parois, {
       scale: 0.86,
       duration: 0.95,
@@ -473,8 +497,18 @@ export function animate(section, chapter) {
       onUpdate: actualiserHalo
     }, 6.75);
 
-    tl.to(parois, { autoAlpha: 0, duration: 0.25, ease: "none" }, 7.45);
-    tl.to(ecorce, { autoAlpha: 1, duration: 0.25, ease: "none" }, 7.45);
+    tl.to(parois, {
+      autoAlpha: 0,
+      duration: 0.25,
+      ease: "none"
+    }, 7.45);
+
+    tl.to(ecorce, {
+      autoAlpha: 1,
+      duration: 0.25,
+      ease: "none"
+    }, 7.45);
+
     tl.to(ecorce, {
       scale: 0.86,
       duration: 0.95,
@@ -497,8 +531,18 @@ export function animate(section, chapter) {
       onUpdate: actualiserHalo
     }, 7.90);
 
-    tl.to(ecorce, { autoAlpha: 0, duration: 0.30, ease: "none" }, 8.48);
-    tl.to(arbre, { autoAlpha: 1, duration: 0.30, ease: "none" }, 8.48);
+    tl.to(ecorce, {
+      autoAlpha: 0,
+      duration: 0.30,
+      ease: "none"
+    }, 8.48);
+
+    tl.to(arbre, {
+      autoAlpha: 1,
+      duration: 0.30,
+      ease: "none"
+    }, 8.48);
+
     tl.to(arbre, {
       scale: 1,
       y: 0,
@@ -520,14 +564,10 @@ export function animate(section, chapter) {
 
     tl.to(effet, {
       facteur: 1.55,
-      duration: 1.30,
+      duration: 0.85,
       ease: "sine.inOut",
       onUpdate: actualiserHalo
     }, 9.15);
-
-    tl.set(effet, {
-      exterieur: 1
-    }, 9.90);
 
     tl.to(arbre, {
       scale: 1.08,
@@ -536,25 +576,56 @@ export function animate(section, chapter) {
       ease: "sine.inOut"
     }, 10.02);
 
-    tl.to([fondReveille, couleurFinale], {
-      autoAlpha: 1,
-      duration: 2.15,
-      ease: "sine.inOut"
+    tl.to(effet, {
+      facteur: () => Math.min(
+        3.4,
+        Math.max(
+          2.4,
+          Math.min(ecran.clientWidth, ecran.clientHeight) * 0.34 / rayonBase
+        )
+      ),
+      duration: 1.35,
+      ease: "sine.inOut",
+      onUpdate: actualiserHalo
     }, 10.05);
 
+    tl.set(effet, {
+      exterieur: 1
+    }, 11.38);
+
+    tl.to([fondReveille, couleurFinale], {
+      autoAlpha: 1,
+      duration: 0.85,
+      ease: "sine.inOut"
+    }, 11.38);
+
+    tl.to(arbre.querySelector(".ch05-voyage__couleurs"), {
+      autoAlpha: 0,
+      duration: 0.85,
+      ease: "sine.inOut"
+    }, 11.38);
+
     const dureeRetour = 6.25 / Math.max(phrasesRetour.length, 1);
+
     phrasesRetour.forEach((phrase, index) => {
       const debut = 5.75 + index * dureeRetour;
       const entree = 0.16;
       const sortie = 0.16;
-      tl.set(phrase, { autoAlpha: 1 }, debut);
+
+      tl.set(phrase, {
+        autoAlpha: 1
+      }, debut);
+
       tl.to(decoupagesRetour[index].words, {
         autoAlpha: 1,
         y: 0,
         duration: entree,
-        stagger: { amount: entree * 0.80 },
+        stagger: {
+          amount: entree * 0.80
+        },
         ease: "none"
       }, debut);
+
       tl.to(phrase, {
         autoAlpha: 0,
         duration: sortie,
@@ -563,22 +634,42 @@ export function animate(section, chapter) {
     });
 
     tl.to(effet, {
-      presence: 0,
-      duration: 1.90,
+      grossissementFinal: 1.8,
+      duration: 0.50,
       ease: "sine.inOut",
       onUpdate: actualiserHalo
-    }, 10.35);
+    }, 10.95);
+
+    tl.to(effet, {
+      presence: 0,
+      duration: 1.00,
+      ease: "sine.inOut",
+      onUpdate: actualiserHalo
+    }, 11.45);
 
     tl.set(orbite, {
       autoAlpha: 0
-    }, 12.30);
+    }, 12.48);
 
-    tl.to({}, { duration: 0.35 }, 13.20);
+    tl.to({}, {
+      duration: 0.35
+    }, 13.20);
 
     function ajusterAuResize() {
-      trajectoire.splice(0, trajectoire.length, ...pointsDuChemin(chemin));
-      trajectoireRetour.splice(0, trajectoireRetour.length, ...trajectoire.slice().reverse());
+      trajectoire.splice(
+        0,
+        trajectoire.length,
+        ...pointsDuChemin(chemin)
+      );
+
+      trajectoireRetour.splice(
+        0,
+        trajectoireRetour.length,
+        ...trajectoire.slice().reverse()
+      );
+
       rayonBase = mesurerRayon();
+      dimensionnerHalo();
       tl.invalidate();
       actualiserHalo();
     }
@@ -587,12 +678,21 @@ export function animate(section, chapter) {
 
     return () => {
       ScrollTrigger.removeEventListener("refreshInit", ajusterAuResize);
-      [...decoupages, ...decoupagesRetour].forEach(decoupage => decoupage.revert());
+
+      [...decoupages, ...decoupagesRetour].forEach(decoupage => {
+        decoupage.revert();
+      });
+
       tl.kill();
-      gsap.set([ecorce, parois, coeur], { clearProps: "filter" });
+
+      gsap.set([ecorce, parois, coeur], {
+        clearProps: "filter"
+      });
+
       filtreSVG.remove();
       fondReveille.remove();
       couleurFinale.remove();
+
       calquesRevelation.forEach(({ couche }) => {
         couche.style.removeProperty("clip-path");
         couche.style.removeProperty("-webkit-clip-path");
