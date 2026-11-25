@@ -1,4 +1,3 @@
-
 export function createProgressBar() {
   return Vue.createApp({
     data() {

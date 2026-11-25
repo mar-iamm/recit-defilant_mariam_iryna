@@ -109,6 +109,11 @@
             "id": "coeur-profond",
             "src": "assets/images/01_coeur_profond.svg"
           }
+        ],
+        "texteRetour": [
+          "Les couleurs se diffusent progressivement dans tout l'arbre.",
+          "Son tronc reprend ses teintes naturelles, ses branches se couvrent de feuilles vertes et l'arbre retrouve sa vitalité.",
+          "Pour la première fois, ses couleurs restent visibles même lorsque la lumière s'éloigne."
         ]
       }
     }

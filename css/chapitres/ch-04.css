@@ -1,4 +1,3 @@
-
 #ch-04 {
   position: relative;
   padding: 0;
@@ -17,6 +16,8 @@
 
 .ch04-parcours {
   position: relative;
+  view-timeline-name: --defilement-ch04;
+  view-timeline-axis: block;
   height: 650svh;
   background: transparent;
 }
@@ -231,5 +232,38 @@
     opacity: 1;
     visibility: visible;
     margin: 0 0 1rem;
+  }
+}
+
+
+@keyframes ch04-branche-resistance {
+  0% {
+    transform: translateX(-2px) rotate(-0.5deg);
+  }
+
+  27% {
+    transform: translateX(3px) rotate(0.8deg);
+  }
+
+  51% {
+    transform: translateX(-3px) rotate(-0.7deg);
+  }
+
+  76% {
+    transform: translateX(2px) rotate(0.6deg);
+  }
+
+  100% {
+    transform: translateX(0) rotate(0);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .ch04-s07__arbre {
+      animation: ch04-branche-resistance 1s linear both;
+      animation-timeline: --defilement-ch04;
+      animation-range: contain 0% contain 40%;
+    }
   }
 }
