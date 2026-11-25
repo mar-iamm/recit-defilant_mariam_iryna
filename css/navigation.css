@@ -10,7 +10,7 @@
 
 #navigation {
   position: fixed;
-  top: 0.75rem;
+  top: 1.25rem;
   left: 50%;
   right: auto;
   transform: translateX(-50%);
@@ -18,7 +18,7 @@
 }
 
 .chapitres-nav {
-  padding: 0.65rem 1.2rem;
+  padding: 1rem 1.8rem;
   background: rgba(16, 22, 28, 0.20);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
@@ -34,7 +34,7 @@
   display: flex;
   flex-direction: row;
   align-items: center;
-  gap: 1.15rem;
+  gap: 1.5rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -49,13 +49,13 @@
 .chapitres-nav a {
   position: relative;
   display: inline-block;
-  padding: 0.2rem 0;
+  padding: 0.3rem 0;
   color: var(--nav-texte);
   font-family: inherit;
-  font-size: 0.95rem;
+  font-size: 1.3rem;
   font-weight: 400;
   letter-spacing: 0.015em;
-  line-height: 1.4;
+  line-height: 1.5;
   text-decoration: none;
   text-align: right;
   text-shadow: 0 1px 8px rgba(0, 0, 0, 0.75);
@@ -117,7 +117,7 @@
 
 @media (max-width: 700px) {
   #navigation {
-    top: 1.5rem;
+    top: 1.9rem;
     left: 50%;
     right: auto;
     width: calc(100% - 2rem);
@@ -125,7 +125,7 @@
   }
 
   .chapitres-nav {
-    padding: 0.75rem;
+    padding: 1.05rem;
     background: rgba(16, 22, 28, 0.92);
   }
 
@@ -133,7 +133,7 @@
     flex-direction: row;
     align-items: center;
     justify-content: flex-start;
-    gap: 1.2rem;
+    gap: 1.35rem;
     overflow-x: auto;
     scrollbar-width: none;
   }
@@ -147,7 +147,7 @@
   }
 
   .chapitres-nav a {
-    font-size: 0.85rem;
+    font-size: 1.08rem;
     white-space: nowrap;
   }
 }
