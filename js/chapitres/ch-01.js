@@ -1,16 +1,7 @@
-export function createMedia(chapter) {
+export function createMedia() {
   return "";
 }
 
-export function animate(section, chapter) {
-  const q = gsap.utils.selector("h2");
-  const mm = gsap.matchMedia();
-
-  mm.add("(prefers-reduced-motion: no-preference)", () => {
-    gsap.from(".dessine-moi", {
-      duration: 1,
-      drawSVG: 0,
-      stagger: 0.1,
-    });
-  });
+export function animate(section) {
+  section.classList.add("ch01-css-motion");
 }

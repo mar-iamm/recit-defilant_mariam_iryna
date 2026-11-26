@@ -1,47 +1,57 @@
-
 export function createMedia(chapter) {
-  const template = document.querySelector("#ch04-template");
-  const templateLueur = document.querySelector("#lueur-template");
   const scene07 = chapter.contenu.scene07;
   const scene08 = chapter.contenu.scene08;
-  const arbre08 = scene08.calques.find(calque => calque.id === "arbre-tordu");
-  const bloc = template.content.firstElementChild.cloneNode(true);
+  const branche = scene07.calques.find(calque => calque.id === "branche-oblique");
+  const arbre = scene08.calques.find(calque => calque.id === "arbre-tordu");
 
-  bloc.querySelectorAll(".ch04-s07__arbre").forEach(image => {
-    image.src = scene07.calques[0].src;
-  });
+  const phrases07 = chapter.texte
+    .slice(scene07.texteDebut, scene07.texteFin)
+    .map(texte => `<p class="ch04-s07__phrase">${texte}</p>`)
+    .join("");
 
-  bloc.querySelectorAll(".ch04-s08__arbre").forEach(image => {
-    image.src = arbre08.src;
-  });
+  const phrases08 = chapter.texte
+    .slice(scene08.texteDebut, scene08.texteFin)
+    .map(texte => `<p class="ch04-s08__phrase">${texte}</p>`)
+    .join("");
 
-  bloc.querySelectorAll(".ch04-s08__sol").forEach(image => image.remove());
+  const lumiere = `<div class="lueur-orbite" aria-hidden="true">
+    <div class="lueur-halo"></div>
+    <img class="lueur-image" src="${scene07.lueur}" alt="">
+  </div>`;
 
-  const lumiere = templateLueur.content.firstElementChild.cloneNode(true);
-  lumiere.querySelector(".lueur-image").src = scene07.lueur;
-  bloc.querySelector(".ch04-parcours__emplacement-lueur").append(lumiere);
-
-  bloc.querySelector(".ch04-s07__chemin").setAttribute("d", scene07.chemin);
-  bloc.querySelector(".ch04-s07__chemin-retour").setAttribute("d", scene07.cheminRetour);
-
-  [
-    { configuration: scene07, classe: "ch04-s07" },
-    { configuration: scene08, classe: "ch04-s08" }
-  ].forEach(({ configuration, classe }) => {
-    const narration = bloc.querySelector(`.${classe}__narration`);
-    const modele = narration.querySelector(`.${classe}__phrase`);
-    modele.remove();
-
-    chapter.texte
-      .slice(configuration.texteDebut, configuration.texteFin)
-      .forEach(texte => {
-        const phrase = modele.cloneNode(true);
-        phrase.textContent = texte;
-        narration.append(phrase);
-      });
-  });
-
-  return bloc.outerHTML;
+  return `
+<div class="ch04-parcours">
+<div class="ch04-parcours__ecran">
+<div aria-hidden="true" class="ch04-parcours__monde">
+<div class="ch04-s07__plan">
+<div class="ch04-s07__decor">
+<img alt="" class="ch04-s07__arbre ch04-s07__arbre--gris" src="${branche.src}"/>
+</div>
+<div class="ch04-s07__couleurs lueur-revelation">
+<img alt="" class="ch04-s07__arbre ch04-s07__arbre--couleur" src="${branche.src}"/>
+</div>
+</div>
+<div class="ch04-s08__plan">
+<div class="ch04-s08__decor">
+<img alt="" class="ch04-s08__arbre ch04-s08__arbre--gris" src="${arbre.src}"/>
+</div>
+<div class="ch04-s08__couleurs lueur-revelation">
+<img alt="" class="ch04-s08__arbre ch04-s08__arbre--couleur" src="${arbre.src}"/>
+</div>
+</div>
+</div>
+<svg aria-hidden="true" class="ch04-s07__svg" preserveAspectRatio="none" viewBox="0 0 1000 700">
+<path class="ch04-s07__chemin" d="${scene07.chemin}"></path>
+<path class="ch04-s07__chemin-retour" d="${scene07.cheminRetour}"></path>
+</svg>
+<div class="ch04-parcours__emplacement-lueur">${lumiere}</div>
+<div class="ch04-parcours__narration">
+<div class="ch04-s07__narration">${phrases07}</div>
+<div class="ch04-s08__narration">${phrases08}</div>
+</div>
+</div>
+</div>
+  `;
 }
 
 export function animate(section) {
@@ -57,7 +67,6 @@ export function animate(section) {
   const halo = parcours.querySelector(".lueur-halo");
   const lueur = parcours.querySelector(".lueur-image");
   const couchesCouleurs = Array.from(parcours.querySelectorAll(".lueur-revelation"));
-  const branches = parcours.querySelectorAll(".ch04-s07__arbre");
   const phrases07 = Array.from(parcours.querySelectorAll(".ch04-s07__phrase"));
   const phrases08 = Array.from(parcours.querySelectorAll(".ch04-s08__phrase"));
 
@@ -272,42 +281,6 @@ export function animate(section) {
       ease: "none",
       onUpdate: actualiserHalo
     }, 0.74);
-
-    tl.fromTo(
-      branches,
-      {
-        rotation: -0.5,
-        x: -2
-      },
-      {
-        rotation: 0.8,
-        x: 3,
-        duration: 0.27,
-        ease: "sine.inOut"
-      },
-      0
-    );
-
-    tl.to(branches, {
-      rotation: -0.7,
-      x: -3,
-      duration: 0.24,
-      ease: "sine.inOut"
-    }, 0.27);
-
-    tl.to(branches, {
-      rotation: 0.6,
-      x: 2,
-      duration: 0.25,
-      ease: "sine.inOut"
-    }, 0.51);
-
-    tl.to(branches, {
-      rotation: 0,
-      x: 0,
-      duration: 0.24,
-      ease: "sine.inOut"
-    }, 0.76);
 
     function animerPhrase(phrase, decoupage, debut, duree) {
       const entree = Math.min(0.08, duree * 0.25);

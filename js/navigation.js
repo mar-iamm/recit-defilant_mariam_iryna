@@ -1,4 +1,3 @@
-
 export function createNavigation(chapters) {
   return Vue.createApp({
     data() {
