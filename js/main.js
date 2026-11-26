@@ -89,6 +89,7 @@ function remplirChapitre04(section, chapter) {
 function remplirChapitre05(section, chapter) {
   const intro = section.querySelector(".ch05-intro");
   const voyage = section.querySelector(".ch05-voyage");
+
   const scene09 = chapter.contenu.scene09;
   const scene10 = chapter.contenu.scene10;
 
@@ -151,6 +152,8 @@ function createChapter(chapter) {
     remplirChapitre04(section, chapter);
   } else if (chapter.id === "ch-05") {
     remplirChapitre05(section, chapter);
+  } else if (chapter.id === "ch-06") {
+    section.insertAdjacentHTML("beforeend", chapterModule.createMedia(chapter));
   } else {
     chapter.texte.forEach(texte => {
       const paragraphe = document.createElement("p");

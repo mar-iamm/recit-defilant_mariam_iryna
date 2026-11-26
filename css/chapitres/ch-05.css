@@ -1,8 +1,20 @@
 
-#ch-05 {
+#chapitres > #ch-05 {
   position: relative;
   padding: 0;
   overflow: visible;
+  background-color: #0b131c;
+  background-image: radial-gradient(
+    ellipse 85% 75% at 38% 45%,
+    #283742 0%,
+    #192733 42%,
+    #101b26 73%,
+    #0b131c 100%
+  );
+  background-attachment: fixed;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
 }
 
 #ch-05 > h2 {
@@ -27,6 +39,8 @@
 
 #ch-05 > .ch05-intro {
   height: 200svh;
+  view-timeline-name: --defilement-ch05-intro;
+  view-timeline-axis: block;
 }
 
 .ch05-intro__ecran {
@@ -39,6 +53,13 @@
   place-items: center;
   overflow: hidden;
   isolation: isolate;
+  background: radial-gradient(
+    ellipse 85% 75% at 38% 45%,
+    #283742 0%,
+    #192733 42%,
+    #101b26 73%,
+    #0b131c 100%
+  );
 }
 
 .ch05-intro__contenu {
@@ -72,7 +93,7 @@
 }
 
 #ch-05 > .ch05-voyage {
-  height: 700svh;
+  height: 1450svh;
 }
 
 .ch05-voyage__ecran {
@@ -83,7 +104,13 @@
   height: 100svh;
   overflow: hidden;
   isolation: isolate;
-  background: transparent;
+  background: radial-gradient(
+    ellipse 85% 75% at 38% 45%,
+    #283742 0%,
+    #192733 42%,
+    #101b26 73%,
+    #0b131c 100%
+  );
 }
 
 .ch05-voyage__plan {
@@ -202,6 +229,27 @@
   pointer-events: none;
 }
 
+#ch-05 .lueur-orbite {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+#ch-05 .lueur-image {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--lueur-taille, clamp(29px, 3vw, 45px));
+  height: auto;
+  max-width: none;
+  transform: translate(-50%, -50%);
+  filter: sepia(1) saturate(2) hue-rotate(347deg) brightness(1.6);
+}
+
 .ch05-voyage__narration {
   position: absolute;
   z-index: 7;
@@ -224,16 +272,6 @@
   line-height: 1.6;
   color: #f7f1e7;
   text-shadow: 0 2px 12px rgba(0, 0, 0, .95);
-}
-
-.ch05-voyage__interieur {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-  max-width: none;
-  object-fit: cover;
 }
 
 .ch05-voyage__plan--ecorce .ch05-voyage__interieur {
@@ -293,6 +331,125 @@
   );
 }
 
+#ch-05 .ch05-voyage__couleurs {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+#ch-05 .ch05-voyage__fond-reveille {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 85% 75% at 38% 45%,
+    #4a674b 0%,
+    #304c38 42%,
+    #1d3729 73%,
+    #11231c 100%
+  );
+  opacity: 0;
+  visibility: hidden;
+}
+
+#ch-05 .ch05-voyage__couleur-finale {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+}
+
+#ch-05 .ch05-voyage__couleur-finale .ch05-voyage__arbre {
+  filter: sepia(0.85) saturate(0.90) hue-rotate(5deg) brightness(1.02);
+}
+
+#ch-05 .ch05-voyage__ecran .lueur-halo {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: calc(var(--rayon, 70px) * 2);
+  height: calc(var(--rayon, 70px) * 2);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  aspect-ratio: 1 / 1;
+  background: radial-gradient(
+    circle,
+    rgba(255, 204, 122, 0.32) 0%,
+    rgba(255, 204, 122, 0.17) 34%,
+    rgba(255, 204, 122, 0.06) 58%,
+    rgba(255, 204, 122, 0) 80%
+  );
+  filter: none;
+  mix-blend-mode: normal;
+  will-change: transform, opacity;
+}
+
+#ch-05 .ch05-retour__phrase {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  margin: 0;
+  opacity: 0;
+  font-size: clamp(1.5rem, 2vw, 2rem);
+  line-height: 1.5;
+  color: #f7f1e7;
+  text-align: center;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
+}
+
+@keyframes ch05-apparition-numero {
+  0%, 8% {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  32%, 80% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-18px);
+  }
+}
+
+@keyframes ch05-apparition-titre {
+  0%, 16% {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  44%, 80% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-18px);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .ch05-intro__numero {
+      animation: ch05-apparition-numero 1s linear both;
+      animation-timeline: --defilement-ch05-intro;
+      animation-range: contain 0% contain 100%;
+    }
+
+    .ch05-intro__titre {
+      animation: ch05-apparition-titre 1s linear both;
+      animation-timeline: --defilement-ch05-intro;
+      animation-range: contain 0% contain 100%;
+    }
+  }
+}
+
 @media (max-width: 700px) {
   .ch05-intro__contenu {
     padding: 1.5rem;
@@ -316,67 +473,9 @@
   .ch05-voyage__phrase {
     font-size: 1rem;
   }
-}
 
-@media (prefers-reduced-motion: reduce) {
-  #ch-05 > .ch05-intro {
-    height: 100svh;
-  }
-
-  .ch05-intro__ecran {
-    position: relative;
-  }
-
-  #ch-05 > .ch05-voyage {
-    height: auto;
-  }
-
-  .ch05-voyage__ecran {
-    position: relative;
-    height: auto;
-    min-height: 90svh;
-    overflow: visible;
-  }
-
-  .ch05-voyage__plan,
-  .ch05-voyage__fenetre {
-    display: none;
-  }
-
-  .ch05-voyage__fenetre--coeur {
-    display: block;
-    position: relative;
-    height: 65svh;
-    -webkit-mask-image: none;
-    mask-image: none;
-  }
-
-  .ch05-voyage__plan--coeur {
-    display: block;
-    opacity: 1;
-    position: relative;
-    height: 100%;
-  }
-
-  .ch05-voyage__couleurs,
-  .ch05-voyage__emplacement-lueur {
-    display: none;
-  }
-
-  .ch05-voyage__narration {
-    position: relative;
-    top: auto;
-    right: auto;
-    transform: none;
-    width: auto;
-    min-height: 0;
-    padding: 1.5rem 7% 3rem;
-  }
-
-  .ch05-voyage__phrase {
-    position: relative;
-    opacity: 1;
-    visibility: visible;
-    margin: 0 0 1rem;
+  #ch-05 .ch05-retour__phrase {
+    font-size: clamp(1.2rem, 4.5vw, 1.5rem);
+    line-height: 1.45;
   }
 }
