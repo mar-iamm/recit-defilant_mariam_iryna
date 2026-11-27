@@ -1,4 +1,3 @@
-
 export function createMedia(chapter) {
   const scene09 = chapter.contenu.scene09;
   const scene10 = chapter.contenu.scene10;
@@ -27,67 +26,88 @@ export function createMedia(chapter) {
   </div>`;
 
   return `
-<div class="ch05-intro">
-<div class="ch05-intro__ecran">
-<div class="ch05-intro__contenu">
-<p class="ch05-intro__numero">CHAPITRE ${chapter.numero}</p>
-<p class="ch05-intro__titre">${chapter.titre}</p>
-</div>
-</div>
-</div>
-<div class="ch05-voyage">
-<div class="ch05-voyage__ecran">
-<div aria-hidden="true" class="ch05-voyage__plan ch05-voyage__plan--arbre">
-<div class="ch05-voyage__decor">
-<img alt="" class="ch05-voyage__arbre" src="${sources.arbre}"/>
-</div>
-<div class="ch05-voyage__couleurs lueur-revelation">
-<img alt="" class="ch05-voyage__arbre" src="${sources.arbre}"/>
-</div>
-</div>
-<div class="ch05-voyage__fenetre ch05-voyage__fenetre--ecorce">
-<div aria-hidden="true" class="ch05-voyage__plan ch05-voyage__plan--ecorce">
-<div class="ch05-voyage__decor">
-<img alt="" class="ch05-voyage__interieur" src="${sources.ecorce}"/>
-</div>
-<div class="ch05-voyage__couleurs lueur-revelation">
-<img alt="" class="ch05-voyage__interieur" src="${sources.ecorce}"/>
-</div>
-</div>
-</div>
-<div class="ch05-voyage__fenetre ch05-voyage__fenetre--parois">
-<div aria-hidden="true" class="ch05-voyage__plan ch05-voyage__plan--parois">
-<div class="ch05-voyage__decor">
-<img alt="" class="ch05-voyage__interieur" src="${sources.parois}"/>
-</div>
-<div class="ch05-voyage__couleurs lueur-revelation">
-<img alt="" class="ch05-voyage__interieur" src="${sources.parois}"/>
-</div>
-</div>
-</div>
-<div class="ch05-voyage__fenetre ch05-voyage__fenetre--coeur">
-<div aria-hidden="true" class="ch05-voyage__plan ch05-voyage__plan--coeur">
-<div class="ch05-voyage__decor">
-<img alt="" class="ch05-voyage__interieur" src="${sources.coeur}"/>
-</div>
-<div class="ch05-voyage__couleurs lueur-revelation">
-<img alt="" class="ch05-voyage__interieur" src="${sources.coeur}"/>
-</div>
-</div>
-</div>
-<svg aria-hidden="true" class="ch05-voyage__svg" preserveAspectRatio="none" viewBox="0 0 1000 700">
-<path class="ch05-voyage__chemin" d="${scene09.chemin}"></path>
-</svg>
-<div class="ch05-voyage__emplacement-lueur">${lumiere}</div>
-<div class="ch05-voyage__narration">${phrases}${phrasesRetour}</div>
-</div>
-</div>
+    <div class="ch05-intro">
+      <div class="ch05-intro__ecran">
+        <div class="ch05-intro__contenu">
+          <p class="ch05-intro__numero">CHAPITRE ${chapter.numero}</p>
+          <p class="ch05-intro__titre">${chapter.titre}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="ch05-voyage">
+      <div class="ch05-voyage__ecran">
+
+        <div aria-hidden="true" class="ch05-voyage__plan ch05-voyage__plan--arbre">
+          <div class="ch05-voyage__decor">
+            <img alt="" class="ch05-voyage__arbre" src="${sources.arbre}"/>
+          </div>
+
+          <div class="ch05-voyage__couleurs lueur-revelation">
+            <img alt="" class="ch05-voyage__arbre" src="${sources.arbre}"/>
+          </div>
+        </div>
+
+        <div class="ch05-voyage__fenetre ch05-voyage__fenetre--ecorce">
+          <div aria-hidden="true" class="ch05-voyage__plan ch05-voyage__plan--ecorce">
+            <div class="ch05-voyage__decor">
+              <img alt="" class="ch05-voyage__interieur" src="${sources.ecorce}"/>
+            </div>
+
+            <div class="ch05-voyage__couleurs lueur-revelation">
+              <img alt="" class="ch05-voyage__interieur" src="${sources.ecorce}"/>
+            </div>
+          </div>
+        </div>
+
+        <div class="ch05-voyage__fenetre ch05-voyage__fenetre--parois">
+          <div aria-hidden="true" class="ch05-voyage__plan ch05-voyage__plan--parois">
+            <div class="ch05-voyage__decor">
+              <img alt="" class="ch05-voyage__interieur" src="${sources.parois}"/>
+            </div>
+
+            <div class="ch05-voyage__couleurs lueur-revelation">
+              <img alt="" class="ch05-voyage__interieur" src="${sources.parois}"/>
+            </div>
+          </div>
+        </div>
+
+        <div class="ch05-voyage__fenetre ch05-voyage__fenetre--coeur">
+          <div aria-hidden="true" class="ch05-voyage__plan ch05-voyage__plan--coeur">
+            <div class="ch05-voyage__decor">
+              <img alt="" class="ch05-voyage__interieur" src="${sources.coeur}"/>
+            </div>
+
+            <div class="ch05-voyage__couleurs lueur-revelation">
+              <img alt="" class="ch05-voyage__interieur" src="${sources.coeur}"/>
+            </div>
+          </div>
+        </div>
+
+        <svg
+          aria-hidden="true"
+          class="ch05-voyage__svg"
+          preserveAspectRatio="none"
+          viewBox="0 0 1000 700"
+        >
+          <path class="ch05-voyage__chemin" d="${scene09.chemin}"></path>
+        </svg>
+
+        <div class="ch05-voyage__emplacement-lueur">${lumiere}</div>
+
+        <div class="ch05-voyage__narration">
+          ${phrases}${phrasesRetour}
+        </div>
+
+      </div>
+    </div>
   `;
 }
 
 export function animate(section, chapter) {
   const intro = section.querySelector(".ch05-intro");
   const voyage = section.querySelector(".ch05-voyage");
+
   if (!intro || !voyage) return;
 
   const narration = voyage.querySelector(".ch05-voyage__narration");
@@ -155,9 +175,18 @@ export function animate(section, chapter) {
     const orbite = voyage.querySelector(".lueur-orbite");
     const lueur = voyage.querySelector(".lueur-image");
     const halo = voyage.querySelector(".lueur-halo");
-    const couchesCouleurs = Array.from(voyage.querySelectorAll(".lueur-revelation"));
-    const phrases = Array.from(voyage.querySelectorAll(".ch05-voyage__phrase"));
-    const phrasesRetour = Array.from(voyage.querySelectorAll(".ch05-retour__phrase"));
+
+    const couchesCouleurs = Array.from(
+      voyage.querySelectorAll(".lueur-revelation")
+    );
+
+    const phrases = Array.from(
+      voyage.querySelectorAll(".ch05-voyage__phrase")
+    );
+
+    const phrasesRetour = Array.from(
+      voyage.querySelectorAll(".ch05-retour__phrase")
+    );
 
     const decoupages = phrases.map(phrase => SplitText.create(phrase, {
       type: "words",
@@ -242,7 +271,10 @@ export function animate(section, chapter) {
           if (plan.style.visibility === "hidden") return;
 
           const rect = couche.getBoundingClientRect();
-          const echelle = couche.offsetWidth ? rect.width / couche.offsetWidth : 1;
+          const echelle = couche.offsetWidth
+            ? rect.width / couche.offsetWidth
+            : 1;
+
           if (!echelle) return;
 
           const x = (centreX - rect.left) / echelle;
@@ -465,7 +497,6 @@ export function animate(section, chapter) {
 
     tl.to(effet, {
       facteur: 0.72,
-      fond: 1,
       duration: 1.05,
       ease: "sine.inOut",
       onUpdate: actualiserHalo

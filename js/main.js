@@ -84,8 +84,10 @@ async function init() {
 
   await document.fonts.ready;
 
-  const chaptersNodeList = document.querySelectorAll("#chapitres > .chapitre");
-
+  const chaptersNodeList = document.querySelectorAll(
+    "#chapitres > .chapitre:not(#ch-feux)"
+  );
+  
   const chaptersArr = Array.from(chaptersNodeList).map((section) => ({
     id: section.id,
     titre: section.querySelector("h2")?.textContent || section.id,

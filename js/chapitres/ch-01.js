@@ -66,3 +66,6 @@ export function createMedia(chapter) {
     </div>
   `;
 }
+
+export function animate(section, chapter) {
+}

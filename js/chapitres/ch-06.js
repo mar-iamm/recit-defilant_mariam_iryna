@@ -11,10 +11,15 @@ export function createMedia(chapter) {
         </div>
       </div>
     </div>
+
     <div class="ch06-scene11">
       <div class="ch06-scene11__ecran">
         <div class="ch06-scene11__arbre">
-          <img class="ch06-scene11__arbre-gris" src="${arbre.src}" alt="" />
+          <img
+            class="ch06-scene11__arbre-gris"
+            src="${arbre.src}"
+            alt=""
+          />
         </div>
       </div>
     </div>
@@ -39,7 +44,9 @@ export function animate(section, chapter) {
 
   gsap.set(arbre, {
     autoAlpha: 0,
-    scale: 1.12
+    scale: 2.5,
+    y: 20,
+    transformOrigin: "50% 50%"
   });
 
   const tl = gsap.timeline({
@@ -60,6 +67,7 @@ export function animate(section, chapter) {
 
   tl.to(arbre, {
     scale: 1,
+    y: 0,
     duration: 0.75,
     ease: "none"
   }, 0.25);
