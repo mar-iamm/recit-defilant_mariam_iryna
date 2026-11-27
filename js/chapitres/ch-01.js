@@ -11,11 +11,13 @@ export function createMedia(chapter) {
           src="${scene.boisBrumeux}"
           alt=""
         />
+
         <img
           class="ch01-scene__bois-brumeux ch01-scene__bois-brumeux--2"
           src="${scene.boisBrumeux}"
           alt=""
         />
+
         <img
           class="ch01-scene__bois-brumeux ch01-scene__bois-brumeux--3"
           src="${scene.boisBrumeux}"
@@ -29,6 +31,7 @@ export function createMedia(chapter) {
           src="${scene.boisMort}"
           alt=""
         />
+
         <img
           class="ch01-scene__bois-mort ch01-scene__bois-mort--2"
           src="${scene.boisMort}"
@@ -42,6 +45,7 @@ export function createMedia(chapter) {
           src="${scene.arbre}"
           alt=""
         />
+
         <img
           class="ch01-scene__arbre ch01-scene__arbre--2"
           src="${scene.arbre}"
@@ -55,8 +59,13 @@ export function createMedia(chapter) {
 
       <div class="ch01-intro">
         <div class="ch01-intro__contenu">
-          <p class="ch01-intro__numero">CHAPITRE ${chapter.numero}</p>
-          <p class="ch01-intro__titre">${chapter.titre}</p>
+          <p class="ch01-intro__numero">
+            CHAPITRE ${chapter.numero}
+          </p>
+
+          <p class="ch01-intro__titre">
+            ${chapter.titre}
+          </p>
         </div>
       </div>
     </div>
@@ -68,4 +77,5 @@ export function createMedia(chapter) {
 }
 
 export function animate(section, chapter) {
+  section.classList.add("ch01-css-motion");
 }
