@@ -7,7 +7,15 @@
     "texte": [
       "Le silence régnait sur ce monde figé. À perte de vue, les arbres dressaient leurs silhouettes décharnées vers un ciel de cendres. Tout n'était que nuances de gris, de noir et de blanc, comme si le temps s'était arrêté. Pourtant, au cœur de cette forêt plongée dans un deuil monochrome, une petite étincelle se mit à palpiter. En avançant doucement, cette lumière ne repoussait pas seulement les ombres : elle révélait une vérité oubliée. Dans son sillage, le gris laissait place à l'émeraude vibrante de la mousse et au brun de la terre. La lumière tremblota, comprenant un secret millénaire. Ce monde d'apparence stérile n'était pas mort. Il s'était simplement endormi, attendant patiemment qu'une lueur vienne le tirer de son profond sommeil."
     ],
-    "contenu": {}
+    "contenu": {
+      "scene01": {
+        "titre": "La Lueur",
+        "boisBrumeux": "assets/images/03_bois_brumeux.svg",
+        "boisMort": "assets/images/17_bois_mort_mousse.svg",
+        "arbre": "assets/images/04_arbre_penche.svg",
+        "lueur": "assets/images/20_lueur.svg"
+      }
+    }
   },
   {
     "id": "ch-02",
@@ -126,6 +134,15 @@
     "texte": [
       "Le réveil du grand arbre n'était que le commencement du miracle. Gorgé de cette force inépuisable, le géant relâcha une vague d'énergie pure qui déferla sur le monde. La couleur jaillissait en cascades joyeuses, roulant sur les racines ancestrales et s'infiltrant dans la terre. En quelques instants fulgurants, le noir et blanc fut balayé du paysage. Les fougères se redressèrent, fières de leur émeraude vibrante, tandis que de vastes tapis de fleurs éclosaient spontanément, peignant le sous-bois de couleurs étincelantes. La lumière du soleil perça la canopée redevenue luxuriante. Au milieu de ce paradis retrouvé, la petite lueur réapparut, dansant joyeusement dans l'air pur. Elle flottait à nouveau sur le sentier, mais l'atmosphère avait changé. Elle ne marchait plus seule ; désormais, la forêt brillait éternellement avec elle."
     ],
-    "contenu": {}
+    "contenu": {
+      "scene11": {
+        "calques": [
+          {
+            "id": "arbre-plein",
+            "src": "assets/images/38_arbre_plein.svg"
+          }
+        ]
+      }
+    }
   }
 ]

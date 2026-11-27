@@ -1,6 +1,24 @@
+export function createMedia(chapter) {
+  const scene11 = chapter.contenu.scene11;
+  const arbre = scene11.calques.find(calque => calque.id === "arbre-plein");
 
-export function createMedia() {
-  return "";
+  return `
+    <div class="ch06-intro">
+      <div class="ch06-intro__ecran">
+        <div class="ch06-intro__contenu">
+          <p class="ch06-intro__numero">CHAPITRE ${chapter.numero}</p>
+          <p class="ch06-intro__titre">${chapter.titre}</p>
+        </div>
+      </div>
+    </div>
+    <div class="ch06-scene11">
+      <div class="ch06-scene11__ecran">
+        <div class="ch06-scene11__arbre">
+          <img class="ch06-scene11__arbre-gris" src="${arbre.src}" alt="" />
+        </div>
+      </div>
+    </div>
+  `;
 }
 
 export function animate(section, chapter) {
