@@ -64,10 +64,21 @@ Un exemple d'objet chapitre, tel qu'il sera dans votre fichier JSON :
 
 L'API sera choisie au cours du mer. 11 nov. Pour l'instant, décrivez l'idée.
 
-- **Chapitre** : 6
+- **Chapitre** : Chapitre Feux (pour l'instant)
 - **Genre de données souhaitées** : Données sur l'évolution de la couverture forestière ou la régénération des forêts.
 - **Ce qu'elles racontent dans le récit** : La visualisation permettra d'établir un parallèle entre la renaissance du grand arbre dans notre histoire et la capacité des forêts réelles à se régénérer. Elle accompagnera le retour progressif des couleurs dans la forêt.
 - **Pistes d'API, si vous en avez trouvé** : [facultatif]
+
+### Choix de l'API
+- **API :** [Kanari](https://kanari.io/en/api) (détection mondiale de feux de forêt en temps réel par satellite, licence CC BY 4.0)
+- **Adresse interrogée :** `https://kanari.io/api/events?hours=72`
+- **Chemin de la valeur utilisée :** `data.meta.totalEvents` (nombre total de foyers d'incendie détectés dans le monde au cours des 72 dernières heures)
+
+### Intégration dans le récit
+- **Chapitre :** `ch-feux` *(remplacez par le numéro/titre exact de votre chapitre si besoin)*
+- **La question et les données :** *Combien de feux brûlent encore sur la planète en ce moment?* L'API fournit le nombre réel de foyers d'incendie actifs détectés mondialement dans les 72 dernières heures (avec une valeur de secours hors ligne de `19 645` relevée le 26 novembre).
+- **La forme :** La donnée réelle s'affiche dans le chapitre au moment où la bulle de lumière traverse la forêt morte *(ajoutez ici si elle pilote aussi une animation ou l'ambiance visuelle, ex. l'intensité de la lueur ou le nombre de braises)*.
+- **La chute :** La forêt morte que traverse la bulle de lumière n'est pas qu'un décor fictif. Le chiffre en temps réel rappelle au lecteur que des milliers de forêts brûlent réellement en ce moment même.
 
 ## 7. L'inventaire des médias
 
