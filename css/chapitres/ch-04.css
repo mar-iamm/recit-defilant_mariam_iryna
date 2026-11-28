@@ -226,25 +226,6 @@
   }
 }
 
-@media (max-width: 700px) {
-  .ch04-parcours__ecran {
-    --rayon: 65px;
-  }
-  .ch04-s07__arbre {
-    width: 160vw;
-    left: -42vw;
-    bottom: -5svh;
-  }
-  .ch04-parcours__narration {
-    top: 75%;
-    right: 7%;
-    width: min(84vw, 410px);
-    min-height: 12rem;
-  }
-  .ch04-s07__phrase, .ch04-s08__phrase {
-    font-size: 1rem;
-  }
-}
 
 @media (prefers-reduced-motion: reduce) {
   #ch-04 > .ch04-intro {
@@ -291,5 +272,142 @@
     opacity: 1;
     visibility: visible;
     margin: 0 0 1rem;
+  }
+}
+
+.ch04-parcours__visuel {
+  position: absolute;
+  inset: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ch04-parcours__visuel {
+    position: relative;
+    inset: auto;
+  }
+}
+
+@media (max-width: 700px), (max-width: 950px) and (orientation: portrait) {
+  .ch04-intro__contenu {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 1.25rem;
+  }
+
+  .ch04-intro__titre {
+    font-size: clamp(2rem, 8vw, 3.6rem);
+  }
+}
+
+@media (max-width: 950px) and (orientation: portrait) and (prefers-reduced-motion: no-preference) {
+  .ch04-parcours__visuel {
+    top: var(--mobile-haut);
+    bottom: var(--mobile-bas);
+    overflow: clip;
+  }
+
+  .ch04-parcours__ecran {
+    --rayon: clamp(40px, 12vw, 65px);
+    --lueur-taille: clamp(23px, 7vw, 36px);
+  }
+
+  .ch04-s07__arbre {
+    width: 165vw;
+    left: -42vw;
+    bottom: -3%;
+  }
+
+  .ch04-s08__arbre {
+    width: 175vw;
+    height: 125%;
+    bottom: -2%;
+    object-fit: contain;
+  }
+
+  #ch-04 .ch04-parcours__narration {
+    top: auto;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    transform: none;
+    width: 100%;
+    height: var(--mobile-bas);
+    min-height: 0;
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    padding: 0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .ch04-s07__narration,
+  .ch04-s08__narration {
+    display: grid;
+    place-items: center;
+    grid-area: 1 / 1;
+    width: 100%;
+  }
+
+  #ch-04 .ch04-s07__phrase,
+  #ch-04 .ch04-s08__phrase {
+    position: relative;
+    top: auto;
+    left: auto;
+    grid-area: 1 / 1;
+    font-size: clamp(1rem, 4.2vw, 1.3rem);
+    line-height: 1.4;
+    text-align: center;
+  }
+}
+
+@media (max-width: 950px) and (max-height: 500px) and (orientation: landscape) and (prefers-reduced-motion: no-preference) {
+  .ch04-parcours__visuel {
+    top: calc(3.5rem + env(safe-area-inset-top, 0px));
+    left: env(safe-area-inset-left, 0px);
+    right: 43%;
+    overflow: clip;
+  }
+
+  .ch04-s07__arbre {
+    width: 140%;
+    left: -15%;
+    bottom: -8%;
+  }
+
+  .ch04-s08__arbre {
+    width: 160%;
+    height: 130%;
+    bottom: 0;
+  }
+
+  #ch-04 .ch04-parcours__narration {
+    top: calc(3.5rem + env(safe-area-inset-top, 0px));
+    right: 0;
+    bottom: 0;
+    left: 57%;
+    transform: none;
+    width: 43%;
+    min-height: 0;
+    box-sizing: border-box;
+    display: grid;
+    place-items: center;
+    padding: 0.75rem calc(1rem + env(safe-area-inset-right, 0px)) 0.75rem 1rem;
+  }
+
+  .ch04-s07__narration,
+  .ch04-s08__narration {
+    display: grid;
+    grid-area: 1 / 1;
+    place-items: center;
+    width: 100%;
+  }
+
+  #ch-04 .ch04-s07__phrase,
+  #ch-04 .ch04-s08__phrase {
+    position: relative;
+    top: auto;
+    left: auto;
+    grid-area: 1 / 1;
+    font-size: clamp(0.95rem, 2vw, 1.25rem);
+    line-height: 1.35;
   }
 }

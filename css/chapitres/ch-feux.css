@@ -116,3 +116,58 @@
     gap: 3rem;
   }
 }
+
+@media (max-width: 700px), (max-width: 950px) and (orientation: portrait) {
+  #ch-feux .feux__ecran {
+    padding: var(--mobile-haut) 1.25rem calc(1.5rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  #ch-feux .feux__contenu {
+    min-width: 0;
+  }
+
+  #ch-feux .feux__statistiques {
+    min-width: 0;
+  }
+
+  #ch-feux .fire-count {
+    font-size: clamp(2.75rem, 14vw, 6rem);
+    margin-bottom: 1.25rem;
+    overflow-wrap: anywhere;
+  }
+
+  #ch-feux .feux__phrase {
+    font-size: clamp(1.55rem, 6vw, 2.6rem);
+  }
+
+  #ch-feux .feux__description {
+    font-size: clamp(1rem, 4vw, 1.3rem);
+  }
+
+  #ch-feux .source {
+    margin-top: 1.25rem;
+  }
+}
+
+@media (max-width: 950px) and (max-height: 500px) and (orientation: landscape) {
+  #ch-feux .feux__ecran {
+    padding: calc(3.5rem + env(safe-area-inset-top, 0px)) calc(1.25rem + env(safe-area-inset-right, 0px)) calc(0.75rem + env(safe-area-inset-bottom, 0px)) calc(1.25rem + env(safe-area-inset-left, 0px));
+  }
+
+  #ch-feux .fire-count {
+    font-size: clamp(2.5rem, 12svh, 4rem);
+    margin-bottom: 0.75rem;
+  }
+
+  #ch-feux .feux__phrase {
+    font-size: clamp(1.3rem, 4.5svh, 2rem);
+  }
+
+  #ch-feux .feux__description {
+    font-size: 1rem;
+  }
+
+  #ch-feux .source {
+    margin-top: 0.75rem;
+  }
+}

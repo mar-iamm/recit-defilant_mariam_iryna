@@ -350,3 +350,126 @@
     position: relative;
   }
 }
+
+.ch06-finale__visuel {
+  position: absolute;
+  inset: 0;
+}
+
+@media (max-width: 700px), (max-width: 950px) and (orientation: portrait) {
+  .ch06-intro__contenu {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 1.25rem;
+  }
+
+  .ch06-intro__titre {
+    font-size: clamp(2rem, 8vw, 3.6rem);
+  }
+}
+
+@media (max-width: 950px) and (orientation: portrait) and (prefers-reduced-motion: no-preference) {
+  .ch06-finale__visuel {
+    top: var(--mobile-haut);
+    bottom: var(--mobile-bas);
+    overflow: clip;
+  }
+
+  .ch06-finale__arbre {
+    width: 140%;
+    height: 100%;
+    left: 50%;
+    right: auto;
+    margin: 0 0 0 -70%;
+  }
+
+  .ch06-finale__bois-brumeux {
+    width: 85%;
+    height: 100%;
+    bottom: 5%;
+  }
+
+  .ch06-finale__arbre-lateral {
+    width: 85%;
+    height: 125%;
+    bottom: -5%;
+  }
+
+  .ch06-finale__arbre-lateral--1 {
+    left: -50%;
+  }
+
+  .ch06-finale__arbre-lateral--2 {
+    right: -50%;
+  }
+
+  .ch06-finale__montagne {
+    height: 38%;
+    bottom: -2%;
+  }
+
+  .ch06-finale__avant .ch06-finale__sol-avant {
+    height: 36%;
+    bottom: -5%;
+  }
+
+  .ch06-finale__phrase {
+    display: grid;
+    place-items: center;
+    bottom: 0;
+    height: var(--mobile-bas);
+    box-sizing: border-box;
+    padding: 0.75rem 1.25rem calc(0.75rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .ch06-finale__phrase p {
+    font-size: clamp(1.1rem, 4.5vw, 1.4rem);
+    line-height: 1.4;
+  }
+}
+
+@media (max-width: 950px) and (max-height: 500px) and (orientation: landscape) and (prefers-reduced-motion: no-preference) {
+  .ch06-finale__visuel {
+    top: calc(3.5rem + env(safe-area-inset-top, 0px));
+    left: env(safe-area-inset-left, 0px);
+    right: 43%;
+    overflow: clip;
+  }
+
+  .ch06-finale__phrase {
+    top: calc(3.5rem + env(safe-area-inset-top, 0px));
+    right: 0;
+    bottom: 0;
+    left: 57%;
+    transform: none;
+    width: 43%;
+    min-height: 0;
+    box-sizing: border-box;
+    display: grid;
+    place-items: center;
+    padding: 0.75rem calc(1rem + env(safe-area-inset-right, 0px)) 0.75rem 1rem;
+  }
+
+  .ch06-finale__arbre {
+    width: 130%;
+    height: 100%;
+    left: 50%;
+    right: auto;
+    margin: 0 0 0 -65%;
+  }
+
+  .ch06-finale__bois-brumeux,
+  .ch06-finale__arbre-lateral {
+    width: 80%;
+    height: 115%;
+  }
+
+  .ch06-finale__montagne,
+  .ch06-finale__avant .ch06-finale__sol-avant {
+    height: 40%;
+  }
+
+  .ch06-finale__phrase p {
+    font-size: clamp(1rem, 2vw, 1.3rem);
+  }
+}

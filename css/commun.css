@@ -184,19 +184,6 @@ p {
   }
 }
 
-@media (max-width: 700px) and (prefers-reduced-motion: no-preference) {
-  #ch-04 .ch04-parcours__narration,
-  #ch-05 .ch05-voyage__narration {
-    bottom: 7.5rem;
-    width: 88vw;
-  }
-  #ch-04 .ch04-s07__phrase,
-  #ch-04 .ch04-s08__phrase,
-  #ch-05 .ch05-voyage__phrase {
-    font-size: clamp(1.2rem, 4.5vw, 1.5rem);
-    line-height: 1.45;
-  }
-}
 
 body #chapitres > #ch-04,
 body #chapitres > #ch-04 .ch04-parcours,
@@ -223,4 +210,11 @@ body #chapitres > #ch-06 .ch06-intro__ecran {
   background-position: center;
   background-repeat: no-repeat;
   background-size: cover;
+}
+
+@media (max-width: 700px), (max-width: 950px) and (orientation: portrait) {
+  :root {
+    --mobile-haut: calc(max(6rem, 14svh) + env(safe-area-inset-top, 0px));
+    --mobile-bas: calc(max(9.5rem, 24svh) + env(safe-area-inset-bottom, 0px));
+  }
 }
