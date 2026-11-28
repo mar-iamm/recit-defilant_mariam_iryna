@@ -1,3 +1,5 @@
+import { pointsDuChemin, mesurerRayon } from "../utils.js";
+
 export function createMedia(chapter) {
   const scene07 = chapter.contenu.scene07;
   const scene08 = chapter.contenu.scene08;
@@ -95,34 +97,8 @@ export function animate(section) {
       mask: "words"
     }));
 
-    function pointsDuChemin(trace) {
-      const longueur = trace.getTotalLength();
-      const largeur = ecran.clientWidth;
-      const hauteur = ecran.clientHeight;
-
-      return Array.from({ length: 81 }, (_, index) => {
-        const point = trace.getPointAtLength(longueur * index / 80);
-
-        return {
-          x: point.x / 1000 * largeur,
-          y: point.y / 700 * hauteur
-        };
-      });
-    }
-
-    function mesurerRayon() {
-      const mesure = document.createElement("span");
-      mesure.style.cssText = "position:absolute;visibility:hidden;pointer-events:none;width:var(--rayon);height:0;";
-      ecran.append(mesure);
-
-      const largeur = mesure.getBoundingClientRect().width;
-      mesure.remove();
-
-      return largeur > 0 ? largeur : 70;
-    }
-
-    const montee = pointsDuChemin(chemin);
-    const retour = pointsDuChemin(cheminRetour);
+    const montee = pointsDuChemin(chemin, ecran);
+    const retour = pointsDuChemin(cheminRetour, ecran);
 
     const effet = {
       facteur: 1,
@@ -131,7 +107,7 @@ export function animate(section) {
       presence: 1
     };
 
-    let rayonBase = mesurerRayon();
+    let rayonBase = mesurerRayon(ecran);
     const camera = { z: 0 };
 
     function appliquerCamera() {
@@ -444,9 +420,9 @@ export function animate(section) {
     }, 1.95);
 
     function ajusterAuResize() {
-      montee.splice(0, montee.length, ...pointsDuChemin(chemin));
-      retour.splice(0, retour.length, ...pointsDuChemin(cheminRetour));
-      rayonBase = mesurerRayon();
+      montee.splice(0, montee.length, ...pointsDuChemin(chemin, ecran));
+      retour.splice(0, retour.length, ...pointsDuChemin(cheminRetour, ecran));
+      rayonBase = mesurerRayon(ecran);
       tl.invalidate();
       actualiserHalo();
     }

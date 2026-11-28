@@ -1,15 +1,9 @@
 #chapitres > #ch-06 {
   position: relative;
   padding: 0;
-  color: #f7f1e7;
+  color: var(--couleur-recit);
   background-color: #11231c;
-  background-image: radial-gradient(
-    ellipse 85% 75% at 38% 45%,
-    #4a674b 0%,
-    #304c38 42%,
-    #1d3729 73%,
-    #11231c 100%
-  );
+  background-image: var(--fond-renouveau);
   background-attachment: fixed;
   background-position: center;
   background-repeat: no-repeat;
@@ -41,15 +35,9 @@
   top: 0;
   width: 100%;
   height: 100svh;
-  overflow: hidden;
+  overflow: clip;
   isolation: isolate;
-  background: radial-gradient(
-    ellipse 85% 75% at 38% 45%,
-    #4a674b 0%,
-    #304c38 42%,
-    #1d3729 73%,
-    #11231c 100%
-  );
+  background: var(--fond-renouveau);
   background-attachment: fixed;
   background-position: center;
   background-repeat: no-repeat;
@@ -60,70 +48,6 @@
   z-index: 10;
   display: grid;
   place-items: center;
-}
-
-.ch06-intro__contenu {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.65rem;
-  max-width: 100%;
-  padding: 2rem;
-  text-align: center;
-}
-
-.ch06-intro__numero {
-  margin: 0;
-  font-size: clamp(0.75rem, 1vw, 0.92rem);
-  font-weight: 400;
-  letter-spacing: 0.25em;
-  line-height: 1.4;
-  color: #c6b9bf;
-}
-
-.ch06-intro__titre {
-  margin: 0;
-  font-size: clamp(2.7rem, 5.3vw, 5rem);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1.1;
-  text-wrap: balance;
-  color: #f5f2f2;
-}
-
-@keyframes ch06-apparition-numero {
-  0%, 8% {
-    opacity: 0;
-    transform: translateY(16px);
-  }
-
-  32%, 80% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  100% {
-    opacity: 0;
-    transform: translateY(-18px);
-  }
-}
-
-@keyframes ch06-apparition-titre {
-  0%, 16% {
-    opacity: 0;
-    transform: translateY(24px);
-  }
-
-  44%, 80% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  100% {
-    opacity: 0;
-    transform: translateY(-18px);
-  }
 }
 
 .ch06-finale {
@@ -285,7 +209,6 @@
   from {
     transform: translateY(2svh);
   }
-
   to {
     transform: translateY(-2svh);
   }
@@ -295,7 +218,6 @@
   from {
     transform: translateY(3svh);
   }
-
   to {
     transform: translateY(-3svh);
   }
@@ -305,7 +227,6 @@
   from {
     transform: translateY(4svh) scale(1.05);
   }
-
   to {
     transform: translateY(-4svh) scale(1);
   }
@@ -315,7 +236,6 @@
   from {
     transform: translateY(5svh);
   }
-
   to {
     transform: translateY(-5svh);
   }
@@ -324,35 +244,30 @@
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .ch06-intro__numero {
-      animation: ch06-apparition-numero 1s linear both;
+      animation: chapitre-apparition-numero 1s linear both;
       animation-timeline: --defilement-ch06-intro;
       animation-range: contain 0% contain 100%;
     }
-
     .ch06-intro__titre {
-      animation: ch06-apparition-titre 1s linear both;
+      animation: chapitre-apparition-titre 1s linear both;
       animation-timeline: --defilement-ch06-intro;
       animation-range: contain 0% contain 100%;
     }
-
     .ch06-finale__fond {
       animation: ch06-parallaxe-fond 1ms linear both;
       animation-timeline: --defilement-ch06-finale;
       animation-range: contain 0% contain 100%;
     }
-
     .ch06-finale__sol-proche {
       animation: ch06-parallaxe-milieu 1ms linear both;
       animation-timeline: --defilement-ch06-finale;
       animation-range: contain 0% contain 100%;
     }
-
     .ch06-finale__lateraux {
       animation: ch06-parallaxe-lateraux 1ms linear both;
       animation-timeline: --defilement-ch06-finale;
       animation-range: contain 0% contain 100%;
     }
-
     .ch06-finale__avant {
       animation: ch06-parallaxe-avant 1ms linear both;
       animation-timeline: --defilement-ch06-finale;
@@ -361,93 +276,77 @@
   }
 }
 
+@supports not (animation-timeline: view()) {
+  #ch-06 > .ch06-intro {
+    height: 100svh;
+  }
+  .ch06-intro__ecran {
+    position: relative;
+  }
+}
+
 @media (max-width: 700px) {
-  .ch06-intro__contenu {
-    padding: 1.5rem;
-  }
-
-  .ch06-intro__titre {
-    font-size: clamp(2.4rem, 9vw, 3.6rem);
-  }
-
   .ch06-finale {
     height: 550svh;
   }
-
   .ch06-finale__arbre {
     width: 96vw;
     height: 90svh;
   }
-
   .ch06-finale__bois-brumeux {
     width: 85vw;
     height: 80svh;
   }
-
   .ch06-finale__bois-brumeux--1 {
     left: -25%;
   }
-
   .ch06-finale__bois-brumeux--2 {
     left: 10%;
   }
-
   .ch06-finale__bois-brumeux--3 {
     right: -25%;
   }
-
   .ch06-finale__arbre-lateral {
     width: 85vw;
     height: 115svh;
   }
-
   .ch06-finale__arbre-lateral--1 {
     left: -52%;
   }
-
   .ch06-finale__arbre-lateral--2 {
     right: -52%;
   }
-
   .ch06-finale__montagne {
     width: 102vw;
     height: 36svh;
     bottom: 3%;
   }
-
   .ch06-finale__montagne--1 {
     left: -18%;
   }
-
   .ch06-finale__montagne--2 {
     right: -18%;
   }
-
   .ch06-finale__avant .ch06-finale__sol-avant {
     left: -24%;
     bottom: -14svh;
     width: 148%;
     height: 42svh;
   }
-
   .ch06-finale__phrase {
     bottom: 7%;
     padding-inline: 1.4rem;
   }
-
   .ch06-finale__phrase p {
     font-size: clamp(1.1rem, 5vw, 1.5rem);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #ch-06 > .ch06-intro,
-  .ch06-finale {
+  #ch-06 > .ch06-intro, .ch06-finale {
     height: 100svh;
   }
-
-  .ch06-intro__ecran,
-  .ch06-finale__ecran {
+  .ch06-intro__ecran, .ch06-finale__ecran {
     position: relative;
   }
 }

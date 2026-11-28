@@ -26,76 +26,12 @@
   top: 0;
   width: 100%;
   height: 100svh;
-  overflow: hidden;
+  overflow: clip;
   isolation: isolate;
   background: transparent;
   z-index: 10;
   display: grid;
   place-items: center;
-}
-
-.ch04-intro__contenu {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.65rem;
-  max-width: 100%;
-  padding: 2rem;
-  text-align: center;
-}
-
-.ch04-intro__numero {
-  margin: 0;
-  font-size: clamp(0.75rem, 1vw, 0.92rem);
-  font-weight: 400;
-  letter-spacing: 0.25em;
-  line-height: 1.4;
-  color: #c6b9bf;
-}
-
-.ch04-intro__titre {
-  margin: 0;
-  font-size: clamp(2.7rem, 5.3vw, 5rem);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1.1;
-  text-wrap: balance;
-  color: #f5f2f2;
-}
-
-@keyframes ch04-apparition-numero {
-  0%, 8% {
-    opacity: 0;
-    transform: translateY(16px);
-  }
-
-  32%, 80% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  100% {
-    opacity: 0;
-    transform: translateY(-18px);
-  }
-}
-
-@keyframes ch04-apparition-titre {
-  0%, 16% {
-    opacity: 0;
-    transform: translateY(24px);
-  }
-
-  44%, 80% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  100% {
-    opacity: 0;
-    transform: translateY(-18px);
-  }
 }
 
 .ch04-parcours {
@@ -112,7 +48,7 @@
   top: 0;
   width: 100%;
   height: 100svh;
-  overflow: hidden;
+  overflow: clip;
   isolation: isolate;
   background: transparent;
 }
@@ -237,10 +173,9 @@
   left: 0;
   width: 100%;
   margin: 0;
-  opacity: 0;
   font-size: clamp(1.05rem, 1.35vw, 1.3rem);
   line-height: 1.6;
-  color: #f7f1e7;
+  color: var(--couleur-recit);
   text-shadow: 0 2px 12px rgba(0, 0, 0, .95);
 }
 
@@ -248,19 +183,15 @@
   0% {
     transform: translateX(-2px) rotate(-0.5deg);
   }
-
   27% {
     transform: translateX(3px) rotate(0.8deg);
   }
-
   51% {
     transform: translateX(-3px) rotate(-0.7deg);
   }
-
   76% {
     transform: translateX(2px) rotate(0.6deg);
   }
-
   100% {
     transform: translateX(0) rotate(0);
   }
@@ -269,17 +200,15 @@
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .ch04-intro__numero {
-      animation: ch04-apparition-numero 1s linear both;
+      animation: chapitre-apparition-numero 1s linear both;
       animation-timeline: --defilement-ch04-intro;
       animation-range: contain 0% contain 100%;
     }
-
     .ch04-intro__titre {
-      animation: ch04-apparition-titre 1s linear both;
+      animation: chapitre-apparition-titre 1s linear both;
       animation-timeline: --defilement-ch04-intro;
       animation-range: contain 0% contain 100%;
     }
-
     .ch04-s07__arbre {
       animation: ch04-branche-resistance 1s linear both;
       animation-timeline: --defilement-ch04;
@@ -288,34 +217,31 @@
   }
 }
 
+@supports not (animation-timeline: view()) {
+  #ch-04 > .ch04-intro {
+    height: 100svh;
+  }
+  .ch04-intro__ecran {
+    position: relative;
+  }
+}
+
 @media (max-width: 700px) {
-  .ch04-intro__contenu {
-    padding: 1.5rem;
-  }
-
-  .ch04-intro__titre {
-    font-size: clamp(2.4rem, 9vw, 3.6rem);
-  }
-
   .ch04-parcours__ecran {
     --rayon: 65px;
   }
-
   .ch04-s07__arbre {
     width: 160vw;
     left: -42vw;
     bottom: -5svh;
   }
-
   .ch04-parcours__narration {
     top: 75%;
     right: 7%;
     width: min(84vw, 410px);
     min-height: 12rem;
   }
-
-  .ch04-s07__phrase,
-  .ch04-s08__phrase {
+  .ch04-s07__phrase, .ch04-s08__phrase {
     font-size: 1rem;
   }
 }
@@ -324,42 +250,33 @@
   #ch-04 > .ch04-intro {
     height: 100svh;
   }
-
   .ch04-intro__ecran {
     position: relative;
   }
-
   .ch04-parcours {
     height: auto;
   }
-
   .ch04-parcours__ecran {
     position: relative;
     height: auto;
     overflow: visible;
   }
-
   .ch04-parcours__monde {
     position: relative;
     height: auto;
-    transform: none !important;
+    transform: none;
   }
-
-  .ch04-s07__plan,
-  .ch04-s08__plan {
+  .ch04-s07__plan, .ch04-s08__plan {
     position: relative;
     inset: auto;
     height: 64svh;
-    opacity: 1 !important;
-    transform: none !important;
+    opacity: 1;
+    transform: none;
+    overflow: clip;
   }
-
-  .ch04-s07__couleurs,
-  .ch04-s08__couleurs,
-  .ch04-parcours .lueur-orbite {
+  .ch04-s07__couleurs, .ch04-s08__couleurs, .ch04-parcours .lueur-orbite {
     display: none;
   }
-
   .ch04-parcours__narration {
     position: relative;
     top: auto;
@@ -369,9 +286,7 @@
     min-height: 0;
     padding: 1.5rem 7% 3rem;
   }
-
-  .ch04-s07__phrase,
-  .ch04-s08__phrase {
+  .ch04-s07__phrase, .ch04-s08__phrase {
     position: relative;
     opacity: 1;
     visibility: visible;

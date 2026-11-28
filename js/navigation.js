@@ -8,22 +8,17 @@ export function createNavigation(chapters) {
     },
     methods: {
       goTo(id) {
+        const mouvementReduit = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         document.getElementById(id).scrollIntoView({
-          behavior: "smooth"
+          behavior: mouvementReduit ? "auto" : "smooth"
         });
-
-        this.activeChapterIndex = this.chapters.findIndex(
-          chapter => chapter.id === id
-        );
+        this.activeChapterIndex = this.chapters.findIndex(chapter => chapter.id === id);
       },
-
       updateActive() {
         const position = window.scrollY + window.innerHeight / 2;
-
         this.chapters.forEach((chapter, index) => {
           const section = document.getElementById(chapter.id);
           const debut = section.getBoundingClientRect().top + window.scrollY;
-
           if (debut <= position) {
             this.activeChapterIndex = index;
           }
