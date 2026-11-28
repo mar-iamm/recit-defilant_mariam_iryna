@@ -142,6 +142,39 @@
             "src": "assets/images/38_arbre_plein.svg"
           }
         ]
+      },
+      "scene12": {
+        "phrase": "Parfois, une seule lueur suffit à tout faire renaître.",
+        "arbresFond": [
+          {
+            "src": "assets/images/03_bois_brumeux.svg"
+          },
+          {
+            "src": "assets/images/03_bois_brumeux.svg"
+          },
+          {
+            "src": "assets/images/03_bois_brumeux.svg"
+          }
+        ],
+        "arbresLateraux": [
+          {
+            "src": "assets/images/04_arbre_penche.svg"
+          },
+          {
+            "src": "assets/images/04_arbre_penche.svg"
+          }
+        ],
+        "solProche": [
+          {
+            "src": "assets/images/17_bois_mort_mousse.svg"
+          },
+          {
+            "src": "assets/images/17_bois_mort_mousse.svg"
+          }
+        ],
+        "avantPlan": {
+          "src": "assets/images/25_sol_foret.svg"
+        }
       }
     }
   }

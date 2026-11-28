@@ -14,6 +14,90 @@
   white-space: nowrap;
 }
 
+#ch-04 > .ch04-intro {
+  position: relative;
+  height: 200svh;
+  view-timeline-name: --defilement-ch04-intro;
+  view-timeline-axis: block;
+}
+
+.ch04-intro__ecran {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  background: transparent;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+}
+
+.ch04-intro__contenu {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  max-width: 100%;
+  padding: 2rem;
+  text-align: center;
+}
+
+.ch04-intro__numero {
+  margin: 0;
+  font-size: clamp(0.75rem, 1vw, 0.92rem);
+  font-weight: 400;
+  letter-spacing: 0.25em;
+  line-height: 1.4;
+  color: #c6b9bf;
+}
+
+.ch04-intro__titre {
+  margin: 0;
+  font-size: clamp(2.7rem, 5.3vw, 5rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  text-wrap: balance;
+  color: #f5f2f2;
+}
+
+@keyframes ch04-apparition-numero {
+  0%, 8% {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  32%, 80% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-18px);
+  }
+}
+
+@keyframes ch04-apparition-titre {
+  0%, 16% {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  44%, 80% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-18px);
+  }
+}
+
 .ch04-parcours {
   position: relative;
   view-timeline-name: --defilement-ch04;
@@ -160,7 +244,59 @@
   text-shadow: 0 2px 12px rgba(0, 0, 0, .95);
 }
 
+@keyframes ch04-branche-resistance {
+  0% {
+    transform: translateX(-2px) rotate(-0.5deg);
+  }
+
+  27% {
+    transform: translateX(3px) rotate(0.8deg);
+  }
+
+  51% {
+    transform: translateX(-3px) rotate(-0.7deg);
+  }
+
+  76% {
+    transform: translateX(2px) rotate(0.6deg);
+  }
+
+  100% {
+    transform: translateX(0) rotate(0);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .ch04-intro__numero {
+      animation: ch04-apparition-numero 1s linear both;
+      animation-timeline: --defilement-ch04-intro;
+      animation-range: contain 0% contain 100%;
+    }
+
+    .ch04-intro__titre {
+      animation: ch04-apparition-titre 1s linear both;
+      animation-timeline: --defilement-ch04-intro;
+      animation-range: contain 0% contain 100%;
+    }
+
+    .ch04-s07__arbre {
+      animation: ch04-branche-resistance 1s linear both;
+      animation-timeline: --defilement-ch04;
+      animation-range: contain 0% contain 40%;
+    }
+  }
+}
+
 @media (max-width: 700px) {
+  .ch04-intro__contenu {
+    padding: 1.5rem;
+  }
+
+  .ch04-intro__titre {
+    font-size: clamp(2.4rem, 9vw, 3.6rem);
+  }
+
   .ch04-parcours__ecran {
     --rayon: 65px;
   }
@@ -185,6 +321,14 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  #ch-04 > .ch04-intro {
+    height: 100svh;
+  }
+
+  .ch04-intro__ecran {
+    position: relative;
+  }
+
   .ch04-parcours {
     height: auto;
   }
@@ -232,38 +376,5 @@
     opacity: 1;
     visibility: visible;
     margin: 0 0 1rem;
-  }
-}
-
-
-@keyframes ch04-branche-resistance {
-  0% {
-    transform: translateX(-2px) rotate(-0.5deg);
-  }
-
-  27% {
-    transform: translateX(3px) rotate(0.8deg);
-  }
-
-  51% {
-    transform: translateX(-3px) rotate(-0.7deg);
-  }
-
-  76% {
-    transform: translateX(2px) rotate(0.6deg);
-  }
-
-  100% {
-    transform: translateX(0) rotate(0);
-  }
-}
-
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .ch04-s07__arbre {
-      animation: ch04-branche-resistance 1s linear both;
-      animation-timeline: --defilement-ch04;
-      animation-range: contain 0% contain 40%;
-    }
   }
 }

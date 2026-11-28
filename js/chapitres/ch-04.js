@@ -20,6 +20,15 @@ export function createMedia(chapter) {
   </div>`;
 
   return `
+<div class="ch04-intro">
+<div class="ch04-intro__ecran">
+<div class="ch04-intro__contenu">
+<p class="ch04-intro__numero">CHAPITRE ${chapter.numero}</p>
+<p class="ch04-intro__titre">${chapter.titre}</p>
+</div>
+</div>
+</div>
+
 <div class="ch04-parcours">
 <div class="ch04-parcours__ecran">
 <div aria-hidden="true" class="ch04-parcours__monde">

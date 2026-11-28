@@ -9,7 +9,12 @@ import * as chFeux from "./chapitres/ch-feux.js";
 import { createNavigation } from "./navigation.js";
 import { createProgressBar } from "./progression.js";
 
-gsap.registerPlugin(ScrollTrigger, DrawSVGPlugin, SplitText, MotionPathPlugin);
+gsap.registerPlugin(
+  ScrollTrigger,
+  DrawSVGPlugin,
+  SplitText,
+  MotionPathPlugin
+);
 
 function createMediaAvecTexte(chapter, chapterModule) {
   const texte = chapter.texte
@@ -56,11 +61,43 @@ function createChapter(chapter, chapterModule) {
 function createFireSection() {
   return `
     <section id="ch-feux" class="chapitre">
-      <p class="fire-count">...</p>
-      <p class="source">
-        Source : <a href="https://kanari.io" target="_blank">kanari.io</a>
-        (72 dernières heures)
-      </p>
+      <div class="feux__ecran">
+        <div class="feux__contenu">
+
+          <h2 class="feux__phrase feux__phrase--1">
+            Dans notre histoire, la forêt a retrouvé la vie.
+          </h2>
+
+          <p class="feux__phrase feux__phrase--2">
+            Mais dans notre monde, les forêts continuent de brûler.
+          </p>
+
+          <div class="feux__statistiques">
+
+            <p class="fire-count">...</p>
+
+            <p class="feux__description">
+              Événements de feu recensés dans le monde
+              sur une période de 72 heures.
+            </p>
+
+            <p class="source">
+              Source :
+              <a
+                href="https://kanari.io"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                kanari.io
+              </a>
+            </p>
+
+            <p class="feux__statut" aria-live="polite"></p>
+
+          </div>
+
+        </div>
+      </div>
     </section>
   `;
 }
@@ -76,7 +113,11 @@ async function init() {
     .join("");
 
   recit.innerHTML = `
-    <section id="chapitres" class="recit__chapitres" aria-label="Chapitres du récit">
+    <section
+      id="chapitres"
+      class="recit__chapitres"
+      aria-label="Chapitres du récit"
+    >
       ${html}
       ${createFireSection()}
     </section>
@@ -87,11 +128,13 @@ async function init() {
   const chaptersNodeList = document.querySelectorAll(
     "#chapitres > .chapitre:not(#ch-feux)"
   );
-  
-  const chaptersArr = Array.from(chaptersNodeList).map((section) => ({
-    id: section.id,
-    titre: section.querySelector("h2")?.textContent || section.id,
-  }));
+
+  const chaptersArr = Array.from(chaptersNodeList).map(
+    (section) => ({
+      id: section.id,
+      titre: section.querySelector("h2").textContent,
+    })
+  );
 
   window.nav = createNavigation(chaptersArr);
   window.bar = createProgressBar();
