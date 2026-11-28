@@ -398,14 +398,15 @@
     --lueur-taille: clamp(23px, 7vw, 36px);
   }
 
-  .ch05-voyage__arbre {
+  #ch-05 .ch05-voyage__arbre {
     width: 150vw;
     height: 118%;
-    bottom: 4%;
+    bottom: 50%;
     object-fit: contain;
   }
 
-  .ch05-voyage__interieur {
+  #ch-05 .ch05-voyage__interieur {
+    object-fit: contain;
     object-position: center;
   }
 

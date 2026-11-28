@@ -209,6 +209,7 @@
   from {
     transform: translateY(2svh);
   }
+
   to {
     transform: translateY(-2svh);
   }
@@ -218,6 +219,7 @@
   from {
     transform: translateY(3svh);
   }
+
   to {
     transform: translateY(-3svh);
   }
@@ -227,6 +229,7 @@
   from {
     transform: translateY(4svh) scale(1.05);
   }
+
   to {
     transform: translateY(-4svh) scale(1);
   }
@@ -236,6 +239,7 @@
   from {
     transform: translateY(5svh);
   }
+
   to {
     transform: translateY(-5svh);
   }
@@ -248,26 +252,31 @@
       animation-timeline: --defilement-ch06-intro;
       animation-range: contain 0% contain 100%;
     }
+
     .ch06-intro__titre {
       animation: chapitre-apparition-titre 1s linear both;
       animation-timeline: --defilement-ch06-intro;
       animation-range: contain 0% contain 100%;
     }
+
     .ch06-finale__fond {
       animation: ch06-parallaxe-fond 1ms linear both;
       animation-timeline: --defilement-ch06-finale;
       animation-range: contain 0% contain 100%;
     }
+
     .ch06-finale__sol-proche {
       animation: ch06-parallaxe-milieu 1ms linear both;
       animation-timeline: --defilement-ch06-finale;
       animation-range: contain 0% contain 100%;
     }
+
     .ch06-finale__lateraux {
       animation: ch06-parallaxe-lateraux 1ms linear both;
       animation-timeline: --defilement-ch06-finale;
       animation-range: contain 0% contain 100%;
     }
+
     .ch06-finale__avant {
       animation: ch06-parallaxe-avant 1ms linear both;
       animation-timeline: --defilement-ch06-finale;
@@ -280,6 +289,7 @@
   #ch-06 > .ch06-intro {
     height: 100svh;
   }
+
   .ch06-intro__ecran {
     position: relative;
   }
@@ -289,64 +299,81 @@
   .ch06-finale {
     height: 550svh;
   }
+
   .ch06-finale__arbre {
     width: 96vw;
     height: 90svh;
   }
+
   .ch06-finale__bois-brumeux {
     width: 85vw;
     height: 80svh;
   }
+
   .ch06-finale__bois-brumeux--1 {
     left: -25%;
   }
+
   .ch06-finale__bois-brumeux--2 {
     left: 10%;
   }
+
   .ch06-finale__bois-brumeux--3 {
     right: -25%;
   }
+
   .ch06-finale__arbre-lateral {
     width: 85vw;
     height: 115svh;
   }
+
   .ch06-finale__arbre-lateral--1 {
     left: -52%;
   }
+
   .ch06-finale__arbre-lateral--2 {
     right: -52%;
   }
+
   .ch06-finale__montagne {
     width: 102vw;
     height: 36svh;
     bottom: 3%;
   }
+
   .ch06-finale__montagne--1 {
     left: -18%;
   }
+
   .ch06-finale__montagne--2 {
     right: -18%;
   }
+
   .ch06-finale__avant .ch06-finale__sol-avant {
     left: -24%;
     bottom: -14svh;
     width: 148%;
     height: 42svh;
   }
+
   .ch06-finale__phrase {
     bottom: 7%;
     padding-inline: 1.4rem;
   }
+
   .ch06-finale__phrase p {
     font-size: clamp(1.1rem, 5vw, 1.5rem);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #ch-06 > .ch06-intro, .ch06-finale {
+  #ch-06 > .ch06-intro,
+  .ch06-finale {
     height: 100svh;
   }
-  .ch06-intro__ecran, .ch06-finale__ecran {
+
+  .ch06-intro__ecran,
+  .ch06-finale__ecran {
     position: relative;
   }
 }
@@ -368,7 +395,7 @@
   }
 }
 
-@media (max-width: 950px) and (orientation: portrait) and (prefers-reduced-motion: no-preference) {
+@media (max-width: 950px) and (orientation: portrait) {
   .ch06-finale__visuel {
     top: var(--mobile-haut);
     bottom: var(--mobile-bas);
@@ -376,41 +403,61 @@
   }
 
   .ch06-finale__arbre {
-    width: 140%;
-    height: 100%;
+    top: auto;
+    bottom: 15%;
     left: 50%;
     right: auto;
-    margin: 0 0 0 -70%;
+    width: 126%;
+    height: 84%;
+    margin: 0 0 0 -63%;
+    transform-origin: center bottom;
+  }
+
+  .ch06-finale__arbre-image {
+    object-position: center bottom;
   }
 
   .ch06-finale__bois-brumeux {
-    width: 85%;
-    height: 100%;
-    bottom: 5%;
+    width: 112%;
+    height: 130%;
+    bottom: 26%;
   }
 
-  .ch06-finale__arbre-lateral {
-    width: 85%;
-    height: 125%;
-    bottom: -5%;
+  .ch06-finale__bois-brumeux--1 {
+    left: -43%;
   }
 
-  .ch06-finale__arbre-lateral--1 {
-    left: -50%;
+  .ch06-finale__bois-brumeux--2 {
+    left: -6%;
   }
 
-  .ch06-finale__arbre-lateral--2 {
-    right: -50%;
+  .ch06-finale__bois-brumeux--3 {
+    right: -43%;
+  }
+
+  .ch06-finale__lateraux {
+    display: none;
   }
 
   .ch06-finale__montagne {
-    height: 38%;
-    bottom: -2%;
+    width: 190%;
+    height: 70%;
+    bottom: 10%;
+  }
+
+  .ch06-finale__montagne--1 {
+    left: -63%;
+  }
+
+  .ch06-finale__montagne--2 {
+    right: -63%;
   }
 
   .ch06-finale__avant .ch06-finale__sol-avant {
-    height: 36%;
-    bottom: -5%;
+    left: -20%;
+    width: 140%;
+    height: 73%;
+    bottom: -10%;
   }
 
   .ch06-finale__phrase {

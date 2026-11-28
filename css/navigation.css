@@ -155,7 +155,7 @@
 
   #barre-progression {
     top: env(safe-area-inset-top, 0px);
-    height: 3px;
+    height: 2px;
   }
 }
 
