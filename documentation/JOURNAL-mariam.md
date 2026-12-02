@@ -76,3 +76,25 @@ Ma prochaine étape est de compléter le chapitre 4 scène 2 et de également fa
 
 Non.
 
+
+1. Qu’est-ce que j’ai accompli depuis le dernier bloc?
+
+J'ai completée mes chapitres en entier et j'ai rajouter le CSS et quelques animations pour l'API. J'ai également fini le responsive sur mes chapitres. 
+
+2. Quelle a été ma principale difficulté et comment je l’ai surmontée?
+
+Ma plus grande difficulté était le changement de couleur avec le masque, j'ai du généré un SVG de l'arbre afin que ce soit fidèle à l'histoire et a la palette de couleur.
+
+4. Qu’est-ce que j’ai appris que je ne savais pas avant?
+
+Le masque des couleurs sur les éléments "sans couleur".
+
+4. Quelle est ma prochaine étape concrète?
+
+Rajouter les commentaires sur mon code. 
+
+5. Est-ce que j’ai utilisé l’IA? Si oui, pour quoi et qu’est-ce que ça m’a appris?
+
+Oui, seulement pour généré l'arbre en couleur à la fin.
+
+
