@@ -52,7 +52,7 @@
   padding: 0.3rem 0;
   color: var(--nav-texte);
   font-family: inherit;
-  font-size: 1.3rem;
+  font-size: clamp(1rem, 0.9vw, 1.4rem);
   font-weight: 400;
   letter-spacing: 0.015em;
   line-height: 1.5;
