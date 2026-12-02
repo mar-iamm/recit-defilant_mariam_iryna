@@ -7,7 +7,15 @@
     "texte": [
       "Le silence régnait sur ce monde figé. À perte de vue, les arbres dressaient leurs silhouettes décharnées vers un ciel de cendres. Tout n'était que nuances de gris, de noir et de blanc, comme si le temps s'était arrêté. Pourtant, au cœur de cette forêt plongée dans un deuil monochrome, une petite étincelle se mit à palpiter. En avançant doucement, cette lumière ne repoussait pas seulement les ombres : elle révélait une vérité oubliée. Dans son sillage, le gris laissait place à l'émeraude vibrante de la mousse et au brun de la terre. La lumière tremblota, comprenant un secret millénaire. Ce monde d'apparence stérile n'était pas mort. Il s'était simplement endormi, attendant patiemment qu'une lueur vienne le tirer de son profond sommeil."
     ],
-    "contenu": {}
+    "contenu": {
+      "scene01": {
+        "titre": "La Lueur",
+        "boisBrumeux": "assets/images/03_bois_brumeux.svg",
+        "boisMort": "assets/images/17_bois_mort_mousse.svg",
+        "arbre": "assets/images/04_arbre_penche.svg",
+        "lueur": "assets/images/20_lueur.svg"
+      }
+    }
   },
   {
     "id": "ch-02",
@@ -78,7 +86,15 @@
     "titre": "La transmission",
     "responsable": "Mariam",
     "texte": [
-      "L'étincelle n'était plus qu'une frêle braise, vacillant au bord de l'extinction. Dans un ultime élan de bravoure, elle plongea directement vers le cœur de l'arbre antique, là où le froid absolu s'était concentré. Au moment précis où elle fusionna avec le bois central, le temps fut suspendu. La lumière ne s'éteignit pas. Elle se fondit intégralement dans le géant. Soudain, une onde de choc éclatante irradia depuis le noyau. L'écorce grise se para instantanément d'un brun riche, la sève se mit à bouillonner, et le feuillage explosa en un dôme de verts chatoyants. Cette onde de couleur remonta le long du tronc avec fluidité, s'engouffrant dans les branches pour finir sa course dans la pointe des feuilles. Le titan rayonnait d'une vitalité qu'il n'avait pas connue depuis des éons."
+      "L'étincelle n'était plus qu'une frêle braise, vacillant au bord de l'extinction.",
+      "Dans un ultime élan de bravoure, elle plongea directement vers le cœur de l'arbre antique, là où le froid absolu s'était concentré.",
+      "Au moment précis où elle fusionna avec le bois central, le temps fut suspendu.",
+      "La lumière ne s'éteignit pas.",
+      "Elle se fondit intégralement dans le géant.",
+      "Soudain, une onde de choc éclatante irradia depuis le noyau.",
+      "L'écorce grise se para instantanément d'un brun riche, la sève se mit à bouillonner, et le feuillage explosa en un dôme de verts chatoyants.",
+      "Cette onde de couleur remonta le long du tronc avec fluidité, s'engouffrant dans les branches pour finir sa course dans la pointe des feuilles.",
+      "Le titan rayonnait d'une vitalité qu'il n'avait pas connue depuis des éons."
     ],
     "contenu": {
       "scene09": {
@@ -126,6 +142,48 @@
     "texte": [
       "Le réveil du grand arbre n'était que le commencement du miracle. Gorgé de cette force inépuisable, le géant relâcha une vague d'énergie pure qui déferla sur le monde. La couleur jaillissait en cascades joyeuses, roulant sur les racines ancestrales et s'infiltrant dans la terre. En quelques instants fulgurants, le noir et blanc fut balayé du paysage. Les fougères se redressèrent, fières de leur émeraude vibrante, tandis que de vastes tapis de fleurs éclosaient spontanément, peignant le sous-bois de couleurs étincelantes. La lumière du soleil perça la canopée redevenue luxuriante. Au milieu de ce paradis retrouvé, la petite lueur réapparut, dansant joyeusement dans l'air pur. Elle flottait à nouveau sur le sentier, mais l'atmosphère avait changé. Elle ne marchait plus seule ; désormais, la forêt brillait éternellement avec elle."
     ],
-    "contenu": {}
+    "contenu": {
+      "scene11": {
+        "calques": [
+          {
+            "id": "arbre-plein",
+            "src": "assets/images/38_arbre_plein.svg"
+          }
+        ]
+      },
+      "scene12": {
+        "phrase": "Parfois, une seule lueur suffit à tout faire renaître.",
+        "arbresFond": [
+          {
+            "src": "assets/images/03_bois_brumeux.svg"
+          },
+          {
+            "src": "assets/images/03_bois_brumeux.svg"
+          },
+          {
+            "src": "assets/images/03_bois_brumeux.svg"
+          }
+        ],
+        "arbresLateraux": [
+          {
+            "src": "assets/images/04_arbre_penche.svg"
+          },
+          {
+            "src": "assets/images/04_arbre_penche.svg"
+          }
+        ],
+        "solProche": [
+          {
+            "src": "assets/images/17_bois_mort_mousse.svg"
+          },
+          {
+            "src": "assets/images/17_bois_mort_mousse.svg"
+          }
+        ],
+        "avantPlan": {
+          "src": "assets/images/25_sol_foret.svg"
+        }
+      }
+    }
   }
 ]

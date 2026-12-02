@@ -1,22 +1,11 @@
-
 :root {
-  --fond-foret: radial-gradient(
-    ellipse 85% 75% at 38% 45%,
-    #283742 0%,
-    #192733 42%,
-    #101b26 73%,
-    #0b131c 100%
-  );
-
-  --fond-renouveau: radial-gradient(
-    ellipse 85% 75% at 38% 45%,
-    #4a674b 0%,
-    #304c38 42%,
-    #1d3729 73%,
-    #11231c 100%
-  );
-
+  --fond-foret: radial-gradient(ellipse 85% 75% at 38% 45%, #283742 0%, #192733 42%, #101b26 73%, #0b131c 100%);
+  --fond-renouveau: radial-gradient(ellipse 85% 75% at 38% 45%, #4a674b 0%, #304c38 42%, #1d3729 73%, #11231c 100%);
   --white: #edf0f2;
+  --couleur-numero: #c6b9bf;
+  --couleur-titre: #f5f2f2;
+  --couleur-recit: #f7f1e7;
+  --couleur-feux: #d3e2ca;
 }
 
 .ingrid-darling-regular {
@@ -74,13 +63,7 @@ p {
   height: calc(var(--rayon, 70px) * 2);
   transform: translate(-50%, -50%);
   border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    rgba(255, 232, 188, .30) 0%,
-    rgba(232, 177, 100, .14) 36%,
-    rgba(220, 153, 73, .06) 64%,
-    transparent 88%
-  );
+  background: radial-gradient(circle, rgba(255, 232, 188, .30) 0%, rgba(232, 177, 100, .14) 36%, rgba(220, 153, 73, .06) 64%, transparent 88%);
   opacity: .60;
 }
 
@@ -102,20 +85,83 @@ p {
   height: 100%;
   overflow: hidden;
   pointer-events: none;
-  -webkit-mask-image: radial-gradient(
-    circle var(--rayon, 70px) at var(--lueur-x, 14.5%) var(--lueur-y, 70%),
-    #000 0%,
-    #000 67%,
-    rgba(0, 0, 0, .75) 82%,
-    transparent 100%
-  );
-  mask-image: radial-gradient(
-    circle var(--rayon, 70px) at var(--lueur-x, 14.5%) var(--lueur-y, 70%),
-    #000 0%,
-    #000 67%,
-    rgba(0, 0, 0, .75) 82%,
-    transparent 100%
-  );
+  -webkit-mask-image: radial-gradient(circle var(--rayon, 70px) at var(--lueur-x, 14.5%) var(--lueur-y, 70%), #000 0%, #000 67%, rgba(0, 0, 0, .75) 82%, transparent 100%);
+  mask-image: radial-gradient(circle var(--rayon, 70px) at var(--lueur-x, 14.5%) var(--lueur-y, 70%), #000 0%, #000 67%, rgba(0, 0, 0, .75) 82%, transparent 100%);
+}
+
+.ch04-intro__contenu,
+.ch05-intro__contenu,
+.ch06-intro__contenu {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  max-width: 100%;
+  padding: 2rem;
+  text-align: center;
+}
+
+.ch04-intro__numero,
+.ch05-intro__numero,
+.ch06-intro__numero {
+  margin: 0;
+  font-size: clamp(0.75rem, 1vw, 0.92rem);
+  font-weight: 400;
+  letter-spacing: 0.25em;
+  line-height: 1.4;
+  color: var(--couleur-numero);
+}
+
+.ch04-intro__titre,
+.ch05-intro__titre,
+.ch06-intro__titre {
+  margin: 0;
+  font-size: clamp(2.7rem, 5.3vw, 5rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  text-wrap: balance;
+  color: var(--couleur-titre);
+}
+
+@keyframes chapitre-apparition-numero {
+  0%, 8% {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  32%, 80% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-18px);
+  }
+}
+
+@keyframes chapitre-apparition-titre {
+  0%, 16% {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  44%, 80% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-18px);
+  }
+}
+
+@media (max-width: 700px) {
+  .ch04-intro__contenu, .ch05-intro__contenu, .ch06-intro__contenu {
+    padding: 1.5rem;
+  }
+  .ch04-intro__titre, .ch05-intro__titre, .ch06-intro__titre {
+    font-size: clamp(2.4rem, 9vw, 3.6rem);
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -129,7 +175,6 @@ p {
     width: min(700px, 85vw);
     text-align: center;
   }
-
   #ch-04 .ch04-s07__phrase,
   #ch-04 .ch04-s08__phrase,
   #ch-05 .ch05-voyage__phrase {
@@ -139,20 +184,6 @@ p {
   }
 }
 
-@media (max-width: 700px) and (prefers-reduced-motion: no-preference) {
-  #ch-04 .ch04-parcours__narration,
-  #ch-05 .ch05-voyage__narration {
-    bottom: 7.5rem;
-    width: 88vw;
-  }
-
-  #ch-04 .ch04-s07__phrase,
-  #ch-04 .ch04-s08__phrase,
-  #ch-05 .ch05-voyage__phrase {
-    font-size: clamp(1.2rem, 4.5vw, 1.5rem);
-    line-height: 1.45;
-  }
-}
 
 body #chapitres > #ch-04,
 body #chapitres > #ch-04 .ch04-parcours,
@@ -169,15 +200,7 @@ body #chapitres > #ch-05 .ch05-voyage__ecran {
   background-size: cover;
 }
 
-body #chapitres > #ch-05 > .ch05-voyage {
-  background-color: #11231c;
-  background-image: var(--fond-renouveau);
-  background-attachment: fixed;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: cover;
-}
-
+body #chapitres > #ch-05 > .ch05-voyage,
 body #chapitres > #ch-05 .ch05-voyage__fond-reveille,
 body #chapitres > #ch-06,
 body #chapitres > #ch-06 .ch06-intro__ecran {
@@ -187,4 +210,11 @@ body #chapitres > #ch-06 .ch06-intro__ecran {
   background-position: center;
   background-repeat: no-repeat;
   background-size: cover;
+}
+
+@media (max-width: 700px), (max-width: 950px) and (orientation: portrait) {
+  :root {
+    --mobile-haut: calc(max(6rem, 14svh) + env(safe-area-inset-top, 0px));
+    --mobile-bas: calc(max(9.5rem, 24svh) + env(safe-area-inset-bottom, 0px));
+  }
 }

@@ -1,16 +1,9 @@
-
 #chapitres > #ch-06 {
   position: relative;
   padding: 0;
-  color: #f7f1e7;
+  color: var(--couleur-recit);
   background-color: #11231c;
-  background-image: radial-gradient(
-    ellipse 85% 75% at 38% 45%,
-    #4a674b 0%,
-    #304c38 42%,
-    #1d3729 73%,
-    #11231c 100%
-  );
+  background-image: var(--fond-renouveau);
   background-attachment: fixed;
   background-position: center;
   background-repeat: no-repeat;
@@ -36,197 +29,494 @@
   view-timeline-axis: block;
 }
 
-.ch06-intro__ecran {
+.ch06-intro__ecran,
+.ch06-finale__ecran {
   position: sticky;
   top: 0;
-  z-index: 10;
   width: 100%;
   height: 100svh;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
+  overflow: clip;
   isolation: isolate;
-  background: radial-gradient(
-    ellipse 85% 75% at 38% 45%,
-    #4a674b 0%,
-    #304c38 42%,
-    #1d3729 73%,
-    #11231c 100%
-  );
+  background: var(--fond-renouveau);
   background-attachment: fixed;
   background-position: center;
   background-repeat: no-repeat;
   background-size: cover;
 }
 
-.ch06-intro__contenu {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.65rem;
-  max-width: 100%;
-  padding: 2rem;
+.ch06-intro__ecran {
+  z-index: 10;
+  display: grid;
+  place-items: center;
+}
+
+.ch06-finale {
+  position: relative;
+  height: 650svh;
+  view-timeline-name: --defilement-ch06-finale;
+  view-timeline-axis: block;
+}
+
+.ch06-filtres {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.ch06-finale__fond,
+.ch06-finale__sol-proche,
+.ch06-finale__lateraux,
+.ch06-finale__avant {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ch06-finale__fond {
+  z-index: 1;
+}
+
+.ch06-finale__arbre {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: min(88vw, 1100px);
+  height: 95svh;
+  z-index: 3;
+  transform-origin: center;
+  will-change: transform, filter;
+}
+
+.ch06-finale__arbre-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  filter: none;
+}
+
+.ch06-finale__sol-proche {
+  z-index: 5;
+}
+
+.ch06-finale__lateraux {
+  z-index: 7;
+}
+
+.ch06-finale__avant {
+  z-index: 8;
+}
+
+.ch06-finale__phrase {
+  z-index: 9;
+}
+
+.ch06-finale__fond img,
+.ch06-finale__sol-proche img,
+.ch06-finale__lateraux img,
+.ch06-finale__avant img {
+  position: absolute;
+  display: block;
+  max-width: none;
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+.ch06-finale__bois-brumeux {
+  bottom: 13%;
+  width: 58vw;
+  height: 108svh;
+  filter: url(#ch06-sol) blur(3.5px);
+}
+
+.ch06-finale__bois-brumeux--1 {
+  left: -8%;
+}
+
+.ch06-finale__bois-brumeux--2 {
+  left: 21%;
+}
+
+.ch06-finale__bois-brumeux--3 {
+  right: -12%;
+}
+
+.ch06-finale__arbre-lateral {
+  bottom: -8%;
+  width: 54vw;
+  height: 150svh;
+  filter: url(#ch06-bois);
+}
+
+.ch06-finale__arbre-lateral--1 {
+  left: -15%;
+}
+
+.ch06-finale__arbre-lateral--2 {
+  right: -16%;
+  transform: scaleX(-1);
+}
+
+.ch06-finale__montagne {
+  bottom: -5%;
+  width: 78vw;
+  height: 48svh;
+  filter: url(#ch06-sol);
+}
+
+.ch06-finale__montagne--1 {
+  left: -10%;
+  transform: rotate(10deg);
+}
+
+.ch06-finale__montagne--2 {
+  right: -15%;
+  transform: rotate(10deg);
+}
+
+.ch06-finale__avant .ch06-finale__sol-avant {
+  left: -16%;
+  bottom: -7svh;
+  width: 128%;
+  height: 48svh;
+  object-fit: cover;
+  object-position: center bottom;
+  filter: url(#ch06-sol);
+}
+
+.ch06-finale__phrase {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 8%;
+  padding-inline: 2rem;
   text-align: center;
+  pointer-events: none;
 }
 
-.ch06-intro__numero {
-  margin: 0;
-  font-size: clamp(0.75rem, 1vw, 0.92rem);
-  font-weight: 400;
-  letter-spacing: 0.25em;
+.ch06-finale__phrase p {
+  margin: 0 auto;
+  max-width: 800px;
+  font-size: clamp(1.3rem, 2vw, 2rem);
   line-height: 1.4;
-  color: #d3e2ca;
+  color: #fff8e9;
+  text-shadow: 0 3px 18px rgba(0, 0, 0, 0.8);
 }
 
-.ch06-intro__titre {
-  margin: 0;
-  font-size: clamp(2.7rem, 5.3vw, 5rem);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1.1;
-  text-wrap: balance;
-  color: #f5f2f2;
-}
-
-@keyframes ch06-apparition-numero {
-  0%, 8% {
-    opacity: 0;
-    transform: translateY(16px);
+@keyframes ch06-parallaxe-fond {
+  from {
+    transform: translateY(2svh);
   }
 
-  32%, 80% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  100% {
-    opacity: 0;
-    transform: translateY(-18px);
+  to {
+    transform: translateY(-2svh);
   }
 }
 
-@keyframes ch06-apparition-titre {
-  0%, 16% {
-    opacity: 0;
-    transform: translateY(24px);
+@keyframes ch06-parallaxe-milieu {
+  from {
+    transform: translateY(3svh);
   }
 
-  44%, 80% {
-    opacity: 1;
-    transform: translateY(0);
+  to {
+    transform: translateY(-3svh);
+  }
+}
+
+@keyframes ch06-parallaxe-lateraux {
+  from {
+    transform: translateY(4svh) scale(1.05);
   }
 
-  100% {
-    opacity: 0;
-    transform: translateY(-18px);
+  to {
+    transform: translateY(-4svh) scale(1);
+  }
+}
+
+@keyframes ch06-parallaxe-avant {
+  from {
+    transform: translateY(5svh);
+  }
+
+  to {
+    transform: translateY(-5svh);
   }
 }
 
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .ch06-intro__numero {
-      animation: ch06-apparition-numero 1s linear both;
+      animation: chapitre-apparition-numero 1s linear both;
       animation-timeline: --defilement-ch06-intro;
       animation-range: contain 0% contain 100%;
     }
 
     .ch06-intro__titre {
-      animation: ch06-apparition-titre 1s linear both;
+      animation: chapitre-apparition-titre 1s linear both;
       animation-timeline: --defilement-ch06-intro;
+      animation-range: contain 0% contain 100%;
+    }
+
+    .ch06-finale__fond {
+      animation: ch06-parallaxe-fond 1ms linear both;
+      animation-timeline: --defilement-ch06-finale;
+      animation-range: contain 0% contain 100%;
+    }
+
+    .ch06-finale__sol-proche {
+      animation: ch06-parallaxe-milieu 1ms linear both;
+      animation-timeline: --defilement-ch06-finale;
+      animation-range: contain 0% contain 100%;
+    }
+
+    .ch06-finale__lateraux {
+      animation: ch06-parallaxe-lateraux 1ms linear both;
+      animation-timeline: --defilement-ch06-finale;
+      animation-range: contain 0% contain 100%;
+    }
+
+    .ch06-finale__avant {
+      animation: ch06-parallaxe-avant 1ms linear both;
+      animation-timeline: --defilement-ch06-finale;
       animation-range: contain 0% contain 100%;
     }
   }
 }
 
-#ch-06 .ch06-scene11 {
-  position: relative;
-  height: 250svh;
-}
-
-#ch-06 .ch06-scene11__ecran {
-  position: sticky;
-  top: 0;
-  width: 100%;
-  height: 100svh;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  isolation: isolate;
-  background: radial-gradient(
-    ellipse 85% 75% at 38% 45%,
-    #4a674b 0%,
-    #304c38 42%,
-    #1d3729 73%,
-    #11231c 100%
-  );
-  background-attachment: fixed;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: cover;
-}
-
-#ch-06 .ch06-scene11__arbre {
-  position: relative;
-  width: min(88vw, 1100px);
-  height: 95svh;
-  opacity: 0;
-  transform-origin: center center;
-  isolation: isolate;
-  will-change: transform, opacity;
-}
-
-#ch-06 .ch06-scene11__arbre-gris {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: center;
-}
-
-
-#ch-06 .ch06-scene11__arbre-couleur {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    180deg,
-    #416d38 0%,
-    #385d35 45%,
-    #5e5138 67%,
-    #765236 100%
-  );
-  -webkit-mask: url("../../assets/images/38_arbre_plein.svg") center / contain no-repeat;
-  mask: url("../../assets/images/38_arbre_plein.svg") center / contain no-repeat;
-  mix-blend-mode: color;
-  pointer-events: none;
-}
-
-
-@media (max-width: 700px) {
-  .ch06-intro__contenu {
-    padding: 1.5rem;
-  }
-
-  .ch06-intro__titre {
-    font-size: clamp(2.4rem, 9vw, 3.6rem);
-  }
-
-  #ch-06 .ch06-scene11 {
-    height: 220svh;
-  }
-
-  #ch-06 .ch06-scene11__arbre {
-    width: 96vw;
-    height: 90svh;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
+@supports not (animation-timeline: view()) {
   #ch-06 > .ch06-intro {
     height: 100svh;
   }
 
   .ch06-intro__ecran {
     position: relative;
+  }
+}
+
+@media (max-width: 700px) {
+  .ch06-finale {
+    height: 550svh;
+  }
+
+  .ch06-finale__arbre {
+    width: 96vw;
+    height: 90svh;
+  }
+
+  .ch06-finale__bois-brumeux {
+    width: 85vw;
+    height: 80svh;
+  }
+
+  .ch06-finale__bois-brumeux--1 {
+    left: -25%;
+  }
+
+  .ch06-finale__bois-brumeux--2 {
+    left: 10%;
+  }
+
+  .ch06-finale__bois-brumeux--3 {
+    right: -25%;
+  }
+
+  .ch06-finale__arbre-lateral {
+    width: 85vw;
+    height: 115svh;
+  }
+
+  .ch06-finale__arbre-lateral--1 {
+    left: -52%;
+  }
+
+  .ch06-finale__arbre-lateral--2 {
+    right: -52%;
+  }
+
+  .ch06-finale__montagne {
+    width: 102vw;
+    height: 36svh;
+    bottom: 3%;
+  }
+
+  .ch06-finale__montagne--1 {
+    left: -18%;
+  }
+
+  .ch06-finale__montagne--2 {
+    right: -18%;
+  }
+
+  .ch06-finale__avant .ch06-finale__sol-avant {
+    left: -24%;
+    bottom: -14svh;
+    width: 148%;
+    height: 42svh;
+  }
+
+  .ch06-finale__phrase {
+    bottom: 7%;
+    padding-inline: 1.4rem;
+  }
+
+  .ch06-finale__phrase p {
+    font-size: clamp(1.1rem, 5vw, 1.5rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #ch-06 > .ch06-intro,
+  .ch06-finale {
+    height: 100svh;
+  }
+
+  .ch06-intro__ecran,
+  .ch06-finale__ecran {
+    position: relative;
+  }
+}
+
+.ch06-finale__visuel {
+  position: absolute;
+  inset: 0;
+}
+
+@media (max-width: 700px), (max-width: 950px) and (orientation: portrait) {
+  .ch06-intro__contenu {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 1.25rem;
+  }
+
+  .ch06-intro__titre {
+    font-size: clamp(2rem, 8vw, 3.6rem);
+  }
+}
+
+@media (max-width: 950px) and (orientation: portrait) {
+  .ch06-finale__visuel {
+    top: var(--mobile-haut);
+    bottom: var(--mobile-bas);
+    overflow: clip;
+  }
+
+  .ch06-finale__arbre {
+    top: auto;
+    bottom: 15%;
+    left: 50%;
+    right: auto;
+    width: 126%;
+    height: 84%;
+    margin: 0 0 0 -63%;
+    transform-origin: center bottom;
+  }
+
+  .ch06-finale__arbre-image {
+    object-position: center bottom;
+  }
+
+  .ch06-finale__bois-brumeux {
+    width: 112%;
+    height: 130%;
+    bottom: 26%;
+  }
+
+  .ch06-finale__bois-brumeux--1 {
+    left: -43%;
+  }
+
+  .ch06-finale__bois-brumeux--2 {
+    left: -6%;
+  }
+
+  .ch06-finale__bois-brumeux--3 {
+    right: -43%;
+  }
+
+  .ch06-finale__lateraux {
+    display: none;
+  }
+
+  .ch06-finale__montagne {
+    width: 190%;
+    height: 70%;
+    bottom: 10%;
+  }
+
+  .ch06-finale__montagne--1 {
+    left: -63%;
+  }
+
+  .ch06-finale__montagne--2 {
+    right: -63%;
+  }
+
+  .ch06-finale__avant .ch06-finale__sol-avant {
+    left: -20%;
+    width: 140%;
+    height: 73%;
+    bottom: -10%;
+  }
+
+  .ch06-finale__phrase {
+    display: grid;
+    place-items: center;
+    bottom: 0;
+    height: var(--mobile-bas);
+    box-sizing: border-box;
+    padding: 0.75rem 1.25rem calc(0.75rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .ch06-finale__phrase p {
+    font-size: clamp(1.1rem, 4.5vw, 1.4rem);
+    line-height: 1.4;
+  }
+}
+
+@media (max-width: 950px) and (max-height: 500px) and (orientation: landscape) and (prefers-reduced-motion: no-preference) {
+  .ch06-finale__visuel {
+    top: calc(3.5rem + env(safe-area-inset-top, 0px));
+    left: env(safe-area-inset-left, 0px);
+    right: 43%;
+    overflow: clip;
+  }
+
+  .ch06-finale__phrase {
+    top: calc(3.5rem + env(safe-area-inset-top, 0px));
+    right: 0;
+    bottom: 0;
+    left: 57%;
+    transform: none;
+    width: 43%;
+    min-height: 0;
+    box-sizing: border-box;
+    display: grid;
+    place-items: center;
+    padding: 0.75rem calc(1rem + env(safe-area-inset-right, 0px)) 0.75rem 1rem;
+  }
+
+  .ch06-finale__arbre {
+    width: 130%;
+    height: 100%;
+    left: 50%;
+    right: auto;
+    margin: 0 0 0 -65%;
+  }
+
+  .ch06-finale__bois-brumeux,
+  .ch06-finale__arbre-lateral {
+    width: 80%;
+    height: 115%;
+  }
+
+  .ch06-finale__montagne,
+  .ch06-finale__avant .ch06-finale__sol-avant {
+    height: 40%;
+  }
+
+  .ch06-finale__phrase p {
+    font-size: clamp(1rem, 2vw, 1.3rem);
   }
 }

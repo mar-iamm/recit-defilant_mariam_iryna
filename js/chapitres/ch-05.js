@@ -1,3 +1,4 @@
+import { pointsDuChemin, mesurerRayon } from "../utils.js";
 
 export function createMedia(chapter) {
   const scene09 = chapter.contenu.scene09;
@@ -14,9 +15,7 @@ export function createMedia(chapter) {
     .map(texte => `<p class="ch05-retour__phrase">${texte}</p>`)
     .join("");
 
-  const phrases = (chapter.texte.join(" ").match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [])
-    .map(texte => texte.trim())
-    .filter(Boolean)
+  const phrases = chapter.texte
     .slice(scene09.texteDebut, scene10.texteFin)
     .map(texte => `<p class="ch05-voyage__phrase">${texte}</p>`)
     .join("");
@@ -27,137 +26,128 @@ export function createMedia(chapter) {
   </div>`;
 
   return `
-<div class="ch05-intro">
-<div class="ch05-intro__ecran">
-<div class="ch05-intro__contenu">
-<p class="ch05-intro__numero">CHAPITRE ${chapter.numero}</p>
-<p class="ch05-intro__titre">${chapter.titre}</p>
-</div>
-</div>
-</div>
-<div class="ch05-voyage">
-<div class="ch05-voyage__ecran">
-<div aria-hidden="true" class="ch05-voyage__plan ch05-voyage__plan--arbre">
-<div class="ch05-voyage__decor">
-<img alt="" class="ch05-voyage__arbre" src="${sources.arbre}"/>
-</div>
-<div class="ch05-voyage__couleurs lueur-revelation">
-<img alt="" class="ch05-voyage__arbre" src="${sources.arbre}"/>
-</div>
-</div>
-<div class="ch05-voyage__fenetre ch05-voyage__fenetre--ecorce">
-<div aria-hidden="true" class="ch05-voyage__plan ch05-voyage__plan--ecorce">
-<div class="ch05-voyage__decor">
-<img alt="" class="ch05-voyage__interieur" src="${sources.ecorce}"/>
-</div>
-<div class="ch05-voyage__couleurs lueur-revelation">
-<img alt="" class="ch05-voyage__interieur" src="${sources.ecorce}"/>
-</div>
-</div>
-</div>
-<div class="ch05-voyage__fenetre ch05-voyage__fenetre--parois">
-<div aria-hidden="true" class="ch05-voyage__plan ch05-voyage__plan--parois">
-<div class="ch05-voyage__decor">
-<img alt="" class="ch05-voyage__interieur" src="${sources.parois}"/>
-</div>
-<div class="ch05-voyage__couleurs lueur-revelation">
-<img alt="" class="ch05-voyage__interieur" src="${sources.parois}"/>
-</div>
-</div>
-</div>
-<div class="ch05-voyage__fenetre ch05-voyage__fenetre--coeur">
-<div aria-hidden="true" class="ch05-voyage__plan ch05-voyage__plan--coeur">
-<div class="ch05-voyage__decor">
-<img alt="" class="ch05-voyage__interieur" src="${sources.coeur}"/>
-</div>
-<div class="ch05-voyage__couleurs lueur-revelation">
-<img alt="" class="ch05-voyage__interieur" src="${sources.coeur}"/>
-</div>
-</div>
-</div>
-<svg aria-hidden="true" class="ch05-voyage__svg" preserveAspectRatio="none" viewBox="0 0 1000 700">
-<path class="ch05-voyage__chemin" d="${scene09.chemin}"></path>
-</svg>
-<div class="ch05-voyage__emplacement-lueur">${lumiere}</div>
-<div class="ch05-voyage__narration">${phrases}${phrasesRetour}</div>
-</div>
-</div>
+    <div class="ch05-intro">
+      <div class="ch05-intro__ecran">
+        <div class="ch05-intro__contenu">
+          <p class="ch05-intro__numero">CHAPITRE ${chapter.numero}</p>
+          <p class="ch05-intro__titre">${chapter.titre}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="ch05-voyage">
+      <div class="ch05-voyage__ecran">
+
+        <svg class="ch05-filtres" width="0" height="0" aria-hidden="true">
+          <defs>
+            <filter id="ch05-contours-doux" x="-10%" y="-10%" width="120%" height="120%">
+              <feMorphology in="SourceAlpha" operator="erode" radius="5" result="alphaInterieure" />
+              <feGaussianBlur in="alphaInterieure" stdDeviation="12" result="alphaFondue" />
+              <feComposite in="SourceGraphic" in2="alphaFondue" operator="in" />
+            </filter>
+          </defs>
+        </svg>
+        <div class="ch05-voyage__fond-reveille"></div>
+
+        <div aria-hidden="true" class="ch05-voyage__plan ch05-voyage__plan--arbre">
+          <div class="ch05-voyage__decor">
+            <img alt="" class="ch05-voyage__arbre" src="${sources.arbre}"/>
+          </div>
+
+          <div class="ch05-voyage__couleurs lueur-revelation">
+            <img alt="" class="ch05-voyage__arbre" src="${sources.arbre}"/>
+          </div>
+          <div class="ch05-voyage__couleur-finale">
+            <img alt="" class="ch05-voyage__arbre" src="${sources.arbre}"/>
+          </div>
+        </div>
+
+        <div class="ch05-voyage__fenetre ch05-voyage__fenetre--ecorce">
+          <div aria-hidden="true" class="ch05-voyage__plan ch05-voyage__plan--ecorce">
+            <div class="ch05-voyage__decor">
+              <img alt="" class="ch05-voyage__interieur" src="${sources.ecorce}"/>
+            </div>
+
+            <div class="ch05-voyage__couleurs lueur-revelation">
+              <img alt="" class="ch05-voyage__interieur" src="${sources.ecorce}"/>
+            </div>
+          </div>
+        </div>
+
+        <div class="ch05-voyage__fenetre ch05-voyage__fenetre--parois">
+          <div aria-hidden="true" class="ch05-voyage__plan ch05-voyage__plan--parois">
+            <div class="ch05-voyage__decor">
+              <img alt="" class="ch05-voyage__interieur" src="${sources.parois}"/>
+            </div>
+
+            <div class="ch05-voyage__couleurs lueur-revelation">
+              <img alt="" class="ch05-voyage__interieur" src="${sources.parois}"/>
+            </div>
+          </div>
+        </div>
+
+        <div class="ch05-voyage__fenetre ch05-voyage__fenetre--coeur">
+          <div aria-hidden="true" class="ch05-voyage__plan ch05-voyage__plan--coeur">
+            <div class="ch05-voyage__decor">
+              <img alt="" class="ch05-voyage__interieur" src="${sources.coeur}"/>
+            </div>
+
+            <div class="ch05-voyage__couleurs lueur-revelation">
+              <img alt="" class="ch05-voyage__interieur" src="${sources.coeur}"/>
+            </div>
+          </div>
+        </div>
+
+        <svg
+          aria-hidden="true"
+          class="ch05-voyage__svg"
+          preserveAspectRatio="none"
+          viewBox="0 0 1000 700"
+        >
+          <path class="ch05-voyage__chemin" d="${scene09.chemin}"></path>
+        </svg>
+
+        <div class="ch05-voyage__emplacement-lueur">${lumiere}</div>
+
+        <div class="ch05-voyage__narration">
+          ${phrases}${phrasesRetour}
+        </div>
+
+      </div>
+    </div>
   `;
 }
 
 export function animate(section, chapter) {
-  const intro = section.querySelector(".ch05-intro");
   const voyage = section.querySelector(".ch05-voyage");
-  if (!intro || !voyage) return;
 
-  const narration = voyage.querySelector(".ch05-voyage__narration");
-
-  if (!narration.querySelector(".ch05-retour__phrase")) {
-    (chapter.contenu.scene10.texteRetour || []).forEach(texte => {
-      const phrase = document.createElement("p");
-      phrase.className = "ch05-retour__phrase";
-      phrase.textContent = texte;
-      narration.append(phrase);
-    });
-  }
+  if (!voyage) return;
 
   const mm = gsap.matchMedia();
 
-  mm.add("(min-width: 0px)", () => {
+  mm.add("(prefers-reduced-motion: no-preference)", () => {
     const ecran = voyage.querySelector(".ch05-voyage__ecran");
     const arbre = voyage.querySelector(".ch05-voyage__plan--arbre");
-    const imageArbre = arbre.querySelector(".ch05-voyage__decor .ch05-voyage__arbre");
     const ecorce = voyage.querySelector(".ch05-voyage__plan--ecorce");
     const parois = voyage.querySelector(".ch05-voyage__plan--parois");
     const coeur = voyage.querySelector(".ch05-voyage__plan--coeur");
-
-    const espaceSVG = "http://www.w3.org/2000/svg";
-    const filtreSVG = document.createElementNS(espaceSVG, "svg");
-    const filtre = document.createElementNS(espaceSVG, "filter");
-    const erosion = document.createElementNS(espaceSVG, "feMorphology");
-    const flouAlpha = document.createElementNS(espaceSVG, "feGaussianBlur");
-    const fusion = document.createElementNS(espaceSVG, "feComposite");
-
-    filtreSVG.setAttribute("width", "0");
-    filtreSVG.setAttribute("height", "0");
-    filtreSVG.setAttribute("aria-hidden", "true");
-    filtreSVG.style.position = "absolute";
-    filtreSVG.style.pointerEvents = "none";
-
-    filtre.setAttribute("id", "ch05-contours-doux");
-    filtre.setAttribute("x", "-10%");
-    filtre.setAttribute("y", "-10%");
-    filtre.setAttribute("width", "120%");
-    filtre.setAttribute("height", "120%");
-
-    erosion.setAttribute("in", "SourceAlpha");
-    erosion.setAttribute("operator", "erode");
-    erosion.setAttribute("radius", "5");
-    erosion.setAttribute("result", "alphaInterieure");
-
-    flouAlpha.setAttribute("in", "alphaInterieure");
-    flouAlpha.setAttribute("stdDeviation", "12");
-    flouAlpha.setAttribute("result", "alphaFondue");
-
-    fusion.setAttribute("in", "SourceGraphic");
-    fusion.setAttribute("in2", "alphaFondue");
-    fusion.setAttribute("operator", "in");
-
-    filtre.append(erosion, flouAlpha, fusion);
-    filtreSVG.append(filtre);
-    document.body.append(filtreSVG);
-
-    gsap.set([ecorce, parois, coeur], {
-      filter: "url(#ch05-contours-doux)"
-    });
 
     const chemin = voyage.querySelector(".ch05-voyage__chemin");
     const orbite = voyage.querySelector(".lueur-orbite");
     const lueur = voyage.querySelector(".lueur-image");
     const halo = voyage.querySelector(".lueur-halo");
-    const couchesCouleurs = Array.from(voyage.querySelectorAll(".lueur-revelation"));
-    const phrases = Array.from(voyage.querySelectorAll(".ch05-voyage__phrase"));
-    const phrasesRetour = Array.from(voyage.querySelectorAll(".ch05-retour__phrase"));
+
+    const couchesCouleurs = Array.from(
+      voyage.querySelectorAll(".lueur-revelation")
+    );
+
+    const phrases = Array.from(
+      voyage.querySelectorAll(".ch05-voyage__phrase")
+    );
+
+    const phrasesRetour = Array.from(
+      voyage.querySelectorAll(".ch05-retour__phrase")
+    );
 
     const decoupages = phrases.map(phrase => SplitText.create(phrase, {
       type: "words",
@@ -169,35 +159,9 @@ export function animate(section, chapter) {
       mask: "words"
     }));
 
-    function pointsDuChemin(trace) {
-      const longueur = trace.getTotalLength();
-      const largeur = ecran.clientWidth;
-      const hauteur = ecran.clientHeight;
-
-      return Array.from({ length: 81 }, (_, index) => {
-        const point = trace.getPointAtLength(longueur * index / 80);
-
-        return {
-          x: point.x / 1000 * largeur,
-          y: point.y / 700 * hauteur
-        };
-      });
-    }
-
-    function mesurerRayon() {
-      const mesure = document.createElement("span");
-      mesure.style.cssText = "position:absolute;visibility:hidden;pointer-events:none;width:var(--rayon);height:0;";
-      ecran.append(mesure);
-
-      const largeur = mesure.getBoundingClientRect().width;
-      mesure.remove();
-
-      return largeur || 70;
-    }
-
-    const trajectoire = pointsDuChemin(chemin);
+    const trajectoire = pointsDuChemin(chemin, ecran);
     const trajectoireRetour = [...trajectoire].reverse();
-    let rayonBase = mesurerRayon();
+    let rayonBase = mesurerRayon(ecran);
 
     const effet = {
       facteur: 0.70,
@@ -211,19 +175,8 @@ export function animate(section, chapter) {
       plan: couche.closest(".ch05-voyage__plan")
     }));
 
-    const fondReveille = document.createElement("div");
-    fondReveille.className = "ch05-voyage__fond-reveille";
-    ecran.prepend(fondReveille);
-
-    const couleurFinale = document.createElement("div");
-    couleurFinale.className = "ch05-voyage__couleur-finale";
-
-    const imageCouleurFinale = arbre
-      .querySelector(".ch05-voyage__couleurs .ch05-voyage__arbre")
-      .cloneNode(true);
-
-    couleurFinale.append(imageCouleurFinale);
-    arbre.append(couleurFinale);
+    const fondReveille = ecran.querySelector(".ch05-voyage__fond-reveille");
+    const couleurFinale = arbre.querySelector(".ch05-voyage__couleur-finale");
 
     function dimensionnerHalo() {
       halo.style.width = `${rayonBase * 2}px`;
@@ -242,7 +195,10 @@ export function animate(section, chapter) {
           if (plan.style.visibility === "hidden") return;
 
           const rect = couche.getBoundingClientRect();
-          const echelle = couche.offsetWidth ? rect.width / couche.offsetWidth : 1;
+          const echelle = couche.offsetWidth
+            ? rect.width / couche.offsetWidth
+            : 1;
+
           if (!echelle) return;
 
           const x = (centreX - rect.left) / echelle;
@@ -465,7 +421,6 @@ export function animate(section, chapter) {
 
     tl.to(effet, {
       facteur: 0.72,
-      fond: 1,
       duration: 1.05,
       ease: "sine.inOut",
       onUpdate: actualiserHalo
@@ -659,7 +614,7 @@ export function animate(section, chapter) {
       trajectoire.splice(
         0,
         trajectoire.length,
-        ...pointsDuChemin(chemin)
+        ...pointsDuChemin(chemin, ecran)
       );
 
       trajectoireRetour.splice(
@@ -668,7 +623,7 @@ export function animate(section, chapter) {
         ...trajectoire.slice().reverse()
       );
 
-      rayonBase = mesurerRayon();
+      rayonBase = mesurerRayon(ecran);
       dimensionnerHalo();
       tl.invalidate();
       actualiserHalo();
@@ -684,14 +639,6 @@ export function animate(section, chapter) {
       });
 
       tl.kill();
-
-      gsap.set([ecorce, parois, coeur], {
-        clearProps: "filter"
-      });
-
-      filtreSVG.remove();
-      fondReveille.remove();
-      couleurFinale.remove();
 
       calquesRevelation.forEach(({ couche }) => {
         couche.style.removeProperty("clip-path");
