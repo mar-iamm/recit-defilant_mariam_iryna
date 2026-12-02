@@ -1,3 +1,4 @@
+/* style général du chapitre 4 */
 #ch-04 {
   position: relative;
   padding: 0;
@@ -5,6 +6,7 @@
   background: transparent;
 }
 
+/* cache le titre sans le retirer pour les lecteurs d'écran */
 #ch-04 > h2 {
   position: absolute;
   width: 1px;
@@ -14,6 +16,7 @@
   white-space: nowrap;
 }
 
+/* espace de défilement pour l'introduction du chapitre */
 #ch-04 > .ch04-intro {
   position: relative;
   height: 200svh;
@@ -21,6 +24,7 @@
   view-timeline-axis: block;
 }
 
+/* garde l'introduction fixe et centre le titre à l'écran */
 .ch04-intro__ecran {
   position: sticky;
   top: 0;
@@ -34,6 +38,7 @@
   place-items: center;
 }
 
+/* durée du défilement des scènes 7 et 8 */
 .ch04-parcours {
   position: relative;
   view-timeline-name: --defilement-ch04;
@@ -42,6 +47,7 @@
   background: transparent;
 }
 
+/* garde les scènes fixes pendant le défilement et définit la taille du halo */
 .ch04-parcours__ecran {
   --rayon: clamp(65px, 6vw, 95px);
   position: sticky;
@@ -53,6 +59,7 @@
   background: transparent;
 }
 
+/* conteneur des illustrations des deux scènes */
 .ch04-parcours__monde {
   position: absolute;
   inset: 0;
@@ -62,6 +69,7 @@
   pointer-events: none;
 }
 
+/* superpose les deux scènes et prépare leurs animations */
 .ch04-s07__plan,
 .ch04-s08__plan {
   position: absolute;
@@ -74,14 +82,17 @@
   will-change: transform, opacity;
 }
 
+/* place la scène 7 devant la scène 8 */
 .ch04-s07__plan {
   z-index: 2;
 }
 
+/* place la scène 8 derrière la scène 7 */
 .ch04-s08__plan {
   z-index: 1;
 }
 
+/* superpose les versions sombres et colorées des arbres */
 .ch04-s07__decor,
 .ch04-s07__couleurs,
 .ch04-s08__decor,
@@ -95,16 +106,19 @@
   pointer-events: none;
 }
 
+/* place les illustrations sombres en arrière */
 .ch04-s07__decor,
 .ch04-s08__decor {
   z-index: 0;
 }
 
+/* place les illustrations colorées par-dessus */
 .ch04-s07__couleurs,
 .ch04-s08__couleurs {
   z-index: 1;
 }
 
+/* taille et position de la branche dans la scène 7 */
 .ch04-s07__arbre {
   position: absolute;
   display: block;
@@ -116,14 +130,17 @@
   transform-origin: 48% 88%;
 }
 
+/* assombrit la branche avant le passage de la lueur */
 .ch04-s07__decor .ch04-s07__arbre {
   filter: brightness(0.76);
 }
 
+/* donne des couleurs plus chaudes à la branche éclairée */
 .ch04-s07__couleurs .ch04-s07__arbre {
   filter: sepia(0.95) saturate(1.05) hue-rotate(7deg) brightness(1.08) contrast(1.05);
 }
 
+/* taille et position de l'arbre dans la scène 8 */
 .ch04-s08__arbre {
   position: absolute;
   z-index: 1;
@@ -138,14 +155,17 @@
   object-position: center bottom;
 }
 
+/* assombrit l'arbre de la scène 8 */
 .ch04-s08__decor .ch04-s08__arbre {
   filter: brightness(0.78);
 }
 
+/* ajoute des couleurs chaudes à la partie éclairée de l'arbre */
 .ch04-s08__couleurs .ch04-s08__arbre {
   filter: sepia(0.85) saturate(0.90) hue-rotate(5deg) brightness(1.02);
 }
 
+/* cache les chemins utilisés pour le déplacement de la lueur */
 .ch04-s07__svg {
   position: absolute;
   inset: 0;
@@ -155,6 +175,7 @@
   pointer-events: none;
 }
 
+/* positionne le conteneur des textes du récit */
 .ch04-parcours__narration {
   position: absolute;
   z-index: 4;
@@ -166,6 +187,7 @@
   pointer-events: none;
 }
 
+/* positionne le conteneur des textes du récit */
 .ch04-s07__phrase,
 .ch04-s08__phrase {
   position: absolute;
@@ -179,6 +201,7 @@
   text-shadow: 0 2px 12px rgba(0, 0, 0, .95);
 }
 
+/* fait trembler la branche pour montrer sa résistance à la lueur */
 @keyframes ch04-branche-resistance {
   0% {
     transform: translateX(-2px) rotate(-0.5deg);
@@ -197,18 +220,23 @@
   }
 }
 
+/* vérifie si le navigateur permet les animations au défilement */
 @supports (animation-timeline: view()) {
+    /* active les animations si le mouvement réduit n'est pas demandé */
   @media (prefers-reduced-motion: no-preference) {
+        /* apparition et disparition du numéro du chapitre */
     .ch04-intro__numero {
       animation: chapitre-apparition-numero 1s linear both;
       animation-timeline: --defilement-ch04-intro;
       animation-range: contain 0% contain 100%;
     }
+        /* apparition et disparition du titre du chapitre */
     .ch04-intro__titre {
       animation: chapitre-apparition-titre 1s linear both;
       animation-timeline: --defilement-ch04-intro;
       animation-range: contain 0% contain 100%;
     }
+        /* déclenche le tremblement de la branche au début du parcours */
     .ch04-s07__arbre {
       animation: ch04-branche-resistance 1s linear both;
       animation-timeline: --defilement-ch04;
@@ -217,36 +245,45 @@
   }
 }
 
+/* version de secours si le navigateur ne permet pas les animations au défilement */
 @supports not (animation-timeline: view()) {
+    /* réduit l'introduction à la hauteur de l'écran */
   #ch-04 > .ch04-intro {
     height: 100svh;
   }
+    /* laisse l'introduction défiler normalement */
   .ch04-intro__ecran {
     position: relative;
   }
 }
 
-
+/* adapte le chapitre pour les personnes qui préfèrent moins de mouvements */
 @media (prefers-reduced-motion: reduce) {
+    /* réduit la hauteur de l'introduction */
   #ch-04 > .ch04-intro {
     height: 100svh;
   }
+    /* retire l'effet fixe de l'introduction */
   .ch04-intro__ecran {
     position: relative;
   }
+    /* adapte la hauteur du parcours à son contenu */
   .ch04-parcours {
     height: auto;
   }
+    /* permet aux scènes de défiler normalement */
   .ch04-parcours__ecran {
     position: relative;
     height: auto;
     overflow: visible;
   }
+    /* retire les transformations du conteneur des illustrations */
   .ch04-parcours__monde {
     position: relative;
     height: auto;
     transform: none;
   }
+    /* affiche les deux scènes l'une après l'autre sans animation */
   .ch04-s07__plan, .ch04-s08__plan {
     position: relative;
     inset: auto;
@@ -255,9 +292,11 @@
     transform: none;
     overflow: clip;
   }
+    /* cache les calques colorés et la lueur */
   .ch04-s07__couleurs, .ch04-s08__couleurs, .ch04-parcours .lueur-orbite {
     display: none;
   }
+    /* place les textes dans le défilement normal de la page */
   .ch04-parcours__narration {
     position: relative;
     top: auto;
@@ -267,6 +306,7 @@
     min-height: 0;
     padding: 1.5rem 7% 3rem;
   }
+    /* affiche toutes les phrases sans animation */
   .ch04-s07__phrase, .ch04-s08__phrase {
     position: relative;
     opacity: 1;
@@ -275,11 +315,13 @@
   }
 }
 
+/* conteneur qui regroupe les éléments visuels du parcours */
 .ch04-parcours__visuel {
   position: absolute;
   inset: 0;
 }
 
+/* adapte le conteneur visuel lorsque le mouvement réduit est activé */
 @media (prefers-reduced-motion: reduce) {
   .ch04-parcours__visuel {
     position: relative;
@@ -287,36 +329,44 @@
   }
 }
 
+/* adapte l'introduction aux petits écrans */
 @media (max-width: 700px), (max-width: 950px) and (orientation: portrait) {
+    /* ajuste la largeur et les marges intérieures de l'introduction */
   .ch04-intro__contenu {
     box-sizing: border-box;
     width: 100%;
     padding: 1.25rem;
   }
 
+  /* adapte la taille du titre à la largeur de l'écran */
   .ch04-intro__titre {
     font-size: clamp(2rem, 8vw, 3.6rem);
   }
 }
 
+/* adapte les scènes aux écrans mobiles en mode portrait */
 @media (max-width: 950px) and (orientation: portrait) and (prefers-reduced-motion: no-preference) {
+    /* réserve de l'espace pour la navigation et les textes */
   .ch04-parcours__visuel {
     top: var(--mobile-haut);
     bottom: var(--mobile-bas);
     overflow: clip;
   }
 
+    /* réduit la taille de la lueur et de son halo sur mobile */
   .ch04-parcours__ecran {
     --rayon: clamp(40px, 12vw, 65px);
     --lueur-taille: clamp(23px, 7vw, 36px);
   }
 
+    /* adapte la taille et la position de la branche sur mobile */
   .ch04-s07__arbre {
     width: 165vw;
     left: -42vw;
     bottom: -3%;
   }
 
+    /* adapte le cadrage de l'arbre de la scène 8 sur mobile */
   .ch04-s08__arbre {
     width: 175vw;
     height: 125%;
@@ -324,6 +374,7 @@
     object-fit: contain;
   }
 
+    /* place les textes en bas de l'écran sous les illustrations */
   #ch-04 .ch04-parcours__narration {
     top: auto;
     right: 0;
@@ -339,6 +390,7 @@
     padding: 0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom, 0px));
   }
 
+    /* centre et superpose les conteneurs de texte des deux scènes */
   .ch04-s07__narration,
   .ch04-s08__narration {
     display: grid;
@@ -347,6 +399,7 @@
     width: 100%;
   }
 
+    /* ajuste la taille et l'alignement des phrases sur mobile */
   #ch-04 .ch04-s07__phrase,
   #ch-04 .ch04-s08__phrase {
     position: relative;
@@ -359,7 +412,9 @@
   }
 }
 
+/* adapte les scènes aux petits écrans en mode paysage */
 @media (max-width: 950px) and (max-height: 500px) and (orientation: landscape) and (prefers-reduced-motion: no-preference) {
+    /* place les illustrations à gauche de l'écran */
   .ch04-parcours__visuel {
     top: calc(3.5rem + env(safe-area-inset-top, 0px));
     left: env(safe-area-inset-left, 0px);
@@ -367,18 +422,21 @@
     overflow: clip;
   }
 
+    /* ajuste le cadrage de la branche en mode paysage */
   .ch04-s07__arbre {
     width: 140%;
     left: -15%;
     bottom: -8%;
   }
 
+    /* ajuste le cadrage de l'arbre en mode paysage */
   .ch04-s08__arbre {
     width: 160%;
     height: 130%;
     bottom: 0;
   }
 
+    /* place les textes à droite des illustrations */
   #ch-04 .ch04-parcours__narration {
     top: calc(3.5rem + env(safe-area-inset-top, 0px));
     right: 0;
@@ -393,6 +451,7 @@
     padding: 0.75rem calc(1rem + env(safe-area-inset-right, 0px)) 0.75rem 1rem;
   }
 
+    /* centre les textes des deux scènes dans le même espace */
   .ch04-s07__narration,
   .ch04-s08__narration {
     display: grid;
@@ -401,6 +460,7 @@
     width: 100%;
   }
 
+    /* adapte la taille des phrases à l'espace disponible en mode paysage */
   #ch-04 .ch04-s07__phrase,
   #ch-04 .ch04-s08__phrase {
     position: relative;

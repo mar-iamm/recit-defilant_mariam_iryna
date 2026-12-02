@@ -1,3 +1,4 @@
+/* style général et arrière-plan du chapitre 6 */
 #chapitres > #ch-06 {
   position: relative;
   padding: 0;
@@ -10,6 +11,7 @@
   background-size: cover;
 }
 
+/* cache le titre sans le retirer pour les lecteurs d'écran */
 #ch-06 > h2 {
   position: absolute;
   width: 1px;
@@ -22,6 +24,7 @@
   border: 0;
 }
 
+/* espace de défilement pour l'introduction */
 #ch-06 > .ch06-intro {
   position: relative;
   height: 200svh;
@@ -29,6 +32,7 @@
   view-timeline-axis: block;
 }
 
+/* garde l'introduction et la scène finale fixes pendant le défilement */
 .ch06-intro__ecran,
 .ch06-finale__ecran {
   position: sticky;
@@ -44,12 +48,14 @@
   background-size: cover;
 }
 
+/* centre le contenu de l'introduction */
 .ch06-intro__ecran {
   z-index: 10;
   display: grid;
   place-items: center;
 }
 
+/* longueur du défilement de la scène finale */
 .ch06-finale {
   position: relative;
   height: 650svh;
@@ -57,6 +63,7 @@
   view-timeline-axis: block;
 }
 
+/* cache le conteneur des filtres svg */
 .ch06-filtres {
   position: absolute;
   width: 0;
@@ -64,6 +71,7 @@
   pointer-events: none;
 }
 
+/* superpose les différents calques de la forêt */
 .ch06-finale__fond,
 .ch06-finale__sol-proche,
 .ch06-finale__lateraux,
@@ -73,10 +81,12 @@
   pointer-events: none;
 }
 
+/* place les arbres brumeux en arrière-plan */
 .ch06-finale__fond {
   z-index: 1;
 }
 
+/* taille et position de l'arbre principal */
 .ch06-finale__arbre {
   position: absolute;
   inset: 0;
@@ -88,6 +98,7 @@
   will-change: transform, filter;
 }
 
+/* affiche l'arbre principal sans couper l'image */
 .ch06-finale__arbre-image {
   display: block;
   width: 100%;
@@ -97,22 +108,22 @@
   filter: none;
 }
 
+/* place les montagnes devant l'arbre principal */
 .ch06-finale__sol-proche {
   z-index: 5;
 }
 
+/* place les arbres latéraux devant les montagnes */
 .ch06-finale__lateraux {
   z-index: 7;
 }
 
+/* place le sol au premier plan */
 .ch06-finale__avant {
   z-index: 8;
 }
 
-.ch06-finale__phrase {
-  z-index: 9;
-}
-
+/* style commun des illustrations de la forêt */
 .ch06-finale__fond img,
 .ch06-finale__sol-proche img,
 .ch06-finale__lateraux img,
@@ -124,6 +135,7 @@
   object-position: center bottom;
 }
 
+/* taille et flou des arbres en arrière-plan */
 .ch06-finale__bois-brumeux {
   bottom: 13%;
   width: 58vw;
@@ -131,18 +143,22 @@
   filter: url(#ch06-sol) blur(3.5px);
 }
 
+/* position du premier groupe d'arbres à gauche */
 .ch06-finale__bois-brumeux--1 {
   left: -8%;
 }
 
+/* position du deuxième groupe d'arbres au centre */
 .ch06-finale__bois-brumeux--2 {
   left: 21%;
 }
 
+/* position du troisième groupe d'arbres à droite */
 .ch06-finale__bois-brumeux--3 {
   right: -12%;
 }
 
+/* taille et couleur des arbres sur les côtés */
 .ch06-finale__arbre-lateral {
   bottom: -8%;
   width: 54vw;
@@ -150,44 +166,50 @@
   filter: url(#ch06-bois);
 }
 
+/* position de l'arbre latéral gauche */
 .ch06-finale__arbre-lateral--1 {
   left: -15%;
 }
 
+/* position et effet miroir de l'arbre latéral droit */
 .ch06-finale__arbre-lateral--2 {
   right: -16%;
   transform: scaleX(-1);
 }
 
+/* taille, hauteur, couleur et rotation des montagnes */
 .ch06-finale__montagne {
   bottom: -5%;
   width: 78vw;
   height: 48svh;
   filter: url(#ch06-sol);
+  transform: rotate(10deg);
 }
 
+/* position de la montagne gauche */
 .ch06-finale__montagne--1 {
   left: -10%;
-  transform: rotate(10deg);
 }
 
+/* position de la montagne droite */
 .ch06-finale__montagne--2 {
   right: -15%;
-  transform: rotate(10deg);
 }
 
+/* taille et position du sol au premier plan */
 .ch06-finale__avant .ch06-finale__sol-avant {
   left: -16%;
   bottom: -7svh;
   width: 128%;
   height: 48svh;
   object-fit: cover;
-  object-position: center bottom;
   filter: url(#ch06-sol);
 }
 
+/* place la phrase finale devant toutes les illustrations */
 .ch06-finale__phrase {
   position: absolute;
+  z-index: 9;
   left: 0;
   right: 0;
   bottom: 8%;
@@ -196,6 +218,7 @@
   pointer-events: none;
 }
 
+/* style du texte de la phrase finale */
 .ch06-finale__phrase p {
   margin: 0 auto;
   max-width: 800px;
@@ -205,6 +228,13 @@
   text-shadow: 0 3px 18px rgba(0, 0, 0, 0.8);
 }
 
+/* conteneur qui regroupe les illustrations de la scène finale */
+.ch06-finale__visuel {
+  position: absolute;
+  inset: 0;
+}
+
+/* léger déplacement des arbres en arrière-plan */
 @keyframes ch06-parallaxe-fond {
   from {
     transform: translateY(2svh);
@@ -215,6 +245,7 @@
   }
 }
 
+/* déplacement des montagnes pendant le défilement */
 @keyframes ch06-parallaxe-milieu {
   from {
     transform: translateY(3svh);
@@ -225,6 +256,7 @@
   }
 }
 
+/* déplacement et léger dézoom des arbres latéraux */
 @keyframes ch06-parallaxe-lateraux {
   from {
     transform: translateY(4svh) scale(1.05);
@@ -235,6 +267,7 @@
   }
 }
 
+/* déplacement du sol au premier plan */
 @keyframes ch06-parallaxe-avant {
   from {
     transform: translateY(5svh);
@@ -245,110 +278,136 @@
   }
 }
 
+/* vérifie si le navigateur permet les animations au défilement */
 @supports (animation-timeline: view()) {
+  /* active les animations si le mouvement réduit n'est pas demandé */
   @media (prefers-reduced-motion: no-preference) {
+    /* apparition et disparition du numéro du chapitre */
     .ch06-intro__numero {
       animation: chapitre-apparition-numero 1s linear both;
       animation-timeline: --defilement-ch06-intro;
       animation-range: contain 0% contain 100%;
     }
 
+    /* apparition et disparition du titre du chapitre */
     .ch06-intro__titre {
       animation: chapitre-apparition-titre 1s linear both;
       animation-timeline: --defilement-ch06-intro;
       animation-range: contain 0% contain 100%;
     }
 
+    /* anime les arbres en arrière-plan */
     .ch06-finale__fond {
       animation: ch06-parallaxe-fond 1ms linear both;
-      animation-timeline: --defilement-ch06-finale;
-      animation-range: contain 0% contain 100%;
     }
 
+    /* anime les montagnes */
     .ch06-finale__sol-proche {
       animation: ch06-parallaxe-milieu 1ms linear both;
-      animation-timeline: --defilement-ch06-finale;
-      animation-range: contain 0% contain 100%;
     }
 
+    /* anime les arbres sur les côtés */
     .ch06-finale__lateraux {
       animation: ch06-parallaxe-lateraux 1ms linear both;
-      animation-timeline: --defilement-ch06-finale;
-      animation-range: contain 0% contain 100%;
     }
 
+    /* anime le sol au premier plan */
     .ch06-finale__avant {
       animation: ch06-parallaxe-avant 1ms linear both;
+    }
+
+    /* relie les animations de parallaxe au défilement de la scène finale */
+    .ch06-finale__fond,
+    .ch06-finale__sol-proche,
+    .ch06-finale__lateraux,
+    .ch06-finale__avant {
       animation-timeline: --defilement-ch06-finale;
       animation-range: contain 0% contain 100%;
     }
   }
 }
 
+/* version de secours si le navigateur ne permet pas les animations au défilement */
 @supports not (animation-timeline: view()) {
+  /* réduit l'introduction à la hauteur de l'écran */
   #ch-06 > .ch06-intro {
     height: 100svh;
   }
 
+  /* laisse l'introduction défiler normalement */
   .ch06-intro__ecran {
     position: relative;
   }
 }
 
+/* adapte la scène finale aux petits écrans */
 @media (max-width: 700px) {
+  /* réduit la longueur du défilement */
   .ch06-finale {
     height: 550svh;
   }
 
+  /* ajuste la taille de l'arbre principal */
   .ch06-finale__arbre {
     width: 96vw;
     height: 90svh;
   }
 
+  /* ajuste la taille des arbres en arrière-plan */
   .ch06-finale__bois-brumeux {
     width: 85vw;
     height: 80svh;
   }
 
+  /* repositionne le premier groupe d'arbres */
   .ch06-finale__bois-brumeux--1 {
     left: -25%;
   }
 
+  /* repositionne le deuxième groupe d'arbres */
   .ch06-finale__bois-brumeux--2 {
     left: 10%;
   }
 
+  /* repositionne le troisième groupe d'arbres */
   .ch06-finale__bois-brumeux--3 {
     right: -25%;
   }
 
+  /* ajuste la taille des arbres latéraux */
   .ch06-finale__arbre-lateral {
     width: 85vw;
     height: 115svh;
   }
 
+  /* décale l'arbre latéral gauche */
   .ch06-finale__arbre-lateral--1 {
     left: -52%;
   }
 
+  /* décale l'arbre latéral droit */
   .ch06-finale__arbre-lateral--2 {
     right: -52%;
   }
 
+  /* ajuste la taille et la hauteur des montagnes */
   .ch06-finale__montagne {
     width: 102vw;
     height: 36svh;
     bottom: 3%;
   }
 
+  /* repositionne la montagne gauche */
   .ch06-finale__montagne--1 {
     left: -18%;
   }
 
+  /* repositionne la montagne droite */
   .ch06-finale__montagne--2 {
     right: -18%;
   }
 
+  /* ajuste la taille et la position du sol avant */
   .ch06-finale__avant .ch06-finale__sol-avant {
     left: -24%;
     bottom: -14svh;
@@ -356,52 +415,73 @@
     height: 42svh;
   }
 
+  /* ajuste la position et les marges de la phrase finale */
   .ch06-finale__phrase {
     bottom: 7%;
     padding-inline: 1.4rem;
   }
 
+  /* adapte la taille du texte aux petits écrans */
   .ch06-finale__phrase p {
     font-size: clamp(1.1rem, 5vw, 1.5rem);
   }
 }
 
+/* adapte le chapitre pour les personnes qui préfèrent moins de mouvements */
 @media (prefers-reduced-motion: reduce) {
+  /* réduit les sections à la hauteur de l'écran */
   #ch-06 > .ch06-intro,
   .ch06-finale {
     height: 100svh;
   }
 
+  /* retire l'effet fixe des deux sections */
   .ch06-intro__ecran,
   .ch06-finale__ecran {
     position: relative;
   }
 }
 
-.ch06-finale__visuel {
-  position: absolute;
-  inset: 0;
-}
-
+/* adapte l'introduction aux petits écrans */
 @media (max-width: 700px), (max-width: 950px) and (orientation: portrait) {
+  /* ajuste la largeur et les marges de l'introduction */
   .ch06-intro__contenu {
     box-sizing: border-box;
     width: 100%;
     padding: 1.25rem;
   }
 
+  /* adapte la taille du titre à la largeur de l'écran */
   .ch06-intro__titre {
     font-size: clamp(2rem, 8vw, 3.6rem);
   }
 }
 
-@media (max-width: 950px) and (orientation: portrait) {
+/* styles communs au portrait et au paysage sur mobile */
+@media (max-width: 950px) and (orientation: portrait), (max-width: 950px) and (max-height: 500px) and (orientation: landscape) and (prefers-reduced-motion: no-preference) {
+  /* cache les illustrations qui dépassent de la zone visuelle */
   .ch06-finale__visuel {
-    top: var(--mobile-haut);
-    bottom: var(--mobile-bas);
     overflow: clip;
   }
 
+  /* centre la phrase finale dans son espace */
+  .ch06-finale__phrase {
+    bottom: 0;
+    box-sizing: border-box;
+    display: grid;
+    place-items: center;
+  }
+}
+
+/* version mobile en portrait */
+@media (max-width: 950px) and (orientation: portrait) {
+  /* réserve de l'espace pour la navigation et le texte */
+  .ch06-finale__visuel {
+    top: var(--mobile-haut);
+    bottom: var(--mobile-bas);
+  }
+
+  /* ajuste la taille et la position de l'arbre principal */
   .ch06-finale__arbre {
     top: auto;
     bottom: 15%;
@@ -413,46 +493,56 @@
     transform-origin: center bottom;
   }
 
+  /* garde la base de l'arbre vers le bas de son conteneur */
   .ch06-finale__arbre-image {
     object-position: center bottom;
   }
 
+  /* agrandit et remonte les arbres en arrière-plan */
   .ch06-finale__bois-brumeux {
     width: 112%;
     height: 130%;
     bottom: 26%;
   }
 
+  /* repositionne les arbres à gauche */
   .ch06-finale__bois-brumeux--1 {
     left: -43%;
   }
 
+  /* repositionne les arbres au centre */
   .ch06-finale__bois-brumeux--2 {
     left: -6%;
   }
 
+  /* repositionne les arbres à droite */
   .ch06-finale__bois-brumeux--3 {
     right: -43%;
   }
 
+  /* cache les arbres latéraux pour libérer de l'espace */
   .ch06-finale__lateraux {
     display: none;
   }
 
+  /* agrandit et repositionne les deux montagnes */
   .ch06-finale__montagne {
     width: 190%;
     height: 70%;
     bottom: 10%;
   }
 
+  /* repositionne la montagne gauche */
   .ch06-finale__montagne--1 {
     left: -63%;
   }
 
+  /* repositionne la montagne droite */
   .ch06-finale__montagne--2 {
     right: -63%;
   }
 
+  /* ajuste le sol avant pour rejoindre les montagnes */
   .ch06-finale__avant .ch06-finale__sol-avant {
     left: -20%;
     width: 140%;
@@ -460,43 +550,39 @@
     bottom: -10%;
   }
 
+  /* réserve un espace pour le texte sous les illustrations */
   .ch06-finale__phrase {
-    display: grid;
-    place-items: center;
-    bottom: 0;
     height: var(--mobile-bas);
-    box-sizing: border-box;
     padding: 0.75rem 1.25rem calc(0.75rem + env(safe-area-inset-bottom, 0px));
   }
 
+  /* ajuste la taille de la phrase finale en portrait */
   .ch06-finale__phrase p {
     font-size: clamp(1.1rem, 4.5vw, 1.4rem);
-    line-height: 1.4;
   }
 }
 
+/* version mobile en paysage */
 @media (max-width: 950px) and (max-height: 500px) and (orientation: landscape) and (prefers-reduced-motion: no-preference) {
+  /* place les illustrations à gauche de l'écran */
   .ch06-finale__visuel {
     top: calc(3.5rem + env(safe-area-inset-top, 0px));
     left: env(safe-area-inset-left, 0px);
     right: 43%;
-    overflow: clip;
   }
 
+  /* place la phrase finale à droite des illustrations */
   .ch06-finale__phrase {
     top: calc(3.5rem + env(safe-area-inset-top, 0px));
     right: 0;
-    bottom: 0;
     left: 57%;
     transform: none;
     width: 43%;
     min-height: 0;
-    box-sizing: border-box;
-    display: grid;
-    place-items: center;
     padding: 0.75rem calc(1rem + env(safe-area-inset-right, 0px)) 0.75rem 1rem;
   }
 
+  /* ajuste la taille et le centrage de l'arbre principal */
   .ch06-finale__arbre {
     width: 130%;
     height: 100%;
@@ -505,17 +591,20 @@
     margin: 0 0 0 -65%;
   }
 
+  /* ajuste la taille des arbres de la forêt */
   .ch06-finale__bois-brumeux,
   .ch06-finale__arbre-lateral {
     width: 80%;
     height: 115%;
   }
 
+  /* ajuste la hauteur des montagnes et du sol avant */
   .ch06-finale__montagne,
   .ch06-finale__avant .ch06-finale__sol-avant {
     height: 40%;
   }
 
+  /* adapte la taille de la phrase finale en paysage */
   .ch06-finale__phrase p {
     font-size: clamp(1rem, 2vw, 1.3rem);
   }

@@ -1,26 +1,37 @@
+// importe les fonctions pour calculer les chemins et la taille du halo
 import { pointsDuChemin, mesurerRayon } from "../utils.js";
 
+// crée le contenu html du chapitre 4 à partir des données du récit
 export function createMedia(chapter) {
+  // récupère les données des deux scènes
   const scene07 = chapter.contenu.scene07;
   const scene08 = chapter.contenu.scene08;
+
+  // récupère les illustrations de la branche et de l'arbre
   const branche = scene07.calques.find(calque => calque.id === "branche-oblique");
   const arbre = scene08.calques.find(calque => calque.id === "arbre-tordu");
 
-  const phrases07 = chapter.texte
-    .slice(scene07.texteDebut, scene07.texteFin)
-    .map(texte => `<p class="ch04-s07__phrase">${texte}</p>`)
-    .join("");
+  // crée les paragraphes d'une scène à partir des textes du récit
+  function creerPhrases(scene, classe) {
+    return chapter.texte
+      .slice(scene.texteDebut, scene.texteFin)
+      .map(texte => `<p class="${classe}">${texte}</p>`)
+      .join("");
+  }
 
-  const phrases08 = chapter.texte
-    .slice(scene08.texteDebut, scene08.texteFin)
-    .map(texte => `<p class="ch04-s08__phrase">${texte}</p>`)
-    .join("");
+  // récupère les phrases des deux scènes
+  const phrases07 = creerPhrases(scene07, "ch04-s07__phrase");
+  const phrases08 = creerPhrases(scene08, "ch04-s08__phrase");
 
+  // crée la lueur avec son halo et son image
   const lumiere = `<div class="lueur-orbite" aria-hidden="true">
     <div class="lueur-halo"></div>
     <img class="lueur-image" src="${scene07.lueur}" alt="">
   </div>`;
 
+  // génère le html de l'introduction et des deux scènes
+  // chaque scène contient une version sombre et une version colorée de son illustration
+  // les chemins svg servent au déplacement de la lueur et les phrases sont placées à la fin
   return `
 <div class="ch04-intro">
 <div class="ch04-intro__ecran">
@@ -65,41 +76,62 @@ export function createMedia(chapter) {
   `;
 }
 
+// prépare les animations du chapitre 4
 export function animate(section) {
+  // récupère le parcours et arrête la fonction s'il n'existe pas
   const parcours = section.querySelector(".ch04-parcours");
   if (!parcours) return;
 
+  // récupère l'écran et les deux plans du parcours
   const ecran = parcours.querySelector(".ch04-parcours__ecran");
   const plan07 = parcours.querySelector(".ch04-s07__plan");
   const plan08 = parcours.querySelector(".ch04-s08__plan");
+
+  // récupère les chemins de montée et de retour de la lueur
   const chemin = parcours.querySelector(".ch04-s07__chemin");
   const cheminRetour = parcours.querySelector(".ch04-s07__chemin-retour");
+
+  // récupère les éléments de la lueur
   const orbite = parcours.querySelector(".lueur-orbite");
   const halo = parcours.querySelector(".lueur-halo");
   const lueur = parcours.querySelector(".lueur-image");
+
+  // récupère les calques colorés et les phrases des deux scènes
   const couchesCouleurs = Array.from(parcours.querySelectorAll(".lueur-revelation"));
   const phrases07 = Array.from(parcours.querySelectorAll(".ch04-s07__phrase"));
   const phrases08 = Array.from(parcours.querySelectorAll(".ch04-s08__phrase"));
 
+  // permet d'adapter les animations selon les préférences de l'utilisateur
   const mm = gsap.matchMedia();
+
+  // définit le point d'origine et la taille du dézoom
   const ORIGINE = { x: 0.145, y: 0.70 };
   const ECHELLE = 0.35;
+
+  // définit les positions de départ et de fin de la lueur dans la scène 8
   const LUEUR_DEBUT = { x: 0.50, y: 0.44 };
   const LUEUR_FIN = { x: 0.50, y: 0.67 };
+
+  // définit la taille du halo dans la scène 8 et le moment de la transition
   const RAYON_SCENE8 = { debut: 0.80, stable: 0.70 };
   const T_LUEUR = 0.92;
 
+  // active les animations seulement si le mouvement réduit n'est pas demandé
   mm.add("(prefers-reduced-motion: no-preference)", () => {
+    // regroupe les phrases des deux scènes
     const phrases = [...phrases07, ...phrases08];
 
+    // sépare les phrases en mots pour les animer un par un
     const decoupages = phrases.map(phrase => SplitText.create(phrase, {
       type: "words",
       mask: "words"
     }));
 
+    // calcule les points des deux chemins selon la taille de l'écran
     const montee = pointsDuChemin(chemin, ecran);
     const retour = pointsDuChemin(cheminRetour, ecran);
 
+    // définit les valeurs de départ de la taille, de l'intensité et de la présence de la lueur
     const effet = {
       facteur: 1,
       intensite: 0.62,
@@ -107,9 +139,11 @@ export function animate(section) {
       presence: 1
     };
 
+    // récupère le rayon de base du halo et prépare le dézoom
     let rayonBase = mesurerRayon(ecran);
     const camera = { z: 0 };
 
+    // change la taille des deux plans selon la position de la caméra
     function appliquerCamera() {
       gsap.set(plan07, {
         scale: Math.pow(ECHELLE, camera.z)
@@ -121,12 +155,15 @@ export function animate(section) {
       });
     }
 
+    // met à jour le halo et la partie colorée des illustrations
     function actualiserHalo() {
+      // calcule le rayon et récupère la position de la lueur à l'écran
       const rayon = rayonBase * effet.facteur * effet.presence;
       const rectLueur = orbite.getBoundingClientRect();
       const centreX = rectLueur.left;
       const centreY = rectLueur.top;
 
+      // adapte la position et la taille du masque au dézoom de chaque calque
       couchesCouleurs.forEach(couche => {
         const rect = couche.getBoundingClientRect();
         const echelle = couche.offsetWidth > 0 ? rect.width / couche.offsetWidth : 1;
@@ -134,63 +171,68 @@ export function animate(section) {
         const y = (centreY - rect.top) / echelle;
         const rayonLocal = Math.max(rayon / echelle, 0.5);
 
+        // crée un masque rond avec des contours doux
         const masque = `radial-gradient(circle ${rayonLocal}px at ${x}px ${y}px, #000 0%, #000 67%, rgba(0,0,0,.75) 82%, transparent 100%)`;
 
+        // applique le masque aux illustrations colorées
         couche.style.webkitMaskImage = masque;
         couche.style.maskImage = masque;
       });
 
+      // ajuste la taille du halo selon son rayon
       halo.style.width = `${rayon * 2}px`;
       halo.style.height = `${rayon * 2}px`;
 
+      // ajuste la transparence du halo selon la scène et la présence de la lueur
       const fondu = effet.scene08;
 
       halo.style.opacity = String(
         (effet.intensite + (1 - effet.intensite) * fondu) * effet.presence
       );
 
+      // limite la transparence calculée de l'image de la lueur
       const opaciteLueur = Math.max(
         0.2,
         Math.min(1, 0.70 + effet.intensite * 0.30)
       );
 
+      // applique la transparence finale à l'image
       lueur.style.opacity = String(
         (opaciteLueur + (1 - opaciteLueur) * fondu) * effet.presence
       );
     }
 
+    // cache et prépare le premier plan avec son point d'origine
     gsap.set(plan07, {
-      transformOrigin: `${ORIGINE.x * 100}% ${ORIGINE.y * 100}%`
-    });
-
-    gsap.set(plan08, {
-      transformOrigin: "50% 50%"
-    });
-
-    gsap.set(plan07, {
+      transformOrigin: `${ORIGINE.x * 100}% ${ORIGINE.y * 100}%`,
       x: 0,
       y: 0,
       autoAlpha: 0,
       scale: 1
     });
 
+    // cache et agrandit le deuxième plan avec son origine au centre
     gsap.set(plan08, {
+      transformOrigin: "50% 50%",
       x: 0,
       y: 0,
       autoAlpha: 0,
       scale: 1 / ECHELLE
     });
 
+    // place la lueur au début du chemin et la cache
     gsap.set(orbite, {
       x: montee[0].x,
       y: montee[0].y,
       autoAlpha: 0
     });
 
+    // cache toutes les phrases au départ
     gsap.set(phrases, {
       autoAlpha: 0
     });
 
+    // cache les mots et les décale légèrement vers le bas
     decoupages.forEach(decoupage => {
       gsap.set(decoupage.words, {
         autoAlpha: 0,
@@ -198,8 +240,10 @@ export function animate(section) {
       });
     });
 
+    // met à jour le halo avant le début des animations
     actualiserHalo();
 
+    // crée la timeline liée au défilement et met à jour le halo à chaque changement
     const tl = gsap.timeline({
       scrollTrigger: {
         trigger: parcours,
@@ -211,40 +255,42 @@ export function animate(section) {
       onUpdate: actualiserHalo
     });
 
+    // fait apparaître la scène 7
     tl.to(plan07, {
       autoAlpha: 1,
       duration: 0.20,
-      ease: "none",
-      onUpdate: actualiserHalo
+      ease: "none"
     }, 0);
 
+    // fait apparaître la lueur
     tl.to(orbite, {
       autoAlpha: 1,
       duration: 0.20,
-      ease: "none",
-      onUpdate: actualiserHalo
+      ease: "none"
     }, 0);
 
+    // fait disparaître la lueur pendant le changement de scène
     tl.to(effet, {
       presence: 0,
       duration: 0.18,
-      ease: "sine.inOut",
-      onUpdate: actualiserHalo
+      ease: "sine.inOut"
     }, T_LUEUR);
 
+    // prépare les nouvelles valeurs du halo pour la scène 8
     tl.set(effet, {
       scene08: 1,
       facteur: RAYON_SCENE8.debut,
       intensite: 0.24
     }, T_LUEUR + 0.18);
 
+    // fait réapparaître la lueur dans la scène 8
     tl.to(effet, {
       presence: 1,
       duration: 0.20,
-      ease: "sine.inOut",
-      onUpdate: actualiserHalo
+      ease: "sine.inOut"
     }, T_LUEUR + 0.30);
 
+    // fait monter la lueur le long du premier chemin sans la faire tourner
     tl.to(orbite, {
       motionPath: {
         path: montee,
@@ -252,10 +298,10 @@ export function animate(section) {
         autoRotate: false
       },
       duration: 0.70,
-      ease: "none",
-      onUpdate: actualiserHalo
+      ease: "none"
     }, 0);
 
+    // fait revenir la lueur le long du deuxième chemin
     tl.to(orbite, {
       motionPath: {
         path: retour,
@@ -263,18 +309,21 @@ export function animate(section) {
         autoRotate: false
       },
       duration: 0.26,
-      ease: "none",
-      onUpdate: actualiserHalo
+      ease: "none"
     }, 0.74);
 
+    // crée une fonction pour animer chaque phrase
     function animerPhrase(phrase, decoupage, debut, duree) {
+      // calcule le temps d'apparition et de disparition de la phrase
       const entree = Math.min(0.08, duree * 0.25);
       const sortie = Math.min(0.07, duree * 0.20);
 
+      // rend la phrase visible
       tl.set(phrase, {
         autoAlpha: 1
       }, debut);
 
+      // fait apparaître les mots un par un en les faisant monter
       tl.to(decoupage.words, {
         autoAlpha: 1,
         y: 0,
@@ -285,6 +334,7 @@ export function animate(section) {
         ease: "none"
       }, debut);
 
+      // fait disparaître la phrase à la fin de son temps d'affichage
       tl.to(phrase, {
         autoAlpha: 0,
         duration: sortie,
@@ -292,8 +342,10 @@ export function animate(section) {
       }, debut + duree - sortie);
     }
 
-    const duree07 = 1 / phrases07.length;
+    // calcule le temps disponible pour chaque phrase de la scène 7
+    const duree07 = phrases07.length ? 1 / phrases07.length : 0;
 
+    // anime les phrases de la scène 7 les unes après les autres
     phrases07.forEach((phrase, index) => {
       animerPhrase(
         phrase,
@@ -303,6 +355,7 @@ export function animate(section) {
       );
     });
 
+    // fait varier la taille et l'intensité du halo pour créer des clignotements
     [
       { t: 0.258, facteur: 1.28, intensite: 0.96, duree: 0.090 },
       { t: 0.348, facteur: 1.12, intensite: 0.62, duree: 0.065 },
@@ -314,60 +367,60 @@ export function animate(section) {
       { t: 0.720, facteur: 1.12, intensite: 0.55, duree: 0.018 },
       { t: 0.740, facteur: 1.52, intensite: 0.82, duree: 0.260 }
     ].forEach(({ t, facteur, intensite, duree }) => {
+      // ajoute chaque variation du halo à la timeline
       tl.to(effet, {
         facteur,
         intensite,
         duration: duree,
-        ease: "sine.inOut",
-        onUpdate: actualiserHalo
+        ease: "sine.inOut"
       }, t);
     });
 
+    // dézoome les deux plans pendant la transition
     tl.to(camera, {
       z: 1,
       duration: 0.67,
       ease: "none",
-      onUpdate: () => {
-        appliquerCamera();
-        actualiserHalo();
-      }
+      onUpdate: appliquerCamera
     }, 1.00);
 
+    // fait disparaître la scène 7
     tl.to(plan07, {
       autoAlpha: 0,
       duration: 0.18,
-      ease: "sine.inOut",
-      onUpdate: actualiserHalo
+      ease: "sine.inOut"
     }, 0.94);
 
+    // fait apparaître la scène 8
     tl.to(plan08, {
       autoAlpha: 1,
       duration: 0.30,
-      ease: "sine.inOut",
-      onUpdate: actualiserHalo
+      ease: "sine.inOut"
     }, 1.12);
 
+    // replace la lueur au point de départ de la scène 8
     tl.set(orbite, {
       x: () => ecran.clientWidth * LUEUR_DEBUT.x,
       y: () => ecran.clientHeight * LUEUR_DEBUT.y
     }, T_LUEUR + 0.18);
 
+    // fait descendre la lueur dans la scène 8
     tl.to(orbite, {
       x: () => ecran.clientWidth * LUEUR_FIN.x,
       y: () => ecran.clientHeight * LUEUR_FIN.y,
       duration: 0.45,
-      ease: "none",
-      onUpdate: actualiserHalo
+      ease: "none"
     }, T_LUEUR + 0.30);
 
+    // réduit la taille du halo après la transition
     tl.to(effet, {
       facteur: RAYON_SCENE8.stable,
       intensite: 0.16,
       duration: 0.24,
-      ease: "sine.out",
-      onUpdate: actualiserHalo
+      ease: "sine.out"
     }, T_LUEUR + 0.30);
 
+    // anime la première phrase de la scène 8 si elle existe
     if (phrases08[0]) {
       animerPhrase(
         phrases08[0],
@@ -377,6 +430,7 @@ export function animate(section) {
       );
     }
 
+    // anime la deuxième phrase de la scène 8 si elle existe
     if (phrases08[1]) {
       animerPhrase(
         phrases08[1],
@@ -385,6 +439,7 @@ export function animate(section) {
         0.38
       );
 
+      // fait clignoter et rétrécir le halo vers la fin de la scène
       [
         { t: 1.58, facteur: 0.48, intensite: 0.37, duree: 0.035 },
         { t: 1.615, facteur: 0.40, intensite: 0.12, duree: 0.035 },
@@ -395,40 +450,45 @@ export function animate(section) {
         { t: 1.80, facteur: 0.34, intensite: 0.12, duree: 0.060 },
         { t: 1.86, facteur: 0.29, intensite: 0.05, duree: 0.060 }
       ].forEach(({ t, facteur, intensite, duree }) => {
+        // ajoute chaque changement du halo à la timeline
         tl.to(effet, {
           facteur: facteur * RAYON_SCENE8.stable / 0.43,
           intensite,
           duration: duree,
-          ease: "sine.inOut",
-          onUpdate: actualiserHalo
+          ease: "sine.inOut"
         }, t);
       });
     }
 
+    // fait disparaître le dernier plan
     tl.to(plan08, {
       autoAlpha: 0,
       duration: 0.55,
-      ease: "sine.inOut",
-      onUpdate: actualiserHalo
+      ease: "sine.inOut"
     }, 1.92);
 
+    // fait disparaître progressivement le halo et la lueur
     tl.to(effet, {
       presence: 0,
       duration: 0.52,
-      ease: "sine.inOut",
-      onUpdate: actualiserHalo
+      ease: "sine.inOut"
     }, 1.95);
 
+    // recalcule les chemins et le halo quand les dimensions sont actualisées
     function ajusterAuResize() {
       montee.splice(0, montee.length, ...pointsDuChemin(chemin, ecran));
       retour.splice(0, retour.length, ...pointsDuChemin(cheminRetour, ecran));
       rayonBase = mesurerRayon(ecran);
+
+      // demande à la timeline de recalculer ses valeurs
       tl.invalidate();
       actualiserHalo();
     }
 
+    // lance les ajustements avant chaque actualisation de scrolltrigger
     ScrollTrigger.addEventListener("refreshInit", ajusterAuResize);
 
+    // retire les animations et les écouteurs quand ils ne sont plus nécessaires
     return () => {
       ScrollTrigger.removeEventListener("refreshInit", ajusterAuResize);
       decoupages.forEach(decoupage => decoupage.revert());

@@ -1,3 +1,4 @@
+/* couleurs et arrière-plans utilisés dans le récit */
 :root {
   --fond-foret: radial-gradient(ellipse 85% 75% at 38% 45%, #283742 0%, #192733 42%, #101b26 73%, #0b131c 100%);
   --fond-renouveau: radial-gradient(ellipse 85% 75% at 38% 45%, #4a674b 0%, #304c38 42%, #1d3729 73%, #11231c 100%);
@@ -8,12 +9,14 @@
   --couleur-feux: #d3e2ca;
 }
 
+/* police d'écriture utilisée dans le récit */
 .ingrid-darling-regular {
   font-family: "Ingrid Darling", cursive;
   font-weight: 400;
   font-style: normal;
 }
 
+/* retire les marges et empêche le défilement horizontal */
 html {
   min-height: 100%;
   margin: 0;
@@ -22,6 +25,7 @@ html {
   background: #0b131c;
 }
 
+/* style général de la page et arrière-plan fixe de la forêt */
 body {
   margin: 0;
   width: 100%;
@@ -34,10 +38,12 @@ body {
   background-size: cover;
 }
 
+/* couleur par défaut des paragraphes */
 p {
   color: var(--white);
 }
 
+/* rend les conteneurs du récit transparents par défaut */
 #recit,
 #chapitres,
 #chapitres > .chapitre {
@@ -45,6 +51,7 @@ p {
   background-image: none;
 }
 
+/* conteneur utilisé pour déplacer la lueur et son halo */
 .lueur-orbite {
   position: absolute;
   z-index: 3;
@@ -55,6 +62,7 @@ p {
   pointer-events: none;
 }
 
+/* taille, forme, couleur et transparence du halo autour de la lueur */
 .lueur-halo {
   position: absolute;
   left: 0;
@@ -67,6 +75,7 @@ p {
   opacity: .60;
 }
 
+/* taille et couleur de l'image de la lueur */
 .lueur-image {
   position: absolute;
   left: 0;
@@ -78,6 +87,7 @@ p {
   filter: sepia(1) saturate(2) hue-rotate(347deg) brightness(1.6);
 }
 
+/* crée un masque qui révèle les couleurs autour de la lueur */
 .lueur-revelation {
   position: absolute;
   inset: 0;
@@ -89,6 +99,7 @@ p {
   mask-image: radial-gradient(circle var(--rayon, 70px) at var(--lueur-x, 14.5%) var(--lueur-y, 70%), #000 0%, #000 67%, rgba(0, 0, 0, .75) 82%, transparent 100%);
 }
 
+/* centre le contenu des introductions des chapitres 4, 5 et 6 */
 .ch04-intro__contenu,
 .ch05-intro__contenu,
 .ch06-intro__contenu {
@@ -102,6 +113,7 @@ p {
   text-align: center;
 }
 
+/* style commun des numéros des chapitres */
 .ch04-intro__numero,
 .ch05-intro__numero,
 .ch06-intro__numero {
@@ -113,6 +125,7 @@ p {
   color: var(--couleur-numero);
 }
 
+/* style commun des titres des chapitres */
 .ch04-intro__titre,
 .ch05-intro__titre,
 .ch06-intro__titre {
@@ -125,6 +138,7 @@ p {
   color: var(--couleur-titre);
 }
 
+/* fait apparaître puis disparaître le numéro du chapitre */
 @keyframes chapitre-apparition-numero {
   0%, 8% {
     opacity: 0;
@@ -140,6 +154,7 @@ p {
   }
 }
 
+/* fait apparaître le titre après le numéro puis le fait disparaître */
 @keyframes chapitre-apparition-titre {
   0%, 16% {
     opacity: 0;
@@ -155,16 +170,21 @@ p {
   }
 }
 
+/* adapte les introductions aux petits écrans */
 @media (max-width: 700px) {
+  /* réduit les marges intérieures des introductions */
   .ch04-intro__contenu, .ch05-intro__contenu, .ch06-intro__contenu {
     padding: 1.5rem;
   }
+  /* adapte la taille des titres à la largeur de l'écran */
   .ch04-intro__titre, .ch05-intro__titre, .ch06-intro__titre {
     font-size: clamp(2.4rem, 9vw, 3.6rem);
   }
 }
 
+/* applique le style des textes lorsque le mouvement réduit n'est pas demandé */
 @media (prefers-reduced-motion: no-preference) {
+  /* centre les conteneurs de texte en bas de l'écran */
   #ch-04 .ch04-parcours__narration,
   #ch-05 .ch05-voyage__narration {
     top: auto;
@@ -175,6 +195,7 @@ p {
     width: min(700px, 85vw);
     text-align: center;
   }
+  /* ajuste la taille, l'espacement et l'alignement des phrases */
   #ch-04 .ch04-s07__phrase,
   #ch-04 .ch04-s08__phrase,
   #ch-05 .ch05-voyage__phrase {
@@ -185,6 +206,7 @@ p {
 }
 
 
+/* applique le fond sombre de la forêt aux chapitres 4 et 5 */
 body #chapitres > #ch-04,
 body #chapitres > #ch-04 .ch04-parcours,
 body #chapitres > #ch-04 .ch04-parcours__ecran,
@@ -200,6 +222,7 @@ body #chapitres > #ch-05 .ch05-voyage__ecran {
   background-size: cover;
 }
 
+/* applique le fond vert pour le renouveau de la forêt */
 body #chapitres > #ch-05 > .ch05-voyage,
 body #chapitres > #ch-05 .ch05-voyage__fond-reveille,
 body #chapitres > #ch-06,
@@ -212,6 +235,7 @@ body #chapitres > #ch-06 .ch06-intro__ecran {
   background-size: cover;
 }
 
+/* définit les espaces réservés à la navigation et aux textes sur mobile */
 @media (max-width: 700px), (max-width: 950px) and (orientation: portrait) {
   :root {
     --mobile-haut: calc(max(6rem, 14svh) + env(safe-area-inset-top, 0px));

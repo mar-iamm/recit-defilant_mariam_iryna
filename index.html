@@ -1,17 +1,23 @@
 <!doctype html>
 <html lang="fr">
   <head>
+    <!-- informations générales de la page -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Lueur</title>
+
+    <!-- fichiers css et icône du site -->
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/navigation.css" />
     <link rel="icon" href="assets/images/20_lueur.svg" type="image/svg+xml" />
+
+    <!-- chargement de la police google fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Ingrid+Darling&display=swap" rel="stylesheet" />
   </head>
   <body>
+    <!-- navigation dynamique des chapitres avec vue -->
     <div id="navigation" v-cloak>
       <nav class="chapitres-nav" aria-label="Navigation entre les chapitres">
         <ol>
@@ -24,22 +30,34 @@
         </ol>
       </nav>
     </div>
+
+    <!-- barre de progression du récit liée au défilement -->
     <div id="barre-progression" v-cloak>
       <div class="progression" role="progressbar" aria-label="Progression du récit" aria-valuemin="0" aria-valuemax="100" :aria-valuenow="Math.round(progress * 100)" :style="{ transform: 'scaleX(' + progress + ')' }"></div>
     </div>
+
+    <!-- conteneur principal où les chapitres sont ajoutés avec le javascript -->
     <main id="recit" class="recit"></main>
+
+    <!-- modèle réutilisable de la lueur et de son halo -->
     <template id="lueur-template">
       <div class="lueur-orbite" aria-hidden="true">
         <div class="lueur-halo"></div>
         <img class="lueur-image" src="" alt="" />
       </div>
     </template>
+
+    <!-- chargement de vue -->
     <script src="https://cdn.jsdelivr.net/npm/vue@3.5.13/dist/vue.global.js"></script>
+
+    <!-- chargement de gsap et des plugins utilisés pour les animations -->
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/DrawSVGPlugin.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/MotionPathPlugin.min.js"></script>
+
+    <!-- chargement du fichier javascript principal -->
     <script type="module" src="js/main.js"></script>
   </body>
 </html>
