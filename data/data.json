@@ -5,7 +5,15 @@
     "titre": "L’éveil",
     "responsable": "Iryna",
     "texte": [
-      "Le silence régnait sur ce monde figé. À perte de vue, les arbres dressaient leurs silhouettes décharnées vers un ciel de cendres. Tout n'était que nuances de gris, de noir et de blanc, comme si le temps s'était arrêté. Pourtant, au cœur de cette forêt plongée dans un deuil monochrome, une petite étincelle se mit à palpiter. En avançant doucement, cette lumière ne repoussait pas seulement les ombres : elle révélait une vérité oubliée. Dans son sillage, le gris laissait place à l'émeraude vibrante de la mousse et au brun de la terre. La lumière tremblota, comprenant un secret millénaire. Ce monde d'apparence stérile n'était pas mort. Il s'était simplement endormi, attendant patiemment qu'une lueur vienne le tirer de son profond sommeil."
+      "Le silence régnait sur ce monde figé.",
+      "À perte de vue, les arbres dressaient leurs silhouettes décharnées vers un ciel de cendres.",
+      "Tout n'était que nuances de gris, de noir et de blanc, comme si le temps s'était arrêté.",
+      "Pourtant, au cœur de cette forêt plongée dans un deuil monochrome, une petite étincelle se mit à palpiter.",
+      "En avançant doucement, cette lumière ne repoussait pas seulement les ombres : elle révélait une vérité oubliée.",
+      "Dans son sillage, le gris laissait place à l'émeraude vibrante de la mousse et au brun de la terre.",
+      "La lumière tremblota, comprenant un secret millénaire.",
+      "Ce monde d'apparence stérile n'était pas mort.",
+      "Il s'était simplement endormi, attendant patiemment qu'une lueur vienne le tirer de son profond sommeil."
     ],
     "contenu": {
       "scene01": {
@@ -23,7 +31,15 @@
     "titre": "Les traces",
     "responsable": "Iryna",
     "texte": [
-      "Portée par une curiosité nouvelle, la petite lueur s'aventura le long d'un sentier ancestral presque effacé. Elle flottait à quelques centimètres du sol, effleurant délicatement les pierres lisses et les branches mortes. À chaque frôlement de son aura, un miracle silencieux s'opérait. Les pétales d'une fleur fanée retrouvaient l'éclat d'un violet profond. Les nervures d'une feuille asséchée s'illuminaient d'un rouge flamboyant avant de replonger dans l'obscurité grisâtre lorsque la lumière s'éloignait. C'était comme si l'essence de la vie refusait de disparaître. Ces fragments éphémères de couleur prouvaient que la forêt n'avait rien oublié de sa splendeur. Dans la sève figée, la mémoire des étés luxuriants demeurait intacte. La lumière poursuivit sa route, tissant un fil invisible entre le passé de ce sanctuaire et la promesse d'un réveil imminent."
+      "Portée par une curiosité nouvelle, la petite lueur s'aventura le long d'un sentier ancestral presque effacé.",
+      "Elle flottait à quelques centimètres du sol, effleurant délicatement les pierres lisses et les branches mortes.",
+      "À chaque frôlement de son aura, un miracle silencieux s'opérait.",
+      "Les pétales d'une fleur fanée retrouvaient l'éclat d'un violet profond.",
+      "Les nervures d'une feuille asséchée s'illuminaient d'un rouge flamboyant avant de replonger dans l'obscurité grisâtre lorsque la lumière s'éloignait.",
+      "C'était comme si l'essence de la vie refusait de disparaître.",
+      "Ces fragments éphémères de couleur prouvaient que la forêt n'avait rien oublié de sa splendeur.",
+      "Dans la sève figée, la mémoire des étés luxuriants demeurait intacte.",
+      "La lumière poursuivit sa route, tissant un fil invisible entre le passé de ce sanctuaire et la promesse d'un réveil imminent."
     ],
     "contenu": {}
   },
@@ -33,7 +49,15 @@
     "titre": "Le grand arbre",
     "responsable": "Iryna",
     "texte": [
-      "Au cœur de la forêt, là où le brouillard monochrome était le plus dense, se dressait un titan végétal. C'était un arbre colossal, dont les racines noueuses soulevaient la terre. Son écorce fendillée et ses branches infinies portaient les stigmates d'une immense vieillesse. Il était l'ancêtre majestueux autour duquel le monde s'était bâti, mais il formait aujourd'hui l'épicentre du grand sommeil gris. Intimidée par cette présence écrasante, la petite lumière s'approcha lentement du tronc. Lorsqu'elle effleura les branches basses, la magie opéra. Quelques bourgeons, jusqu'alors invisibles, éclatèrent miraculeusement en de tendres feuilles d'un vert éclatant. Un long soupir sembla parcourir le bois ancien. La lueur comprit alors l'ampleur de la tragédie : la paralysie de la forêt n'était que le reflet de l'agonie de ce géant."
+      "Au cœur de la forêt, là où le brouillard monochrome était le plus dense, se dressait un titan végétal.",
+      "C'était un arbre colossal, dont les racines noueuses soulevaient la terre.",
+      "Son écorce fendillée et ses branches infinies portaient les stigmates d'une immense vieillesse.",
+      "Il était l'ancêtre majestueux autour duquel le monde s'était bâti, mais il formait aujourd'hui l'épicentre du grand sommeil gris.",
+      "Intimidée par cette présence écrasante, la petite lumière s'approcha lentement du tronc.",
+      "Lorsqu'elle effleura les branches basses, la magie opéra.",
+      "Quelques bourgeons, jusqu'alors invisibles, éclatèrent miraculeusement en de tendres feuilles d'un vert éclatant.",
+      "Un long soupir sembla parcourir le bois ancien.",
+      "La lueur comprit alors l'ampleur de la tragédie : la paralysie de la forêt n'était que le reflet de l'agonie de ce géant."
     ],
     "contenu": {}
   },

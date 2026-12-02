@@ -22,3 +22,29 @@
   ![The_Boat](/documentation/inspirations/the_boat.png "the boat")
 ### Brainstorm:
 https://www.figma.com/board/o9MA4IMPa6MSshiGGNrYtd/scrollytelling_mariam_iryna?node-id=0-1&t=c7hZwNBMOglF8k6b-0
+
+## Bloc 3 — 18 novembre 2026
+1. Qu'est-ce que j'ai accompli depuis le dernier bloc?
+- J'ai ajouté des images à l'arrière-plan du chapitre 1. Elles sont en place, mais ne sont pas encore animées.
+2. Quelle a été ma principale difficulté et comment je l'ai surmontée?
+- J'ai eu la dificulté avec le placement correcte des images et à gérér mon temps.
+3. Qu'est-ce que j'ai appris que je ne savais pas avant?
+- J'ai appris à intégrer les images d'arrière-plan dans le chapitre.
+4. Quelle est ma prochaine étape concrète?
+- Animer les images d'arrière-plan du chapitre 1.
+5. Est-ce que j'ai utilisé l'IA? Si oui, pour quoi et qu'est-ce que ça m'a appris?
+- Non, je n'ai pas utilisé l'IA.
+
+## Bloc 4 — 2 décembre 2026
+1. Qu'est-ce que j'ai accompli depuis le dernier bloc?
+- J'ai animé les images d'arrière-plan du chapitre 1, qui étaient auparavant statiques.
+- J'ai ajouté les titres et l'animation de la lueur.
+- J'ai modifié le CSS de la navigation et intégré une datavisualisation alimentée par une API.
+2. Quelle a été ma principale difficulté et comment je l'ai surmontée?
+- Trouver un bon API et le bien intégrer.
+3. Qu'est-ce que j'ai appris que je ne savais pas avant?
+- J'ai appris à faire un dataviz.
+4. Quelle est ma prochaine étape concrète?
+- Ajouter le contenu des chapitres 2 et 3.
+5. Est-ce que j'ai utilisé l'IA? Si oui, pour quoi et qu'est-ce que ça m'a appris?
+- Non, je n'ai pas utilisé l'IA.
