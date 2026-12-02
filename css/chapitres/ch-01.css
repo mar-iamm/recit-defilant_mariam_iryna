@@ -1,10 +1,23 @@
 #ch-01 {
   position: relative;
-  min-height: 200svh;
   padding: 0;
   overflow: clip;
-  view-timeline-name: --ch01-scroll;
-  view-timeline-axis: block;
+}
+
+.ch01-intro {
+  position: relative;
+  height: 900svh;
+}
+
+.ch01-intro__ecran {
+  position: sticky;
+  top: 0;
+  width: 100vw;
+  height: 100svh;
+  margin-left: calc(50% - 50vw);
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--fond-foret);
 }
 
 #ch-01 > h2 {
@@ -20,24 +33,28 @@
 }
 
 .ch01-scene {
-  position: sticky;
-  top: 0;
-  left: 50%;
-  width: 100vw;
-  height: 100svh;
-  margin-left: -50vw;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   overflow: hidden;
   isolation: isolate;
 }
 
-.ch01-intro {
+.ch01-intro__contenu {
   position: absolute;
   inset: 0;
   z-index: 5;
-  display: grid;
-  place-items: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  max-width: 100%;
+  padding: 2rem;
   overflow: hidden;
   pointer-events: none;
+  text-align: center;
 }
 
 .ch01-intro__numero,
@@ -66,17 +83,6 @@
   line-height: 1.2;
   text-align: center;
   text-shadow: 0 2px 16px rgba(255, 255, 255, 0.35);
-}
-
-.ch01-intro__contenu {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.65rem;
-  max-width: 100%;
-  padding: 2rem;
-  text-align: center;
 }
 
 .ch01-intro__numero {
@@ -194,6 +200,56 @@
   transform: scaleX(-1);
 }
 
+.ch01-histoire {
+  position: absolute;
+  z-index: 7;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ch01-histoire__ecran {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.ch01-histoire__lueur {
+  position: absolute;
+  top: 14svh;
+  left: 50%;
+  display: block;
+  width: min(45svh, 72vw);
+  height: min(45svh, 72vw);
+  object-fit: contain;
+  transform: translateX(-50%);
+  filter: sepia(1) saturate(2) hue-rotate(347deg) brightness(1.6);
+}
+
+.ch01-histoire__narration {
+  position: absolute;
+  z-index: 4;
+  right: 7%;
+  bottom: 8svh;
+  left: 7%;
+  width: min(700px, 86vw);
+  min-height: 9rem;
+  margin: 0 auto;
+  pointer-events: none;
+  text-align: center;
+}
+
+.ch01-narration__phrase {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  margin: 0;
+  color: var(--couleur-recit);
+  font-size: clamp(1.5rem, 2vw, 2rem);
+  line-height: 1.5;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, .95);
+}
+
 @media (max-width: 700px) {
   .ch01-scene__back {
     filter: blur(6px);
@@ -262,12 +318,26 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #ch-01 {
-    height: 100svh;
+  .ch01-intro {
+    height: auto;
+  }
+
+  #ch-01 .ch01-intro__ecran {
+    position: relative;
+    height: auto;
+    min-height: 0;
+    padding-top: 100svh;
+    overflow: visible;
   }
 
   #ch-01 .ch01-scene {
-    position: relative;
+    height: 100svh;
+    bottom: auto;
+  }
+
+  #ch-01 .ch01-intro__contenu {
+    height: 100svh;
+    bottom: auto;
   }
 
   #ch-01 .ch01-scene__titre {
@@ -278,97 +348,45 @@
   #ch-01 .ch01-intro__titre {
     opacity: 1;
   }
-}
 
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    #ch-01.ch01-css-motion .ch01-scene__back {
-      animation: ch01-zoom-back 1ms linear both;
-      animation-timeline: --ch01-scroll;
-      animation-range: cover 33.333% cover 66.667%;
-    }
-
-    #ch-01.ch01-css-motion .ch01-scene__middle {
-      animation: ch01-zoom-middle 1ms linear both;
-      animation-timeline: --ch01-scroll;
-      animation-range: cover 33.333% cover 66.667%;
-    }
-
-    #ch-01.ch01-css-motion .ch01-scene__front {
-      animation: ch01-zoom-front 1ms linear both;
-      animation-timeline: --ch01-scroll;
-      animation-range: cover 33.333% cover 66.667%;
-    }
-
-    #ch-01.ch01-css-motion .ch01-scene__titre {
-      animation: ch01-title-out 1ms linear both;
-      animation-timeline: --ch01-scroll;
-      animation-range: cover 33.333% cover 66.667%;
-    }
-
-    #ch-01.ch01-css-motion .ch01-intro__numero {
-      animation: ch01-number-in 1ms linear both;
-      animation-timeline: --ch01-scroll;
-      animation-range: cover 33.333% cover 66.667%;
-    }
-
-    #ch-01.ch01-css-motion .ch01-intro__titre {
-      animation: ch01-chapter-title-in 1ms linear both;
-      animation-timeline: --ch01-scroll;
-      animation-range: cover 33.333% cover 66.667%;
-    }
+  .ch01-histoire {
+    position: relative;
+    inset: auto;
+    min-height: 100svh;
   }
-}
 
-@supports not (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    #ch-01.ch01-css-motion {
-      height: 100svh;
-    }
-
-    #ch-01.ch01-css-motion .ch01-scene {
-      position: relative;
-    }
-
-    #ch-01.ch01-css-motion .ch01-scene__titre {
-      opacity: 0;
-    }
-
-    #ch-01.ch01-css-motion .ch01-intro__numero,
-    #ch-01.ch01-css-motion .ch01-intro__titre {
-      opacity: 1;
-    }
+  .ch01-histoire__ecran {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: auto;
+    min-height: 100svh;
+    padding: 2rem 0;
+    overflow: visible;
   }
-}
 
-@keyframes ch01-zoom-back {
-  from { transform: scale(1.04); }
-  to { transform: scale(1.10); }
-}
+  .ch01-histoire__lueur {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: min(50svh, 80vw);
+    height: min(50svh, 80vw);
+    margin: 0 auto 2rem;
+    transform: none;
+  }
 
-@keyframes ch01-zoom-middle {
-  from { transform: scale(1); }
-  to { transform: scale(1.14); }
-}
+  .ch01-histoire__narration {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    left: auto;
+    width: min(700px, 86vw);
+  }
 
-@keyframes ch01-zoom-front {
-  from { transform: scale(1); }
-  to { transform: scale(1.18); }
-}
-
-@keyframes ch01-title-out {
-  0%, 12% { opacity: 1; transform: translateY(0); }
-  38%, 100% { opacity: 0; transform: translateY(-18px); }
-}
-
-@keyframes ch01-number-in {
-  0%, 26% { opacity: 0; transform: translateY(16px); }
-  42%, 82% { opacity: 1; transform: translateY(0); }
-  100% { opacity: 0; transform: translateY(-24px); }
-}
-
-@keyframes ch01-chapter-title-in {
-  0%, 36% { opacity: 0; transform: translateY(24px); }
-  54%, 82% { opacity: 1; transform: translateY(0); }
-  100% { opacity: 0; transform: translateY(-24px); }
+  .ch01-narration__phrase {
+    position: static;
+    margin: 0 0 1.25rem;
+    opacity: 1;
+    visibility: visible;
+  }
 }
