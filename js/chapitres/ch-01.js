@@ -10,51 +10,51 @@ export function createMedia(chapter) {
         <div class="ch01-scene">
           <div class="ch01-scene__fond"></div>
 
-          <div class="ch01-scene__back" aria-hidden="true">
+          <div class="ch01-scene__back">
             <img
               class="ch01-scene__bois-brumeux ch01-scene__bois-brumeux--1"
               src="${scene.boisBrumeux}"
-              alt=""
+              alt="Bois brumeux à l’arrière-plan"
             />
 
             <img
               class="ch01-scene__bois-brumeux ch01-scene__bois-brumeux--2"
               src="${scene.boisBrumeux}"
-              alt=""
+              alt="Bois brumeux à l’arrière-plan"
             />
 
             <img
               class="ch01-scene__bois-brumeux ch01-scene__bois-brumeux--3"
               src="${scene.boisBrumeux}"
-              alt=""
+              alt="Bois brumeux à l’arrière-plan"
             />
           </div>
 
-          <div class="ch01-scene__middle" aria-hidden="true">
+          <div class="ch01-scene__middle">
             <img
               class="ch01-scene__bois-mort ch01-scene__bois-mort--1"
               src="${scene.boisMort}"
-              alt=""
+              alt="Bois mort au milieu de la scène"
             />
 
             <img
               class="ch01-scene__bois-mort ch01-scene__bois-mort--2"
               src="${scene.boisMort}"
-              alt=""
+              alt="Bois mort au milieu de la scène"
             />
           </div>
 
-          <div class="ch01-scene__front" aria-hidden="true">
+          <div class="ch01-scene__front">
             <img
               class="ch01-scene__arbre ch01-scene__arbre--1"
               src="${scene.arbre}"
-              alt=""
+              alt="Arbre au premier plan"
             />
 
             <img
               class="ch01-scene__arbre ch01-scene__arbre--2"
               src="${scene.arbre}"
-              alt=""
+              alt="Arbre au premier plan"
             />
           </div>
 
@@ -75,7 +75,10 @@ export function createMedia(chapter) {
 
         <div class="ch01-histoire">
           <div class="ch01-histoire__ecran">
-            <img class="ch01-histoire__lueur" src="${scene.lueur}" alt="" />
+            <div class="lueur-orbite ch01-histoire__orbite" aria-hidden="true">
+              <div class="lueur-halo ch01-histoire__halo"></div>
+              <img class="lueur-image ch01-histoire__lueur" src="${scene.lueur}" alt="" />
+            </div>
             <div class="ch01-histoire__narration">
               ${phrases}
             </div>
@@ -94,7 +97,7 @@ export function animate(section, chapter) {
   const numero = section.querySelector(".ch01-intro__numero");
   const introTitle = section.querySelector(".ch01-intro__titre");
   const histoire = section.querySelector(".ch01-histoire");
-  const lueur = section.querySelector(".ch01-histoire__lueur");
+  const lueur = section.querySelector(".ch01-histoire__orbite");
   const fond = section.querySelector(".ch01-scene__back");
   const milieu = section.querySelector(".ch01-scene__middle");
   const premierPlan = section.querySelector(".ch01-scene__front");
@@ -131,6 +134,21 @@ export function animate(section, chapter) {
       intro.getBoundingClientRect().top +
       window.scrollY +
       window.innerHeight * 2
+    );
+    const finZoom = () => (
+      intro.getBoundingClientRect().top +
+      window.scrollY +
+      intro.offsetHeight -
+      window.innerHeight
+    );
+    const finAvantPlan = () => (
+      finTransition() + (finZoom() - finTransition()) * 0.73
+    );
+    const debutMilieu = () => (
+      finTransition() + (finZoom() - finTransition()) * 0.58
+    );
+    const finMilieu = () => (
+      finTransition() + (finZoom() - finTransition()) * 0.75
     );
 
     gsap.set(sceneTitle, { autoAlpha: 1, y: 0 });
@@ -200,6 +218,83 @@ export function animate(section, chapter) {
       duration: 0.18,
       ease: "none"
     }, 0.82);
+
+    gsap.fromTo(fond, {
+      scale: 1.10
+    }, {
+      scale: 1.8,
+      ease: "none",
+      immediateRender: false,
+      scrollTrigger: {
+        trigger: intro,
+        start: finTransition,
+        end: "bottom bottom",
+        scrub: true,
+        invalidateOnRefresh: true
+      }
+    });
+
+    gsap.fromTo(milieu, {
+      filter: "blur(2px) brightness(0.90) contrast(1.1) saturate(0.85)"
+    }, {
+      filter: "blur(6px) brightness(0.90) contrast(1.1) saturate(0.85)",
+      ease: "none",
+      immediateRender: false,
+      scrollTrigger: {
+        trigger: intro,
+        start: finTransition,
+        end: finAvantPlan,
+        scrub: true,
+        invalidateOnRefresh: true
+      }
+    });
+
+    gsap.fromTo(milieu, {
+      scale: 1.14
+    }, {
+      scale: 2.4,
+      ease: "none",
+      immediateRender: false,
+      scrollTrigger: {
+        trigger: intro,
+        start: debutMilieu,
+        end: finMilieu,
+        scrub: true,
+        invalidateOnRefresh: true
+      }
+    });
+
+    gsap.fromTo(milieu, {
+      filter: "blur(0px) brightness(0.90) contrast(1.1) saturate(0.85)"
+    }, {
+      filter: "blur(10px) brightness(0.90) contrast(1.1) saturate(0.85)",
+      ease: "none",
+      immediateRender: false,
+      scrollTrigger: {
+        trigger: intro,
+        start: finAvantPlan,
+        end: finMilieu,
+        scrub: true,
+        invalidateOnRefresh: true
+      }
+    });
+
+    gsap.fromTo(premierPlan, {
+      scale: 1.18,
+      filter: "blur(0px) brightness(0.90) contrast(1.1) saturate(0.85)"
+    }, {
+      scale: 3,
+      filter: "blur(18px) brightness(0.90) contrast(1.1) saturate(0.85)",
+      ease: "none",
+      immediateRender: false,
+      scrollTrigger: {
+        trigger: intro,
+        start: finTransition,
+        end: finAvantPlan,
+        scrub: true,
+        invalidateOnRefresh: true
+      }
+    });
 
     const narration = gsap.timeline({
       scrollTrigger: {
