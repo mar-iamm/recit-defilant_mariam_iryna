@@ -20,6 +20,10 @@
   overflow: hidden;
   isolation: isolate;
   background: var(--fond-foret);
+  background-attachment: fixed;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
 }
 
 #ch-01 > h2 {

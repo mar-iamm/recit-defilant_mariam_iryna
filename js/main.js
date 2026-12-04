@@ -14,22 +14,15 @@ import { createProgressBar } from "./progression.js";
 // enregistre les plugins gsap utilisés dans le récit
 gsap.registerPlugin(ScrollTrigger, DrawSVGPlugin, SplitText, MotionPathPlugin);
 
-// ajoute les paragraphes avant le contenu visuel d'un chapitre
-function createMediaAvecTexte(chapter, chapterModule) {
-  const texte = chapter.texte.map(phrase => `<p>${phrase}</p>`).join("");
-
-  return texte + chapterModule.createMedia(chapter);
-}
-
 // regroupe les modules dans l'ordre des chapitres
 const chapterModules = [
   ch01,
   {
-    createMedia: chapter => createMediaAvecTexte(chapter, ch02),
+    createMedia: ch02.createMedia,
     animate: ch02.animate
   },
   {
-    createMedia: chapter => createMediaAvecTexte(chapter, ch03),
+    createMedia: ch03.createMedia,
     animate: ch03.animate
   },
   ch04,
