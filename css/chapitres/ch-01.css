@@ -7,6 +7,8 @@
 .ch01-intro {
   position: relative;
   height: 900svh;
+  view-timeline-name: --ch01-scroll;
+  view-timeline-axis: block;
 }
 
 .ch01-intro__ecran {
@@ -18,6 +20,10 @@
   overflow: hidden;
   isolation: isolate;
   background: var(--fond-foret);
+  background-attachment: fixed;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
 }
 
 #ch-01 > h2 {
@@ -123,7 +129,8 @@
 
 .ch01-scene__back {
   z-index: 1;
-  filter: blur(7px);
+  --ch01-back-blur: 7px;
+  filter: blur(var(--ch01-back-blur));
   transform: scale(1.04);
   opacity: 0.9;
 }
@@ -205,6 +212,9 @@
   z-index: 7;
   inset: 0;
   pointer-events: none;
+  --rayon: min(22.5svh, 36vw);
+  --lueur-taille: min(18svh, 28.8vw);
+  --lueur-zone: min(45svh, 72vw);
 }
 
 .ch01-histoire__ecran {
@@ -213,16 +223,23 @@
   overflow: hidden;
 }
 
-.ch01-histoire__lueur {
+.ch01-histoire__orbite {
   position: absolute;
   top: 14svh;
   left: 50%;
-  display: block;
-  width: min(45svh, 72vw);
-  height: min(45svh, 72vw);
-  object-fit: contain;
+  width: var(--lueur-zone);
+  height: var(--lueur-zone);
   transform: translateX(-50%);
-  filter: sepia(1) saturate(2) hue-rotate(347deg) brightness(1.6);
+}
+
+.ch01-histoire__halo,
+.ch01-histoire__lueur {
+  left: 50%;
+  top: 50%;
+}
+
+.ch01-histoire__halo {
+  top: calc(50% + 0.75rem);
 }
 
 .ch01-histoire__narration {
@@ -252,7 +269,7 @@
 
 @media (max-width: 700px) {
   .ch01-scene__back {
-    filter: blur(6px);
+    --ch01-back-blur: 6px;
   }
 
   .ch01-scene__bois-brumeux {
@@ -312,6 +329,12 @@
     font-size: clamp(2.4rem, 9vw, 3.6rem);
   }
 
+  .ch01-histoire {
+    --rayon: min(22.5svh, 36vw);
+    --lueur-taille: min(18svh, 28.8vw);
+    --lueur-zone: min(45svh, 72vw);
+  }
+
   .ch01-scene__titre p {
     font-size: clamp(3.5rem, 13vw, 6rem);
   }
@@ -344,6 +367,10 @@
     opacity: 0;
   }
 
+  #ch-01 .ch01-scene__back {
+    filter: blur(0);
+  }
+
   #ch-01 .ch01-intro__numero,
   #ch-01 .ch01-intro__titre {
     opacity: 1;
@@ -365,12 +392,12 @@
     overflow: visible;
   }
 
-  .ch01-histoire__lueur {
+  .ch01-histoire__orbite {
     position: relative;
     top: auto;
     left: auto;
-    width: min(50svh, 80vw);
-    height: min(50svh, 80vw);
+    width: var(--lueur-zone);
+    height: var(--lueur-zone);
     margin: 0 auto 2rem;
     transform: none;
   }
@@ -389,4 +416,19 @@
     opacity: 1;
     visibility: visible;
   }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    #ch-01.ch01-css-motion .ch01-scene__back {
+      animation: ch01-back-deblur 1ms linear both;
+      animation-timeline: --ch01-scroll;
+      animation-range: cover 10% cover 73%;
+    }
+  }
+}
+
+@keyframes ch01-back-deblur {
+  from { filter: blur(var(--ch01-back-blur)); }
+  to { filter: blur(0); }
 }
