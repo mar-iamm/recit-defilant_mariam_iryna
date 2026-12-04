@@ -93,6 +93,7 @@ export function animate(section, chapter) {
   section.classList.add("ch01-css-motion");
 
   const intro = section.querySelector(".ch01-intro");
+  const ecran = section.querySelector(".ch01-intro__ecran");
   const sceneTitle = section.querySelector(".ch01-scene__titre");
   const numero = section.querySelector(".ch01-intro__numero");
   const introTitle = section.querySelector(".ch01-intro__titre");
@@ -106,6 +107,7 @@ export function animate(section, chapter) {
   );
   if (
     !intro ||
+    !ecran ||
     !sceneTitle ||
     !numero ||
     !introTitle ||
@@ -149,6 +151,12 @@ export function animate(section, chapter) {
     );
     const finMilieu = () => (
       finTransition() + (finZoom() - finTransition()) * 0.75
+    );
+    const debutFonduFinal = () => (
+      finTransition() + (finZoom() - finTransition()) * (11.20 / 13.55)
+    );
+    const finFonduFinal = () => (
+      finTransition() + (finZoom() - finTransition()) * (12.45 / 13.55)
     );
 
     gsap.set(sceneTitle, { autoAlpha: 1, y: 0 });
@@ -337,6 +345,36 @@ export function animate(section, chapter) {
         start: finTransition,
         end: "bottom bottom",
         toggleActions: "play pause resume pause"
+      }
+    });
+
+    gsap.fromTo(lueur, {
+      autoAlpha: 1
+    }, {
+      autoAlpha: 0,
+      ease: "sine.inOut",
+      immediateRender: false,
+      scrollTrigger: {
+        trigger: intro,
+        start: debutFonduFinal,
+        end: finFonduFinal,
+        scrub: 0.7,
+        invalidateOnRefresh: true
+      }
+    });
+
+    gsap.fromTo(ecran, {
+      autoAlpha: 1
+    }, {
+      autoAlpha: 0,
+      ease: "sine.inOut",
+      immediateRender: false,
+      scrollTrigger: {
+        trigger: intro,
+        start: debutFonduFinal,
+        end: finFonduFinal,
+        scrub: 0.7,
+        invalidateOnRefresh: true
       }
     });
   });
