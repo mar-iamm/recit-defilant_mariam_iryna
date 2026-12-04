@@ -1,13 +1,16 @@
+/* couleurs utilisées dans la navigation */
 :root {
   --nav-texte: #78838b;
   --nav-actif: #d1d8dc;
   --nav-accent: #8899a5;
 }
 
+/* cache les éléments vue avant le chargement de l'application */
 [v-cloak] {
   display: none;
 }
 
+/* garde la navigation fixe et centrée en haut de l'écran */
 #navigation {
   position: fixed;
   top: 1.25rem;
@@ -17,6 +20,7 @@
   z-index: 1000;
 }
 
+/* style du menu avec un fond transparent et un effet de flou */
 .chapitres-nav {
   padding: 1rem 1.8rem;
   background: rgba(16, 22, 28, 0.20);
@@ -26,26 +30,27 @@
   border-radius: 0;
 }
 
+/* cache le titre de la navigation */
 .chapitres-nav__titre {
   display: none;
 }
 
-.chapitres-nav ol {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  gap: 1.5rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
+/* retire les marges et les marqueurs de la liste */
+.chapitres-nav ol,
 .chapitres-nav li {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
+/* aligne les chapitres horizontalement et les espace */
+.chapitres-nav ol {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+/* style des liens et transition de leur couleur */
 .chapitres-nav a {
   position: relative;
   display: inline-block;
@@ -62,6 +67,7 @@
   transition: color 0.35s ease, opacity 0.35s ease;
 }
 
+/* crée une petite ligne animée sous chaque lien */
 .chapitres-nav a::after {
   content: "";
   position: absolute;
@@ -73,28 +79,29 @@
   transition: width 0.4s ease;
 }
 
+/* éclaircit le lien au passage de la souris */
 .chapitres-nav a:hover {
   color: #b5c0c8;
 }
 
-.chapitres-nav a:hover::after {
-  width: 35%;
-}
-
+/* change la couleur du chapitre actif */
 .chapitres-nav a.actif {
   color: var(--nav-actif);
-  font-weight: 400;
 }
 
+/* affiche la ligne sous le chapitre actif ou survolé */
+.chapitres-nav a:hover::after,
 .chapitres-nav a.actif::after {
   width: 35%;
 }
 
+/* ajoute un contour pour la navigation au clavier */
 .chapitres-nav a:focus-visible {
   outline: 1px solid var(--nav-accent);
   outline-offset: 6px;
 }
 
+/* place la barre de progression tout en haut de l'écran */
 #barre-progression {
   position: fixed;
   top: 0;
@@ -106,6 +113,7 @@
   pointer-events: none;
 }
 
+/* permet à la barre de se remplir de gauche à droite pendant le défilement */
 .progression {
   width: 100%;
   height: 100%;
@@ -115,23 +123,28 @@
   will-change: transform;
 }
 
+/* adapte la navigation aux petits écrans */
 @media (max-width: 900px), (max-width: 950px) and (max-height: 500px) and (orientation: landscape) {
+  /* ajuste la largeur et la position de la navigation */
   #navigation {
     top: calc(4px + env(safe-area-inset-top, 0px));
     width: calc(100% - 1rem);
     max-width: 650px;
   }
 
+  /* réduit les marges intérieures du menu */
   .chapitres-nav {
     padding: 0.25rem;
   }
 
+  /* répartit les chapitres sur trois colonnes */
   .chapitres-nav ol {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 0.15rem 0.25rem;
   }
 
+  /* centre les liens et adapte leur taille aux petits écrans */
   .chapitres-nav a {
     display: flex;
     align-items: center;
@@ -144,22 +157,26 @@
     text-align: center;
   }
 
+  /* centre la petite ligne sous chaque lien */
   .chapitres-nav a::after {
     bottom: 2px;
     right: 32.5%;
   }
 
+  /* rapproche le contour de sélection du lien */
   .chapitres-nav a:focus-visible {
     outline-offset: -2px;
   }
 
+  /* adapte la position de la barre de progression sur mobile */
   #barre-progression {
     top: env(safe-area-inset-top, 0px);
-    height: 2px;
   }
 }
 
+/* adapte la navigation aux petits écrans en mode paysage */
 @media (max-width: 950px) and (max-height: 500px) and (orientation: landscape) {
+  /* permet au menu de prendre presque toute la largeur de l'écran */
   #navigation {
     max-width: none;
     width: auto;
@@ -168,22 +185,26 @@
     transform: none;
   }
 
+  /* place les six chapitres sur une seule ligne */
   .chapitres-nav ol {
     grid-template-columns: repeat(6, minmax(0, 1fr));
   }
 
+  /* réduit la hauteur et la taille du texte des liens */
   .chapitres-nav a {
     min-height: 36px;
     font-size: clamp(0.7rem, 1.6vw, 0.95rem);
   }
 }
 
+/* désactive les transitions lorsque le mouvement réduit est demandé */
 @media (prefers-reduced-motion: reduce) {
   .chapitres-nav a, .chapitres-nav a::after {
     transition: none;
   }
 }
 
+/* rend le fond du menu moins transparent sur les petits écrans */
 @media (max-width: 700px) {
   .chapitres-nav {
     background: rgba(16, 22, 28, 0.92);

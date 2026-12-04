@@ -1,3 +1,4 @@
+/* style général et arrière-plan du chapitre 5 */
 #chapitres > #ch-05 {
   position: relative;
   padding: 0;
@@ -10,6 +11,7 @@
   background-size: cover;
 }
 
+/* cache le titre sans le retirer pour les lecteurs d'écran */
 #ch-05 > h2 {
   position: absolute;
   width: 1px;
@@ -22,6 +24,7 @@
   border: 0;
 }
 
+/* ajuste la largeur de l'introduction et du voyage */
 #ch-05 > .ch05-intro,
 #ch-05 > .ch05-voyage {
   position: relative;
@@ -30,12 +33,14 @@
   margin-left: -50vw;
 }
 
+/* espace de défilement pour l'introduction */
 #ch-05 > .ch05-intro {
   height: 200svh;
   view-timeline-name: --defilement-ch05-intro;
   view-timeline-axis: block;
 }
 
+/* position et centrage de l'introduction */
 .ch05-intro__ecran {
   position: sticky;
   top: 0;
@@ -49,10 +54,12 @@
   background: var(--fond-foret);
 }
 
+/* hauteur du voyage à l’intérieur de l’arbre */
 #ch-05 > .ch05-voyage {
   height: 1450svh;
 }
 
+/* écran du voyage et taille du halo */
 .ch05-voyage__ecran {
   --rayon: clamp(65px, 6vw, 95px);
   position: sticky;
@@ -64,6 +71,7 @@
   background: var(--fond-foret);
 }
 
+/* cache le conteneur des filtres svg */
 .ch05-filtres {
   position: absolute;
   width: 0;
@@ -71,6 +79,7 @@
   pointer-events: none;
 }
 
+/* superpose les plans et prépare leurs animations */
 .ch05-voyage__plan {
   position: absolute;
   inset: 0;
@@ -80,24 +89,14 @@
   will-change: transform, opacity;
 }
 
-.ch05-voyage__plan--ecorce {
-  z-index: 2;
-}
-
-.ch05-voyage__plan--parois {
-  z-index: 3;
-}
-
-.ch05-voyage__plan--coeur {
-  z-index: 4;
-}
-
+/* adoucit les contours des trois calques intérieurs */
 .ch05-voyage__plan--ecorce,
 .ch05-voyage__plan--parois,
 .ch05-voyage__plan--coeur {
   filter: url(#ch05-contours-doux);
 }
 
+/* superpose les versions sombres et colorées */
 .ch05-voyage__decor,
 .ch05-voyage__couleurs {
   position: absolute;
@@ -107,14 +106,17 @@
   pointer-events: none;
 }
 
+/* place le décor sombre en arrière */
 .ch05-voyage__decor {
   z-index: 0;
 }
 
+/* place les couleurs par-dessus */
 .ch05-voyage__couleurs {
   z-index: 1;
 }
 
+/* taille et position de l'arbre */
 .ch05-voyage__arbre {
   position: absolute;
   z-index: 1;
@@ -129,14 +131,19 @@
   object-position: center bottom;
 }
 
+/* assombrit l'arbre */
 .ch05-voyage__plan--arbre .ch05-voyage__decor img {
   filter: brightness(0.78);
 }
 
-.ch05-voyage__plan--arbre .ch05-voyage__couleurs img {
+/* donne des couleurs chaudes aux illustrations éclairées */
+.ch05-voyage__plan--arbre .ch05-voyage__couleurs img,
+.ch05-voyage__plan:not(.ch05-voyage__plan--arbre) .ch05-voyage__couleurs img,
+#ch-05 .ch05-voyage__couleur-finale .ch05-voyage__arbre {
   filter: sepia(0.85) saturate(0.90) hue-rotate(5deg) brightness(1.02);
 }
 
+/* taille des illustrations intérieures */
 .ch05-voyage__interieur {
   position: absolute;
   inset: 0;
@@ -147,10 +154,7 @@
   object-fit: cover;
 }
 
-.ch05-voyage__plan:not(.ch05-voyage__plan--arbre) .ch05-voyage__couleurs img {
-  filter: sepia(0.85) saturate(0.9) hue-rotate(5deg) brightness(1.02);
-}
-
+/* cache ce qui dépasse des calques */
 .ch05-voyage__fenetre {
   position: absolute;
   inset: 0;
@@ -159,23 +163,17 @@
   pointer-events: none;
 }
 
+/* place les parois devant l'écorce */
 .ch05-voyage__fenetre--parois {
   z-index: 3;
 }
 
+/* place le coeur devant les parois */
 .ch05-voyage__fenetre--coeur {
   z-index: 4;
 }
 
-.ch05-voyage__fenetre .ch05-voyage__plan {
-  z-index: 1;
-}
-
-.ch05-voyage__fenetre .ch05-voyage__interieur {
-  -webkit-mask-image: none;
-  mask-image: none;
-}
-
+/* cache le chemin de la lueur */
 .ch05-voyage__svg {
   position: absolute;
   inset: 0;
@@ -185,6 +183,7 @@
   pointer-events: none;
 }
 
+/* place la lueur devant les illustrations */
 .ch05-voyage__emplacement-lueur {
   position: absolute;
   inset: 0;
@@ -192,6 +191,7 @@
   pointer-events: none;
 }
 
+/* position des textes du récit */
 .ch05-voyage__narration {
   position: absolute;
   z-index: 7;
@@ -203,38 +203,31 @@
   pointer-events: none;
 }
 
-.ch05-voyage__phrase {
+/* style commun des phrases du récit */
+.ch05-voyage__phrase,
+#ch-05 .ch05-retour__phrase {
   position: absolute;
   top: 0;
   left: 0;
   width: 100%;
   margin: 0;
-  font-size: clamp(1.05rem, 1.35vw, 1.3rem);
-  line-height: 1.6;
   color: var(--couleur-recit);
   text-shadow: 0 2px 12px rgba(0, 0, 0, .95);
 }
 
-.ch05-voyage__plan--ecorce .ch05-voyage__interieur {
-  -webkit-mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 1) 58%, rgba(0, 0, 0, 0.98) 72%, rgba(0, 0, 0, 0.88) 82%, rgba(0, 0, 0, 0.55) 90%, rgba(0, 0, 0, 0) 100%);
-  mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 1) 58%, rgba(0, 0, 0, 0.98) 72%, rgba(0, 0, 0, 0.88) 82%, rgba(0, 0, 0, 0.55) 90%, rgba(0, 0, 0, 0) 100%);
+/* taille et espacement des phrases */
+.ch05-voyage__phrase {
+  font-size: clamp(1.05rem, 1.35vw, 1.3rem);
+  line-height: 1.6;
 }
 
-.ch05-voyage__plan--parois .ch05-voyage__interieur {
-  -webkit-mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 1) 54%, rgba(0, 0, 0, 0.98) 68%, rgba(0, 0, 0, 0.88) 79%, rgba(0, 0, 0, 0.5) 88%, rgba(0, 0, 0, 0) 100%);
-  mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 1) 54%, rgba(0, 0, 0, 0.98) 68%, rgba(0, 0, 0, 0.88) 79%, rgba(0, 0, 0, 0.5) 88%, rgba(0, 0, 0, 0) 100%);
-}
-
-.ch05-voyage__plan--coeur .ch05-voyage__interieur {
-  -webkit-mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 1) 48%, rgba(0, 0, 0, 0.98) 63%, rgba(0, 0, 0, 0.84) 76%, rgba(0, 0, 0, 0.42) 86%, rgba(0, 0, 0, 0) 100%);
-  mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 1) 48%, rgba(0, 0, 0, 0.98) 63%, rgba(0, 0, 0, 0.84) 76%, rgba(0, 0, 0, 0.42) 86%, rgba(0, 0, 0, 0) 100%);
-}
-
+/* retire le masque commun pour laisser le javascript révéler les couleurs */
 #ch-05 .ch05-voyage__couleurs {
   -webkit-mask-image: none;
   mask-image: none;
 }
 
+/* prépare le fond du renouveau */
 #ch-05 .ch05-voyage__fond-reveille {
   position: absolute;
   inset: 0;
@@ -245,6 +238,7 @@
   visibility: hidden;
 }
 
+/* prépare la version colorée de l'arbre */
 #ch-05 .ch05-voyage__couleur-finale {
   position: absolute;
   inset: 0;
@@ -254,18 +248,8 @@
   visibility: hidden;
 }
 
-#ch-05 .ch05-voyage__couleur-finale .ch05-voyage__arbre {
-  filter: sepia(0.85) saturate(0.90) hue-rotate(5deg) brightness(1.02);
-}
-
+/* couleur et effets du halo propres à ce chapitre */
 #ch-05 .ch05-voyage__ecran .lueur-halo {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: calc(var(--rayon, 70px) * 2);
-  height: calc(var(--rayon, 70px) * 2);
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
   aspect-ratio: 1 / 1;
   background: radial-gradient(circle, rgba(255, 204, 122, 0.32) 0%, rgba(255, 204, 122, 0.17) 34%, rgba(255, 204, 122, 0.06) 58%, rgba(255, 204, 122, 0) 80%);
   filter: none;
@@ -273,26 +257,30 @@
   will-change: transform, opacity;
 }
 
+/* style des phrases du retour */
 #ch-05 .ch05-retour__phrase {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  margin: 0;
   font-size: clamp(1.5rem, 2vw, 2rem);
   line-height: 1.5;
-  color: var(--couleur-recit);
   text-align: center;
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
 }
 
+/* conteneur des illustrations du voyage */
+.ch05-voyage__visuel {
+  position: absolute;
+  inset: 0;
+}
+
+/* vérifie si les animations au défilement sont disponibles */
 @supports (animation-timeline: view()) {
+  /* active les animations si le mouvement réduit est désactivé */
   @media (prefers-reduced-motion: no-preference) {
+    /* anime le numéro du chapitre */
     .ch05-intro__numero {
       animation: chapitre-apparition-numero 1s linear both;
       animation-timeline: --defilement-ch05-intro;
       animation-range: contain 0% contain 100%;
     }
+    /* style ou animation du titre */
     .ch05-intro__titre {
       animation: chapitre-apparition-titre 1s linear both;
       animation-timeline: --defilement-ch05-intro;
@@ -301,40 +289,55 @@
   }
 }
 
+/* version de secours sans animation au défilement */
 @supports not (animation-timeline: view()) {
+  /* espace de défilement pour l'introduction */
   #ch-05 > .ch05-intro {
     height: 100svh;
   }
+  /* position et centrage de l'introduction */
   .ch05-intro__ecran {
     position: relative;
   }
 }
 
-
+/* adapte le chapitre pour le mouvement réduit */
 @media (prefers-reduced-motion: reduce) {
+  /* conteneur des illustrations du voyage */
+  .ch05-voyage__visuel {
+    position: relative;
+    inset: auto;
+  }
+  /* espace de défilement pour l'introduction */
   #ch-05 > .ch05-intro {
     height: 100svh;
   }
+  /* position et centrage de l'introduction */
   .ch05-intro__ecran {
     position: relative;
   }
+  /* hauteur du voyage à l’intérieur de l’arbre */
   #ch-05 > .ch05-voyage {
     height: auto;
   }
+  /* écran du voyage et taille du halo */
   .ch05-voyage__ecran {
     position: relative;
     height: auto;
     overflow: visible;
   }
+  /* affiche les illustrations les unes après les autres */
   .ch05-voyage__plan--arbre, .ch05-voyage__fenetre {
     position: relative;
     inset: auto;
     height: 64svh;
     overflow: clip;
   }
+  /* cache les couleurs et la lueur */
   .ch05-voyage__couleurs, .ch05-voyage__emplacement-lueur {
     display: none;
   }
+  /* position des textes du récit */
   .ch05-voyage__narration {
     position: relative;
     top: auto;
@@ -344,6 +347,7 @@
     min-height: 0;
     padding: 1.5rem 7% 3rem;
   }
+  /* affiche les phrases sans animation */
   .ch05-voyage__phrase, #ch-05 .ch05-retour__phrase {
     position: relative;
     opacity: 1;
@@ -355,29 +359,21 @@
   }
 }
 
-.ch05-voyage__visuel {
-  position: absolute;
-  inset: 0;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ch05-voyage__visuel {
-    position: relative;
-    inset: auto;
-  }
-}
-
+/* adapte le chapitre aux petits écrans */
 @media (max-width: 700px), (max-width: 950px) and (orientation: portrait) {
+  /* ajuste les marges de l'introduction */
   .ch05-intro__contenu {
     box-sizing: border-box;
     width: 100%;
     padding: 1.25rem;
   }
 
+  /* style ou animation du titre */
   .ch05-intro__titre {
     font-size: clamp(2rem, 8vw, 3.6rem);
   }
 
+  /* ajuste la largeur de l'introduction et du voyage */
   #ch-05 > .ch05-intro,
   #ch-05 > .ch05-voyage {
     left: auto;
@@ -386,91 +382,106 @@
   }
 }
 
-@media (max-width: 950px) and (orientation: portrait) and (prefers-reduced-motion: no-preference) {
+/* styles communs au portrait et au paysage sur mobile */
+@media (max-width: 950px) and (orientation: portrait) and (prefers-reduced-motion: no-preference), (max-width: 950px) and (max-height: 500px) and (orientation: landscape) and (prefers-reduced-motion: no-preference) {
+  /* conteneur des illustrations du voyage */
   .ch05-voyage__visuel {
-    top: var(--mobile-haut);
-    bottom: var(--mobile-bas);
     overflow: clip;
   }
 
-  .ch05-voyage__ecran {
-    --rayon: clamp(40px, 12vw, 65px);
-    --lueur-taille: clamp(23px, 7vw, 36px);
-  }
-
-  #ch-05 .ch05-voyage__arbre {
-    width: 150vw;
-    height: 118%;
-    bottom: 50%;
-    object-fit: contain;
-  }
-
-  #ch-05 .ch05-voyage__interieur {
-    object-fit: contain;
-    object-position: center;
-  }
-
+  /* position et taille de la zone de texte */
   #ch-05 .ch05-voyage__narration {
-    top: auto;
     right: 0;
     bottom: 0;
-    left: 0;
     transform: none;
-    width: 100%;
-    height: var(--mobile-bas);
     min-height: 0;
     display: grid;
     place-items: center;
     box-sizing: border-box;
-    padding: 0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom, 0px));
   }
 
+  /* ajuste les phrases du récit et du retour */
   #ch-05 .ch05-voyage__phrase,
   #ch-05 .ch05-retour__phrase {
     position: relative;
     top: auto;
     left: auto;
     grid-area: 1 / 1;
+  }
+}
+
+/* version mobile en portrait */
+@media (max-width: 950px) and (orientation: portrait) and (prefers-reduced-motion: no-preference) {
+  /* conteneur des illustrations du voyage */
+  .ch05-voyage__visuel {
+    top: var(--mobile-haut);
+    bottom: var(--mobile-bas);
+  }
+
+  /* écran du voyage et taille du halo */
+  .ch05-voyage__ecran {
+    --rayon: clamp(40px, 12vw, 65px);
+    --lueur-taille: clamp(23px, 7vw, 36px);
+  }
+
+  /* remonte l'arbre pour aligner son creux avec la lueur */
+  #ch-05 .ch05-voyage__arbre {
+    width: 150vw;
+    height: 118%;
+    bottom: 50%;
+  }
+
+  /* centre les images sans les couper */
+  #ch-05 .ch05-voyage__interieur {
+    object-fit: contain;
+    object-position: center;
+  }
+
+  /* position et taille de la zone de texte */
+  #ch-05 .ch05-voyage__narration {
+    top: auto;
+    left: 0;
+    width: 100%;
+    height: var(--mobile-bas);
+    padding: 0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* ajuste les phrases du récit et du retour */
+  #ch-05 .ch05-voyage__phrase,
+  #ch-05 .ch05-retour__phrase {
     font-size: clamp(1rem, 4.2vw, 1.3rem);
     line-height: 1.4;
     text-align: center;
   }
 }
 
+/* version mobile en paysage */
 @media (max-width: 950px) and (max-height: 500px) and (orientation: landscape) and (prefers-reduced-motion: no-preference) {
+  /* conteneur des illustrations du voyage */
   .ch05-voyage__visuel {
     top: calc(3.5rem + env(safe-area-inset-top, 0px));
     left: env(safe-area-inset-left, 0px);
     right: 43%;
-    overflow: clip;
   }
 
+  /* taille et position de l'arbre */
   .ch05-voyage__arbre {
     width: 160%;
     height: 130%;
     bottom: 0;
   }
 
+  /* position et taille de la zone de texte */
   #ch-05 .ch05-voyage__narration {
     top: calc(3.5rem + env(safe-area-inset-top, 0px));
-    right: 0;
-    bottom: 0;
     left: 57%;
-    transform: none;
     width: 43%;
-    min-height: 0;
-    box-sizing: border-box;
-    display: grid;
-    place-items: center;
     padding: 0.75rem calc(1rem + env(safe-area-inset-right, 0px)) 0.75rem 1rem;
   }
 
+  /* ajuste les phrases du récit et du retour */
   #ch-05 .ch05-voyage__phrase,
   #ch-05 .ch05-retour__phrase {
-    position: relative;
-    top: auto;
-    left: auto;
-    grid-area: 1 / 1;
     font-size: clamp(0.95rem, 2vw, 1.25rem);
     line-height: 1.35;
   }
