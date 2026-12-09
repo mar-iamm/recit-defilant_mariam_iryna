@@ -3,6 +3,10 @@ export function createMedia(chapter) {
   const phrases = chapter.texte
     .map(texte => `<p class="ch01-narration__phrase">${texte}</p>`)
     .join("");
+  const lumiere = `<div class="lueur-orbite" aria-hidden="true">
+    <div class="lueur-halo"></div>
+    <img class="lueur-image" src="${scene.lueur}" alt="">
+  </div>`;
 
   return `
     <div class="ch01-intro">
@@ -75,10 +79,7 @@ export function createMedia(chapter) {
 
         <div class="ch01-histoire">
           <div class="ch01-histoire__ecran">
-            <div class="lueur-orbite ch01-histoire__orbite" aria-hidden="true">
-              <div class="lueur-halo ch01-histoire__halo"></div>
-              <img class="lueur-image ch01-histoire__lueur" src="${scene.lueur}" alt="" />
-            </div>
+            <div class="ch01-histoire__emplacement-lueur">${lumiere}</div>
             <div class="ch01-histoire__narration">
               ${phrases}
             </div>
@@ -98,7 +99,7 @@ export function animate(section, chapter) {
   const numero = section.querySelector(".ch01-intro__numero");
   const introTitle = section.querySelector(".ch01-intro__titre");
   const histoire = section.querySelector(".ch01-histoire");
-  const lueur = section.querySelector(".ch01-histoire__orbite");
+  const lueur = section.querySelector(".lueur-orbite");
   const fond = section.querySelector(".ch01-scene__back");
   const milieu = section.querySelector(".ch01-scene__middle");
   const premierPlan = section.querySelector(".ch01-scene__front");
@@ -152,11 +153,13 @@ export function animate(section, chapter) {
     const finMilieu = () => (
       finTransition() + (finZoom() - finTransition()) * 0.75
     );
-    const debutFonduFinal = () => (
-      finTransition() + (finZoom() - finTransition()) * (11.20 / 13.55)
-    );
     const finFonduFinal = () => (
-      finTransition() + (finZoom() - finTransition()) * (12.45 / 13.55)
+      intro.getBoundingClientRect().top +
+      window.scrollY +
+      intro.offsetHeight
+    );
+    const debutFonduFinal = () => (
+      finFonduFinal() - window.innerHeight
     );
 
     gsap.set(sceneTitle, { autoAlpha: 1, y: 0 });
@@ -358,7 +361,7 @@ export function animate(section, chapter) {
         trigger: intro,
         start: debutFonduFinal,
         end: finFonduFinal,
-        scrub: 0.7,
+        scrub: true,
         invalidateOnRefresh: true
       }
     });
@@ -373,7 +376,7 @@ export function animate(section, chapter) {
         trigger: intro,
         start: debutFonduFinal,
         end: finFonduFinal,
-        scrub: 0.7,
+        scrub: true,
         invalidateOnRefresh: true
       }
     });

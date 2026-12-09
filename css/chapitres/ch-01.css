@@ -212,9 +212,7 @@
   z-index: 7;
   inset: 0;
   pointer-events: none;
-  --rayon: min(22.5svh, 36vw);
-  --lueur-taille: min(18svh, 28.8vw);
-  --lueur-zone: min(45svh, 72vw);
+  --rayon: clamp(65px, 6vw, 95px);
 }
 
 .ch01-histoire__ecran {
@@ -223,23 +221,12 @@
   overflow: hidden;
 }
 
-.ch01-histoire__orbite {
+.ch01-histoire__emplacement-lueur {
   position: absolute;
-  top: 14svh;
+  top: calc(14svh + min(22.5svh, 36vw));
   left: 50%;
-  width: var(--lueur-zone);
-  height: var(--lueur-zone);
-  transform: translateX(-50%);
-}
-
-.ch01-histoire__halo,
-.ch01-histoire__lueur {
-  left: 50%;
-  top: 50%;
-}
-
-.ch01-histoire__halo {
-  top: calc(50% + 0.75rem);
+  scale: 1.2;
+  transform-origin: left top;
 }
 
 .ch01-histoire__narration {
@@ -265,6 +252,13 @@
   font-size: clamp(1.5rem, 2vw, 2rem);
   line-height: 1.5;
   text-shadow: 0 2px 12px rgba(0, 0, 0, .95);
+}
+
+@media (max-width: 950px) and (orientation: portrait) {
+  .ch01-histoire {
+    --rayon: clamp(40px, 12vw, 65px);
+    --lueur-taille: clamp(23px, 7vw, 36px);
+  }
 }
 
 @media (max-width: 700px) {
@@ -329,12 +323,6 @@
     font-size: clamp(2.4rem, 9vw, 3.6rem);
   }
 
-  .ch01-histoire {
-    --rayon: min(22.5svh, 36vw);
-    --lueur-taille: min(18svh, 28.8vw);
-    --lueur-zone: min(45svh, 72vw);
-  }
-
   .ch01-scene__titre p {
     font-size: clamp(3.5rem, 13vw, 6rem);
   }
@@ -392,14 +380,12 @@
     overflow: visible;
   }
 
-  .ch01-histoire__orbite {
+  .ch01-histoire__emplacement-lueur {
     position: relative;
-    top: auto;
-    left: auto;
-    width: var(--lueur-zone);
-    height: var(--lueur-zone);
-    margin: 0 auto 2rem;
-    transform: none;
+    top: var(--rayon);
+    left: 50%;
+    height: 0;
+    margin-bottom: calc(var(--rayon) * 2 + 2rem);
   }
 
   .ch01-histoire__narration {
