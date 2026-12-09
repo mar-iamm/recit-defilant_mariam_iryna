@@ -486,3 +486,10 @@
     line-height: 1.35;
   }
 }
+
+/* évite la répétition de l'arbre en mouvement réduit */
+@media (prefers-reduced-motion: reduce) {
+  .ch05-voyage__plan--arbre {
+    display: none;
+  }
+}

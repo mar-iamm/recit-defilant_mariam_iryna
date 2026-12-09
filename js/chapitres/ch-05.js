@@ -30,7 +30,7 @@ export function createMedia(chapter) {
   // crée la lueur avec son halo et son image
   const lumiere = `<div class="lueur-orbite" aria-hidden="true">
     <div class="lueur-halo"></div>
-    <img class="lueur-image" src="${scene09.lueur}" alt="">
+    <img class="lueur-image" src="${scene09.lueur}" alt="lueur-image">
   </div>`;
 
   // génère le html de l'introduction, du filtre svg, des calques, du chemin et des textes
@@ -60,25 +60,25 @@ export function createMedia(chapter) {
 
         <div aria-hidden="true" class="ch05-voyage__plan ch05-voyage__plan--arbre">
           <div class="ch05-voyage__decor">
-            <img alt="" class="ch05-voyage__arbre" src="${sources.arbre}"/>
+            <img alt="arbre-voyage" class="ch05-voyage__arbre" src="${sources.arbre}"/>
           </div>
 
           <div class="ch05-voyage__couleurs lueur-revelation">
-            <img alt="" class="ch05-voyage__arbre" src="${sources.arbre}"/>
+            <img alt="arbre-voyage" class="ch05-voyage__arbre" src="${sources.arbre}"/>
           </div>
           <div class="ch05-voyage__couleur-finale">
-            <img alt="" class="ch05-voyage__arbre" src="${sources.arbre}"/>
+            <img alt="arbre-voyage" class="ch05-voyage__arbre" src="${sources.arbre}"/>
           </div>
         </div>
 
         <div class="ch05-voyage__fenetre ch05-voyage__fenetre--ecorce">
           <div aria-hidden="true" class="ch05-voyage__plan ch05-voyage__plan--ecorce">
             <div class="ch05-voyage__decor">
-              <img alt="" class="ch05-voyage__interieur" src="${sources.ecorce}"/>
+              <img alt="ecorce" class="ch05-voyage__interieur" src="${sources.ecorce}"/>
             </div>
 
             <div class="ch05-voyage__couleurs lueur-revelation">
-              <img alt="" class="ch05-voyage__interieur" src="${sources.ecorce}"/>
+              <img alt="ecorce" class="ch05-voyage__interieur" src="${sources.ecorce}"/>
             </div>
           </div>
         </div>
@@ -86,11 +86,11 @@ export function createMedia(chapter) {
         <div class="ch05-voyage__fenetre ch05-voyage__fenetre--parois">
           <div aria-hidden="true" class="ch05-voyage__plan ch05-voyage__plan--parois">
             <div class="ch05-voyage__decor">
-              <img alt="" class="ch05-voyage__interieur" src="${sources.parois}"/>
+              <img alt="parois" class="ch05-voyage__interieur" src="${sources.parois}"/>
             </div>
 
             <div class="ch05-voyage__couleurs lueur-revelation">
-              <img alt="" class="ch05-voyage__interieur" src="${sources.parois}"/>
+              <img alt="parois" class="ch05-voyage__interieur" src="${sources.parois}"/>
             </div>
           </div>
         </div>
@@ -98,11 +98,11 @@ export function createMedia(chapter) {
         <div class="ch05-voyage__fenetre ch05-voyage__fenetre--coeur">
           <div aria-hidden="true" class="ch05-voyage__plan ch05-voyage__plan--coeur">
             <div class="ch05-voyage__decor">
-              <img alt="" class="ch05-voyage__interieur" src="${sources.coeur}"/>
+              <img alt="coeur" class="ch05-voyage__interieur" src="${sources.coeur}"/>
             </div>
 
             <div class="ch05-voyage__couleurs lueur-revelation">
-              <img alt="" class="ch05-voyage__interieur" src="${sources.coeur}"/>
+              <img alt="coeur" class="ch05-voyage__interieur" src="${sources.coeur}"/>
             </div>
           </div>
         </div>
