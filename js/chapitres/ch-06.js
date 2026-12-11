@@ -67,7 +67,7 @@ export function createMedia(chapter) {
         <div class="ch06-finale__lateraux" aria-hidden="true">${arbresLateraux}</div>
 
         <div class="ch06-finale__avant" aria-hidden="true">
-          <img class="ch06-finale__sol-avant" src="${scene12.avantPlan.src}" alt="" />
+          <img class="ch06-finale__sol-avant" src="${scene12.avantPlan.src}" alt="avant-plan" />
         </div>
 
         <div class="ch06-finale__phrase"><p>${scene12.phrase}</p></div>
