@@ -1,8 +1,13 @@
+/* isole le chapitre et masque les débordements horizontaux du décor */
+
 #ch-01 {
   position: relative;
   padding: 0;
   overflow: clip;
 }
+
+/* GSAP---------------------- */
+/* réserve la hauteur nécessaire au défilement de l'introduction */
 
 .ch01-intro {
   position: relative;
@@ -10,6 +15,9 @@
   view-timeline-name: --ch01-scroll;
   view-timeline-axis: block;
 }
+
+/* GSAP---------------------- */
+/* maintient l'écran plein format pendant le défilement */
 
 .ch01-intro__ecran {
   position: sticky;
@@ -26,6 +34,8 @@
   background-size: cover;
 }
 
+/* conserve le titre du chapitre dans l'arbre d'accessibilité sans l'afficher */
+
 #ch-01 > h2 {
   position: absolute;
   width: 1px;
@@ -38,6 +48,8 @@
   border: 0;
 }
 
+/* superpose les illustrations de la scène */
+
 .ch01-scene {
   position: absolute;
   inset: 0;
@@ -46,6 +58,9 @@
   overflow: hidden;
   isolation: isolate;
 }
+
+/* GSAP---------------------- */
+/* centre le numéro et le titre de l'introduction */
 
 .ch01-intro__contenu {
   position: absolute;
@@ -68,6 +83,9 @@
   opacity: 0;
 }
 
+/* GSAP---------------------- */
+/* affiche le titre décoratif de la scène avant le numéro du chapitre */
+
 .ch01-scene__titre {
   position: absolute;
   inset: 0;
@@ -78,6 +96,8 @@
   opacity: 1;
   pointer-events: none;
 }
+
+/* applique la typographie du titre décoratif */
 
 .ch01-scene__titre p {
   margin: 0;
@@ -91,6 +111,9 @@
   text-shadow: 0 2px 16px rgba(255, 255, 255, 0.35);
 }
 
+/* GSAP---------------------- */
+/* met en forme le numéro du chapitre */
+
 .ch01-intro__numero {
   margin: 0;
   font-size: clamp(0.75rem, 1vw, 0.92rem);
@@ -99,6 +122,9 @@
   line-height: 1.4;
   color: #c6b9bf;
 }
+
+/* GSAP---------------------- */
+/* met en forme le titre du chapitre */
 
 .ch01-intro__titre {
   margin: 0;
@@ -110,12 +136,17 @@
   color: #f5f2f2;
 }
 
+/* fournit un fond sombre derrière les illustrations */
+
 .ch01-scene__fond {
   position: absolute;
   inset: 0;
   z-index: 0;
   background: #151c23;
 }
+
+/* GSAP---------------------- */
+/* définit la position commune des trois couches du décor */
 
 .ch01-scene__back,
 .ch01-scene__middle,
@@ -127,6 +158,9 @@
   pointer-events: none;
 }
 
+/* GSAP---------------------- */
+/* place et floute la forêt à l'arrière-plan */
+
 .ch01-scene__back {
   z-index: 1;
   --ch01-back-blur: 7px;
@@ -135,15 +169,23 @@
   opacity: 0.9;
 }
 
+/* GSAP---------------------- */
+/* adoucit et assombrit les éléments du plan intermédiaire */
+
 .ch01-scene__middle {
   z-index: 2;
   filter: blur(2px) brightness(0.90) contrast(1.1) saturate(0.85);
 }
 
+/* GSAP---------------------- */
+/* assombrit les arbres placés au premier plan */
+
 .ch01-scene__front {
   z-index: 3;
   filter: brightness(0.90) contrast(1.1) saturate(0.85);
 }
+
+/* partage le positionnement de base des images de forêt et des arbres */
 
 .ch01-scene__bois-brumeux,
 .ch01-scene__bois-mort,
@@ -155,11 +197,15 @@
   object-position: center bottom;
 }
 
+/* dimensionne les images de forêt brumeuse */
+
 .ch01-scene__bois-brumeux {
   bottom: -4%;
   width: 60%;
   height: 110%;
 }
+
+/* place les trois images de forêt de part et d'autre de la scène */
 
 .ch01-scene__bois-brumeux--1 {
   left: -13%;
@@ -173,11 +219,15 @@
   right: -13%;
 }
 
+/* dimensionne les troncs morts du plan intermédiaire */
+
 .ch01-scene__bois-mort {
   bottom: -30%;
   width: 78%;
   height: 70%;
 }
+
+/* répartit les troncs morts de chaque côté de la scène */
 
 .ch01-scene__bois-mort--1 {
   left: -20%;
@@ -189,15 +239,21 @@
   transform: scaleX(-1);
 }
 
+/* dimensionne les arbres du premier plan */
+
 .ch01-scene__arbre {
   bottom: -7%;
   width: 65%;
   height: 114%;
 }
 
+/* place le premier arbre sur le côté gauche */
+
 .ch01-scene__arbre--1 {
   left: -15%;
 }
+
+/* place et retourne le second arbre sur le côté droit */
 
 .ch01-scene__arbre--2 {
   right: -13%;
@@ -207,6 +263,9 @@
   transform: scaleX(-1);
 }
 
+/* GSAP---------------------- */
+/* définit la taille du halo et de l'image de la lueur pour ce chapitre */
+
 .ch01-histoire {
   position: absolute;
   z-index: 7;
@@ -215,11 +274,17 @@
   --rayon: clamp(65px, 6vw, 95px);
 }
 
+/* GSAP---------------------- */
+/* cadre la lueur et la narration pendant le défilement */
+
 .ch01-histoire__ecran {
   position: absolute;
   inset: 0;
   overflow: hidden;
 }
+
+/* GSAP---------------------- */
+/* positionne et agrandit la lueur sans modifier ses styles partagés */
 
 .ch01-histoire__emplacement-lueur {
   position: absolute;
@@ -228,6 +293,9 @@
   scale: 1.2;
   transform-origin: left top;
 }
+
+/* GSAP---------------------- */
+/* place les phrases de narration en bas de l'écran */
 
 .ch01-histoire__narration {
   position: absolute;
@@ -242,6 +310,9 @@
   text-align: center;
 }
 
+/* GSAP---------------------- */
+/* met en forme chaque phrase révélée par l'animation */
+
 .ch01-narration__phrase {
   position: absolute;
   top: 0;
@@ -254,12 +325,16 @@
   text-shadow: 0 2px 12px rgba(0, 0, 0, .95);
 }
 
+/* réduit le halo et la lueur en format portrait */
+
 @media (max-width: 950px) and (orientation: portrait) {
   .ch01-histoire {
     --rayon: clamp(40px, 12vw, 65px);
     --lueur-taille: clamp(23px, 7vw, 36px);
   }
 }
+
+/* adapte la taille et la position des arbres sur petit écran */
 
 @media (max-width: 700px) {
   .ch01-scene__back {
@@ -327,6 +402,8 @@
     font-size: clamp(3.5rem, 13vw, 6rem);
   }
 }
+
+/* remplace les animations par un récit lisible en mouvement réduit */
 
 @media (prefers-reduced-motion: reduce) {
   .ch01-intro {
@@ -404,6 +481,8 @@
   }
 }
 
+/* anime le retrait du flou de fond lorsque les animations CSS sont disponibles */
+
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     #ch-01.ch01-css-motion .ch01-scene__back {
@@ -413,6 +492,8 @@
     }
   }
 }
+
+/* transition du fond flou vers un fond net */
 
 @keyframes ch01-back-deblur {
   from { filter: blur(var(--ch01-back-blur)); }

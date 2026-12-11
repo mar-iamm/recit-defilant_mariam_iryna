@@ -1,5 +1,9 @@
+// construit le HTML du chapitre 1 à partir des données du récit
+
 export function createMedia(chapter) {
   const scene = chapter.contenu.scene01;
+  // prépare les paragraphes de narration et le balisage commun de la lueur
+
   const phrases = chapter.texte
     .map(texte => `<p class="ch01-narration__phrase">${texte}</p>`)
     .join("");
@@ -90,8 +94,13 @@ export function createMedia(chapter) {
   `;
 }
 
+// GSAP----------------------
+// relie les animations du chapitre au défilement et aux préférences de mouvement
+
 export function animate(section, chapter) {
   section.classList.add("ch01-css-motion");
+
+  // récupère les éléments animés et vérifie que la scène est complète
 
   const intro = section.querySelector(".ch01-intro");
   const ecran = section.querySelector(".ch01-intro__ecran");
@@ -122,8 +131,14 @@ export function animate(section, chapter) {
 
   const mm = gsap.matchMedia();
 
+// GSAP----------------------
+  // anime l'introduction et le récit lorsque les animations sont autorisées
+
   mm.add("(prefers-reduced-motion: no-preference)", () => {
     gsap.registerPlugin(SplitText);
+
+// GSAP----------------------
+    // découpe le titre en caractères et la narration en lignes pour les révéler
 
     const title = SplitText.create(introTitle, {
       type: "words, chars"
@@ -132,6 +147,9 @@ export function animate(section, chapter) {
       type: "lines",
       mask: "lines"
     }));
+
+// GSAP----------------------
+    // calcule les bornes du défilement pour les transitions des différentes couches
 
     const finTransition = () => (
       intro.getBoundingClientRect().top +
@@ -162,6 +180,9 @@ export function animate(section, chapter) {
       finFonduFinal() - window.innerHeight
     );
 
+// GSAP----------------------
+    // définit l'état initial des titres, de la lueur, des couches et des phrases
+
     gsap.set(sceneTitle, { autoAlpha: 1, y: 0 });
     gsap.set(numero, { autoAlpha: 0, y: 16 });
     gsap.set(introTitle, { autoAlpha: 0, y: 24 });
@@ -176,6 +197,9 @@ export function animate(section, chapter) {
     decoupages.forEach(decoupage => {
       gsap.set(decoupage.lines, { autoAlpha: 0, yPercent: 100 });
     });
+
+// GSAP----------------------
+    // anime l'introduction, puis fait apparaître la narration et la lueur
 
     const transition = gsap.timeline({
       scrollTrigger: {
@@ -229,6 +253,9 @@ export function animate(section, chapter) {
       duration: 0.18,
       ease: "none"
     }, 0.82);
+
+// GSAP----------------------
+    // agrandit progressivement les couches et ajuste leur flou pendant le récit
 
     gsap.fromTo(fond, {
       scale: 1.10
@@ -307,6 +334,9 @@ export function animate(section, chapter) {
       }
     });
 
+// GSAP----------------------
+    // affiche les phrases les unes après les autres au fil du défilement
+
     const narration = gsap.timeline({
       scrollTrigger: {
         trigger: intro,
@@ -334,6 +364,9 @@ export function animate(section, chapter) {
       });
     });
 
+// GSAP----------------------
+    // fait rebondir la lueur tant que le récit défile
+
     gsap.fromTo(lueur, {
       y: 0
     }, {
@@ -350,6 +383,9 @@ export function animate(section, chapter) {
         toggleActions: "play pause resume pause"
       }
     });
+
+// GSAP----------------------
+    // fait disparaître la lueur et l'écran à la fin du chapitre
 
     gsap.fromTo(lueur, {
       autoAlpha: 1
@@ -381,6 +417,9 @@ export function animate(section, chapter) {
       }
     });
   });
+
+// GSAP----------------------
+  // garde le chapitre lisible sans animations lorsque le mouvement est réduit
 
   mm.add("(prefers-reduced-motion: reduce)", () => {
     gsap.set(phrases, { autoAlpha: 1 });

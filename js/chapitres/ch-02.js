@@ -1,5 +1,9 @@
+// construit le HTML du chapitre 2 à partir des données du récit
+
 export function createMedia(chapter) {
   const scene = chapter.contenu.scene02;
+  // prépare la narration et la lueur en reprenant son balisage commun
+
   const phrases = chapter.texte
     .map(texte => `<p class="ch02-narration__phrase">${texte}</p>`)
     .join("");
@@ -65,7 +69,12 @@ export function createMedia(chapter) {
   `;
 }
 
+// GSAP----------------------
+// relie les animations horizontales et le récit au défilement
+
 export function animate(section) {
+  // récupère les éléments de la scène et vérifie qu'ils sont présents
+
   const intro = section.querySelector(".ch02-intro");
   const ecran = section.querySelector(".ch02-intro__ecran");
   const scene = section.querySelector(".ch02-scene");
@@ -96,8 +105,14 @@ export function animate(section) {
 
   const mm = gsap.matchMedia();
 
+// GSAP----------------------
+  // anime le titre, les couches du décor et la lueur si le mouvement est autorisé
+
   mm.add("(prefers-reduced-motion: no-preference)", () => {
     gsap.registerPlugin(SplitText);
+
+// GSAP----------------------
+    // découpe le titre et les phrases pour les révéler progressivement
 
     const title = SplitText.create(introTitle, {
       type: "words, chars"
@@ -106,6 +121,9 @@ export function animate(section) {
       type: "lines",
       mask: "lines"
     }));
+
+// GSAP----------------------
+    // définit les bornes d'introduction et de fondu final
 
     const finTransition = () => (
       intro.getBoundingClientRect().top +
@@ -121,6 +139,9 @@ export function animate(section) {
       finIntro() - window.innerHeight
     );
 
+// GSAP----------------------
+    // prépare l'état initial des titres, des couches, de la lueur et des phrases
+
     gsap.set(numero, { autoAlpha: 0, y: 16 });
     gsap.set(introTitle, { autoAlpha: 0, y: 24 });
     gsap.set(title.chars, { autoAlpha: 0, y: 40 });
@@ -131,6 +152,9 @@ export function animate(section) {
     decoupages.forEach(decoupage => {
       gsap.set(decoupage.lines, { autoAlpha: 0, yPercent: 100 });
     });
+
+// GSAP----------------------
+    // termine l'introduction avant de révéler le décor et la lueur
 
     const transition = gsap.timeline({
       scrollTrigger: {
@@ -180,6 +204,9 @@ export function animate(section) {
       ease: "none"
     }, 0.82);
 
+// GSAP----------------------
+    // déplace chaque couche à sa propre vitesse pour créer le parallaxe horizontal
+
     gsap.to(back, {
       x: () => -window.innerWidth * 1.5,
       ease: "none",
@@ -213,6 +240,9 @@ export function animate(section) {
         invalidateOnRefresh: true
       }
     });
+// GSAP----------------------
+    // fait disparaître tout l'écran à la fin du chapitre
+
     gsap.fromTo(ecran, {
       autoAlpha: 1
     }, {
@@ -227,6 +257,9 @@ export function animate(section) {
         invalidateOnRefresh: true
       }
     });
+
+// GSAP----------------------
+    // déroule les phrases de narration pendant la traversée du décor
 
     const narration = gsap.timeline({
       scrollTrigger: {
@@ -255,6 +288,9 @@ export function animate(section) {
       });
     });
 
+// GSAP----------------------
+    // anime le léger rebond de la lueur pendant le récit
+
     gsap.fromTo(lueur, {
       y: 0
     }, {
@@ -272,6 +308,9 @@ export function animate(section) {
       }
     });
   });
+
+// GSAP----------------------
+  // laisse le titre, la lueur et toutes les phrases accessibles sans animation
 
   mm.add("(prefers-reduced-motion: reduce)", () => {
     gsap.set(phrases, { autoAlpha: 1 });

@@ -66,7 +66,15 @@
       "Un long soupir sembla parcourir le bois ancien.",
       "La lueur comprit alors l'ampleur de la tragédie : la paralysie de la forêt n'était que le reflet de l'agonie de ce géant."
     ],
-    "contenu": {}
+    "contenu": {
+      "scene03": {
+        "boisBrumeux": "assets/images/03_bois_brumeux.svg",
+        "solForet": "assets/images/25_sol_foret.svg",
+        "tronc": "assets/images/27_tronc.svg",
+        "arbreTordu": "assets/images/30_arbre_tordu.svg",
+        "lueur": "assets/images/20_lueur.svg"
+      }
+    }
   },
   {
     "id": "ch-04",
