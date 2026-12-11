@@ -101,6 +101,8 @@ p {
 
 /* centre le contenu des introductions des chapitres 4, 5 et 6 */
 .ch04-intro__contenu,
+.ch02-intro__contenu,
+.ch03-intro__contenu,
 .ch05-intro__contenu,
 .ch06-intro__contenu {
   display: flex;
@@ -115,6 +117,8 @@ p {
 
 /* style commun des numéros des chapitres */
 .ch04-intro__numero,
+.ch02-intro__numero,
+.ch03-intro__numero,
 .ch05-intro__numero,
 .ch06-intro__numero {
   margin: 0;
@@ -127,6 +131,8 @@ p {
 
 /* style commun des titres des chapitres */
 .ch04-intro__titre,
+.ch02-intro__titre,
+.ch03-intro__titre,
 .ch05-intro__titre,
 .ch06-intro__titre {
   margin: 0;
@@ -173,11 +179,11 @@ p {
 /* adapte les introductions aux petits écrans */
 @media (max-width: 700px) {
   /* réduit les marges intérieures des introductions */
-  .ch04-intro__contenu, .ch05-intro__contenu, .ch06-intro__contenu {
+  .ch02-intro__contenu, .ch03-intro__contenu, .ch04-intro__contenu, .ch05-intro__contenu, .ch06-intro__contenu {
     padding: 1.5rem;
   }
   /* adapte la taille des titres à la largeur de l'écran */
-  .ch04-intro__titre, .ch05-intro__titre, .ch06-intro__titre {
+  .ch02-intro__titre, .ch03-intro__titre, .ch04-intro__titre, .ch05-intro__titre, .ch06-intro__titre {
     font-size: clamp(2.4rem, 9vw, 3.6rem);
   }
 }

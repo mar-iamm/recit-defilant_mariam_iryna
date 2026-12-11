@@ -31,17 +31,24 @@
     "titre": "Les traces",
     "responsable": "Iryna",
     "texte": [
-      "Portée par une curiosité nouvelle, la petite lueur s'aventura le long d'un sentier ancestral presque effacé.",
-      "Elle flottait à quelques centimètres du sol, effleurant délicatement les pierres lisses et les branches mortes.",
-      "À chaque frôlement de son aura, un miracle silencieux s'opérait.",
-      "Les pétales d'une fleur fanée retrouvaient l'éclat d'un violet profond.",
-      "Les nervures d'une feuille asséchée s'illuminaient d'un rouge flamboyant avant de replonger dans l'obscurité grisâtre lorsque la lumière s'éloignait.",
-      "C'était comme si l'essence de la vie refusait de disparaître.",
-      "Ces fragments éphémères de couleur prouvaient que la forêt n'avait rien oublié de sa splendeur.",
-      "Dans la sève figée, la mémoire des étés luxuriants demeurait intacte.",
-      "La lumière poursuivit sa route, tissant un fil invisible entre le passé de ce sanctuaire et la promesse d'un réveil imminent."
+      "Portée par une curiosité nouvelle, la petite lueur s'élança à travers les arbres d'une forêt qui semblait sans fin.",
+      "À perte de vue, des milliers de troncs morts dressaient leurs branches squelettiques dans un silence absolu.",
+      "Elle filait entre les géants pétrifiés, effleurant l'écorce vide de ce labyrinthe de bois sec qui s'étendait à l'infini.",
+      "Rien ne bougeait dans ce vaste royaume sans vie, figé comme si le temps y avait cessé d'exister.",
+      "Pourtant, au cœur de la sève glacée, le sanctuaire endormi semblait encore garder la mémoire de sa splendeur passée.",
+      "Après avoir survolé ce désert d'arbres morts, la lueur descendit lentement vers le sol jonché de branches brisées.",
+      "Là, blottie dans l'ombre, une petite fleur fanée attira son attention.",
+      "La lumière vint se poser délicatement sur ses pétales fragiles, les baignant d'une clarté douce et apaisante.",
+      "Illuminée par ce rayon solitaire, la fleur portait soudain la promesse silencieuse d'un réveil imminent."
     ],
-    "contenu": {}
+    "contenu": {
+      "scene02": {
+        "boisBrumeux": "assets/images/03_bois_brumeux.svg",
+        "solForet": "assets/images/25_sol_foret.svg",
+        "tronc": "assets/images/27_tronc.svg",
+        "lueur": "assets/images/20_lueur.svg"
+      }
+    }
   },
   {
     "id": "ch-03",
@@ -59,7 +66,15 @@
       "Un long soupir sembla parcourir le bois ancien.",
       "La lueur comprit alors l'ampleur de la tragédie : la paralysie de la forêt n'était que le reflet de l'agonie de ce géant."
     ],
-    "contenu": {}
+    "contenu": {
+      "scene03": {
+        "boisBrumeux": "assets/images/03_bois_brumeux.svg",
+        "solForet": "assets/images/25_sol_foret.svg",
+        "tronc": "assets/images/27_tronc.svg",
+        "arbreTordu": "assets/images/30_arbre_tordu.svg",
+        "lueur": "assets/images/20_lueur.svg"
+      }
+    }
   },
   {
     "id": "ch-04",
