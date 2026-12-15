@@ -1,4 +1,6 @@
+## Les 5 questions 
 
+### Partie 1
 
 1. Qu’est-ce que j’ai accompli depuis le dernier bloc?
 
@@ -32,7 +34,9 @@ https://www.figma.com/board/o9MA4IMPa6MSshiGGNrYtd/scrollytelling_mariam_iryna?n
 https://www.figma.com/design/kWiW0Dv9LzEM5dikMnUNs7/scrollytelling_mariam_iryna?node-id=0-1&p=f&t=02wlbvFi95DuG3E6-0
 
 
+## Les 5 questions 
 
+### Partie 2
 
 1. Qu’est-ce que j’ai accompli depuis le dernier bloc?
 
@@ -54,7 +58,9 @@ Ma prochaine étape seraient de commencer à animer ma partie, qui est chapitre 
 
 Oui, j'ai utilisé ChatGPT afin de générer les médias SVG que nous utilisons.
 
+## Les 5 questions 
 
+### Partie 3
 
 1. Qu’est-ce que j’ai accompli depuis le dernier bloc?
 
@@ -76,6 +82,9 @@ Ma prochaine étape est de compléter le chapitre 4 scène 2 et de également fa
 
 Non.
 
+## Les 5 questions 
+
+### Partie 4
 
 1. Qu’est-ce que j’ai accompli depuis le dernier bloc?
 
@@ -98,3 +107,24 @@ Rajouter les commentaires sur mon code.
 Oui, seulement pour généré l'arbre en couleur à la fin.
 
 
+## Bilan final
+
+### 1. Mon plus grand défi dans ce projet, et comment je l'ai surmonté
+
+Mon plus grand défi a été de créer des transitions fluides entre mes chapitres tout en gardant une continuité visuelle. Le chapitre 5 a été particulièrement difficile, car je devais synchroniser le déplacement de la lueur, les zooms, les différents calques et le retour des couleurs. Adapter les animations aux différentes tailles d'écran a aussi été un défi. J'ai réussi à surmonter ces difficultés en faisant plusieurs tests, en ajustant mes animations et en simplifiant mon code.
+
+### 2. Ma plus grande fierté personnelle, et pourquoi
+
+Ma plus grande fierté est le chapitre 5, « La transmission ». J'ai réussi à créer un voyage à l'intérieur de l'arbre en utilisant plusieurs calques, des zooms et des effets de lumière. Le retour progressif des couleurs permet de bien transmettre le message de l'histoire. Je suis particulièrement fière d'avoir réussi à réaliser une idée qui me semblait difficile au début du projet.
+
+### 3. Notre collaboration : une chose qui a bien marché en équipe, et une chose que je ferais autrement
+
+Ce qui a bien fonctionné dans notre équipe est la répartition des chapitres. Chacune avait ses propres responsabilités et pouvait créer ses animations tout en gardant un style visuel commun.
+
+Si je devais refaire ce projet, je prévoirais plus de temps pour tester ensemble notre site sur différents appareils. Cela nous permettrait de repérer les problèmes plus rapidement et d'avoir plus de temps pour les derniers ajustements.
+
+### 4. Ce que j'ai appris dans ce projet et que je vais réutiliser
+
+Ce projet m'a permis d'améliorer mes connaissances en JavaScript, en GSAP et en animations CSS liées au défilement. J'ai appris à utiliser MotionPathPlugin et SplitText, à récupérer des données avec une API et à créer le contenu d'un site à partir d'un fichier JSON.
+
+J'ai aussi compris l'importance de l'accessibilité, du mouvement réduit, du responsive et d'un code bien organisé. Je vais réutiliser ces connaissances dans mes prochains projets web pour créer des sites interactifs et des animations plus intéressantes.
