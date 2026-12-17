@@ -115,6 +115,8 @@ export function animate(section) {
 
   mm.add("(prefers-reduced-motion: no-preference)", () => {
     gsap.registerPlugin(SplitText);
+    const echelleMilieuFinale = 1.7;
+    const echelleAvantPlanFinale = 3;
 
     // GSAP----------------------
     // découpe le titre et les phrases pour les révéler progressivement
@@ -158,7 +160,6 @@ export function animate(section) {
     gsap.set([scene, front], { autoAlpha: 0 });
     gsap.set(back, { scale: 1.04 });
     gsap.set(middle, { scale: 0.72, filter: "blur(5px)" });
-    gsap.set(arbreTordu, { scale: 0.625 });
     gsap.set(front, { scale: 1 });
     gsap.set(troncs[0], { x: () => window.innerWidth * 0.075 });
     gsap.set(troncs[1], { x: () => -window.innerWidth * 0.075 });
@@ -204,15 +205,6 @@ export function animate(section) {
       front,
       {
         scale: 1.18,
-        duration: 1,
-        ease: "none",
-      },
-      0,
-    );
-    transition.to(
-      arbreTordu,
-      {
-        scale: 0.625,
         duration: 1,
         ease: "none",
       },
@@ -281,7 +273,7 @@ export function animate(section) {
     );
 
     // GSAP----------------------
-    // agrandit le fond et rapproche les couches du premier plan
+    // zoome ensemble le sol et l'arbre central
 
     gsap.fromTo(
       back,
@@ -311,27 +303,8 @@ export function animate(section) {
         filter: "blur(8px)",
       },
       {
-        scale: 1,
+        scale: echelleMilieuFinale,
         filter: "blur(0px)",
-        ease: "none",
-        immediateRender: false,
-        scrollTrigger: {
-          trigger: intro,
-          start: debutAnimations,
-          end: finZoom,
-          scrub: true,
-          invalidateOnRefresh: true,
-        },
-      },
-    );
-
-    gsap.fromTo(
-      arbreTordu,
-      {
-        scale: 0.625,
-      },
-      {
-        scale: 1,
         ease: "none",
         immediateRender: false,
         scrollTrigger: {
@@ -351,7 +324,11 @@ export function animate(section) {
           x: () => window.innerWidth * (index === 0 ? 0.075 : -0.075),
         },
         {
-          x: 0,
+          // le zoom du parent amplifie ce décalage jusqu'à 30 % de l'écran
+          x: () =>
+            window.innerWidth *
+            (index === 0 ? -0.3 : 0.3) /
+            echelleAvantPlanFinale,
           ease: "none",
           immediateRender: false,
           scrollTrigger: {
@@ -372,7 +349,7 @@ export function animate(section) {
         filter: "blur(0px) brightness(0.90) contrast(1.1) saturate(0.85)",
       },
       {
-        scale: 3,
+        scale: echelleAvantPlanFinale,
         filter: "blur(6px) brightness(0.60) contrast(1.2) saturate(0.95)",
         ease: "none",
         immediateRender: false,

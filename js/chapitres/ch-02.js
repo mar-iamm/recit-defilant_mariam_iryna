@@ -219,7 +219,7 @@ export function animate(section) {
       }
     });
     gsap.to(middle, {
-      x: () => -window.innerWidth * 1.9,
+      x: () => -window.innerWidth * 2,
       ease: "none",
       scrollTrigger: {
         trigger: intro,
@@ -230,7 +230,7 @@ export function animate(section) {
       }
     });
     gsap.to(front, {
-      x: () => -window.innerWidth * 2.7,
+      x: () => -(front.offsetWidth - window.innerWidth),
       ease: "none",
       scrollTrigger: {
         trigger: intro,

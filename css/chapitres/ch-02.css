@@ -24,7 +24,7 @@
 
 .ch02-intro {
   position: relative;
-  height: 900svh;
+  height: 650svh;
 }
 
 /* GSAP---------------------- */
@@ -102,7 +102,7 @@
 
 .ch02-scene__front {
   z-index: 3;
-  width: 450vw;
+  width: 560vw;
   height: 100%;
   filter: blur(7px) brightness(0.90) contrast(1.1) saturate(0.85);
 }
@@ -127,15 +127,15 @@
 }
 
 .ch02-scene__tronc--2 {
-  left: 100vw;
+  left: 150vw;
 }
 
 .ch02-scene__tronc--3 {
-  left: 195vw;
+  left: 300vw;
 }
 
 .ch02-scene__tronc--4 {
-  left: 340vw;
+  left: 450vw;
 }
 
 /* centre le numéro et le titre de l'introduction */
@@ -237,7 +237,7 @@
 
 @media (max-width: 700px) {
   .ch02-scene__front {
-    width: 520vw;
+    width: 640vw;
   }
 
   .ch02-scene__middle {
@@ -245,8 +245,20 @@
   }
 
   .ch02-scene__tronc {
-    width: 174.24vw;
+    width: 130vw;
     height: 181.5%;
+  }
+
+  .ch02-scene__tronc--2 {
+    left: 170vw;
+  }
+
+  .ch02-scene__tronc--3 {
+    left: 340vw;
+  }
+
+  .ch02-scene__tronc--4 {
+    left: 510vw;
   }
 
   .ch02-intro__contenu {
