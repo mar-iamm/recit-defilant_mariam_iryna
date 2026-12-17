@@ -248,3 +248,32 @@ body #chapitres > #ch-06 .ch06-intro__ecran {
     --mobile-bas: calc(max(9.5rem, 24svh) + env(safe-area-inset-bottom, 0px));
   }
 }
+
+/* utilise la hauteur visible réelle et remplit les scènes sur mobile */
+@supports (height: 100dvh) {
+  @media (max-width: 700px), (max-width: 950px) and (orientation: portrait) {
+    :root {
+      --mobile-haut: calc(max(6rem, 14dvh) + env(safe-area-inset-top, 0px));
+      --mobile-bas: calc(max(9.5rem, 24dvh) + env(safe-area-inset-bottom, 0px));
+    }
+  }
+
+  @media (max-width: 700px) and (prefers-reduced-motion: no-preference),
+         (max-width: 950px) and (orientation: portrait) and (prefers-reduced-motion: no-preference) {
+    #ch-01 .ch01-intro__ecran,
+    #ch-02 .ch02-intro__ecran,
+    #ch-03 .ch03-intro__ecran,
+    #ch-04 .ch04-intro__ecran,
+    #ch-04 .ch04-parcours__ecran,
+    #ch-05 .ch05-intro__ecran,
+    #ch-05 .ch05-voyage__ecran,
+    #ch-06 .ch06-intro__ecran,
+    #ch-06 .ch06-finale__ecran {
+      height: 100dvh;
+    }
+
+    #ch-feux .feux__ecran {
+      min-height: 100dvh;
+    }
+  }
+}
